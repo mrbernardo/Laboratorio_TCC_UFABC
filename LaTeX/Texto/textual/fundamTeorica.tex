@@ -1,0 +1,275 @@
+% ----------------------------------------------------------
+% FUNDAMENTAÇÃO TEÓRICA
+% ----------------------------------------------------------
+%\chapter*[Fundamentação Teórica]{Fundamentação Teórica}
+\chapter[Fundamentação Teórica]{Fundamentação Teórica}
+\markboth{Fundamentação Teórica}{Fundamentação Teórica}
+%\addcontentsline{toc}{chapter}{Fundamentação Teórica}
+
+
+%\protect\lettrine[lines=3]{\initfamily\textcolor{darkgreen}{C}}{onvivemos} 
+
+Convivemos com riscos operacionais em diversas situações do cotidiano envolvendo ambientes empresariais, e não apenas nos negócios. Como relatado por \citeonline{eorms:2010}, grandes companhias possuem departamentos de gerenciamento de riscos operacionais em suas estruturas organizacionais, quer estejam envolvidas com manufaturas, tecnologia, telecomunicações ou serviços de mídia, por exemplo. Atividades geradoras de riqueza carregam naturalmente consigo perigos inerentes aos seus objetivos de negócios.
+
+\section[Risco operacional e as categorias de eventos]{Risco operacional e as categorias de eventos}
+
+O risco operacional, comumente chamado de \textit{oprisk}, é caracterizado por um potencial de perdas atrelado a falhas, procedimentos internos e práticas de gestão de riscos inadequados, bem como à ocorrência de eventos externos imprevistos --- geopolíticos, econômicos, desastres naturais --- que afetam as operações de uma organização, tais como ``falhas em informações, comunicação, salvaguardas físicas, continuidade dos negócios, supervisão, processamento de transações, sistemas e procedimentos de liquidação e na execução de responsabilidades legais fiduciárias e de agência'' \cite{adbg}. Está, portanto, ligado às decisões relacionadas a como as organizações funcionam e ao que priorizam. Excluem-se do conceito de risco operacional aqueles que resultam em perdas oriundas de decisões comerciais estratégicas ou de negócios.
+
+Ao contrário do risco de crédito, que é representado pela probabilidade de ocorrer perdas financeiras decorrentes de inadimplência e assumido em favor do propósito de auferir lucro, o risco operacional é mensurado puramente em razão das perdas englobadas não apenas pelos riscos financeiros, como também por riscos estratégicos, humanos, cibernéticos, tecnológicos, entre outros. Estudos mostram que a exposição de muitas instituições financeiras ao risco operacional é maior do que aquela referente aos riscos de mercado e de crédito\footnote{Conforme depreende-se na leitura do editorial publicado no \textit{\citeonline{jor:risknet}}.}.
+
+\subsection[Definições e categorias]{Definições e categorias}
+
+Os riscos operacionais definidos pelo \textit{\citeonline[p. 224 e 225]{basel2:2004}} foram classificados em \hypertarget{setecategorias}{sete categorias}:%\hypertarget{ptoDestino}\hyperlink{ptoOrigem}
+\begin{enumerate}
+	\item \textbf{fraude interna} -- prejuízos decorrentes de burla aos controles internos, aos regulamentos e às políticas da empresa, bem como pelo desvio de recursos e apropriação indébita, motivados pelo conluio e conspiração entre os funcionários e excluindo-se eventos de discriminação e de diversidade;
+	\item \textbf{fraude externa} -- caracterizada por atores independentes que praticam atos de natureza fraudulenta, de apropriação indébita e de infringência às leis, tais como tentar se utilizar de suborno mediante roubo ou falsificação de informações e ataques cibernéticos;
+	\item \textbf{práticas dos funcionários e segurança no local de trabalho} -- em virtude da existência de um risco de violação (ou consumação de violação) de leis e acordos trabalhistas, de medidas de segurança e de saúde no local de trabalho, incluindo-se indenizações devidas por danos pessoais e por eventos de natureza discriminatória e contra a diversidade;
+	\item \textbf{clientes, produtos e práticas comerciais} -- prejuízos decorrentes de falhas não intencionais ou de negligência em atividades operacionais que sejam prejudiciais aos clientes, em razão de descumprimento de obrigações profissionais com estes, ou de inobservância acidental de requisitos relativos à natureza ou desenho de um produto;
+	\item \textbf{danos a ativos físicos} -- em decorrência de perdas geradas por situações climáticas rigorosas ou adversas, desastres naturais e incêndios, que podem colocar os ativos em risco e impossibilitar a execução das tarefas diárias; 
+	\item \textbf{interrupção dos negócios e falhas de sistema} -- prejuízos relacionados à existência de deficiências nos sistemas computacionais (de \textit{hardware} ou \textit{software}) ou na interação entre os seus componentes, que impliquem em interrupção dos negócios; e
+	\item \textbf{execução, entrega e gestão de processos} -- acarretadas pela deficiência na avaliação de uma falha decorrente do processamento de transações e na implementação da estratégia correta ou, ainda, pela falha na execução de uma estratégia adequada, em relações com parceiros comerciais e fornecedores.
+\end{enumerate}
+
+A Tabela \ref{tab:categorias_risco} apresenta uma síntese das sete categorias de risco definidas pelo Comitê de Basileia, facilitando a visualização da abrangência das falhas que compõem o risco operacional:
+
+\begin{table}[ht!]
+    \centering
+    \caption{Categorias de risco operacional segundo o Comitê de Basileia}
+    \label{tab:categorias_risco}
+    \rowcolors{2}{gray!15}{white} % Começa na linha 2, alterna cinza claro e branco
+    \begin{tabular}{p{0.35\textwidth} p{0.55\textwidth}}
+        \hline
+        \rowcolor{gray!30} % Cabeçalho um pouco mais escuro
+        \textbf{Categoria} & \textbf{Descrição} \\ \hline
+        Fraude Interna & Atos de burla aos controles internos e desvios de recursos. \\
+        Fraude Externa & Ações de terceiros (roubo, falsificação, ataques cibernéticos). \\
+        Práticas Trabalhistas & Violação de leis e acordos de segurança e saúde. \\
+        Clientes e Práticas Comerciais & Falhas em produtos ou negligência com clientes. \\
+        Danos a Ativos Físicos & Desastres naturais, incêndios ou eventos climáticos. \\
+        Falhas de Sistema & Deficiências em \textit{hardware, software} ou interrupções. \\
+        Execução de Processos & Erros na avaliação e execução de transações e parceiros. \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor, com base em \textit{\citeonline{basel2:2004}}.}
+\end{table}
+\FloatBarrier
+
+Essa taxonomia global instituída pelo Comitê de Basileia serve de ferramenta para a aplicação prática neste trabalho, visto que essas sete categorias servirão como o \textbf{dicionário de dados} do laboratório experimental e atuarão como rótulos de classificação para o treinamento do algoritmo de inteligência artificial no banco de dados \textit{PostgreSQL}.
+
+\section[Regulamentações (Basileia II/III)]{Regulamentações (Basileia II/III)}
+
+Praticamente todos os países têm submetido os bancos comerciais a muitas regulamentações, dada a importância que o sistema bancário possui como agente de fomento, de desenvolvimento econômico e de controle financeiro e fiscal. O Acordo de Basileia foi um marco para o setor, pois criou padrões internacionais para a regulação bancária e tornou esse processo evolutivo ao longo dos tempos.
+
+Para compreender a relevância das metodologias analíticas aplicadas ao gerenciamento de riscos na atualidade, é necessário situar a evolução das principais diretrizes normativas internacionais. Nesse sentido, a Tabela \ref{tab:evolucao_basileia} reúne os marcos regulatórios estabelecidos pelos Acordos de Basileia I, II e III, evidenciando como, ao longo das últimas décadas, houve um aumento progressivo no rigor e na abrangência dos mecanismos de controle exigidos do sistema financeiro global. 
+
+Essa trajetória histórica contextualiza a adoção de abordagens analíticas mais robustas e alinhadas às demandas contemporâneas de supervisão prudencial, evidenciando a necessidade de modelos capazes de antecipar riscos, simular cenários adversos e apoiar decisões estratégicas em ambientes regulatórios cada vez mais exigentes.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Evolução dos Acordos de Basileia e seus principais pilares regulatórios}
+    \label{tab:evolucao_basileia}
+    \begin{tabular}{l p{0.25\textwidth} p{0.50\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Acordo} & \textbf{Foco Principal} & \textbf{Principais Diretrizes e Impactos} \\ \hline
+        Basileia I (1988) & Risco de Crédito & Introdução do Acordo de Capital e exigência de patrimônio líquido mínimo de 8\% sobre os ativos ponderados pelo risco \textit{\cite{basel:1988}}. \\ \rowcolor[gray]{0.95}
+        Basileia II (2004) & Risco Operacional e de Mercado & Estruturação em Três Pilares: (1) Requerimento Mínimo de Capital, incluindo o risco operacional; (2) Processo de Revisão da Supervisão; e (3) Disciplina de Mercado \textit{\cite{basel2:2004}}. \\
+        Basileia III (2010) & Liquidez e Resiliência Sistêmica & Fortalecimento do capital de melhor qualidade (\textit{Common Equity Tier} 1), inclusão de reservas adicionais de capital (\textit{buffers}) e estabelecimento de indicadores globais de liquidez de curto e longo prazo \textit{\cite{basel3:2010, anbima:2010}}. \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Iniciou-se com foco no risco de crédito, pois o propósito principal da regulação era garantir que os bancos tivessem provisões de capital suficientes para suportar os riscos que assumiam e, consequentemente, fazer com que a probabilidade de inadimplência, de descumprimento de obrigações contratuais e falência dos bancos se tornassem muito pequenas. Contudo, os problemas ligados à complexidade crescente das transações evidenciaram que o valor total de ativos não significava, por si só, um bom indicador para os riscos assumidos por uma instituição.
+
+Após o Acordo de Basileia II, publicado em junho de 2004, é que o risco operacional foi, de fato, reconhecido como um pilar fundamental, exigindo dos bancos a manutenção de capital para cobertura de riscos operacionais. Estes foram caracterizados como riscos de perdas em situações em que os procedimentos dos bancos são falhos em funcionar como deveriam ou, ainda, em que ocorre um evento externo adverso. As abordagens para o cálculo do capital para risco operacional foram estabelecidas pelo \textit{Bank for International Settlements}\footnote{Tal instituição é conhecida como \textbf{Banco de Compensações Internacionais}, possui sede em Basileia (Suíça) e funciona como uma espécie de ``sede dos bancos centrais''.} (\textit{BIS}) em razão do nível de sofisticação da instituição financeira\footnote{Esse assunto é tratado com uma abordagem compreensiva no capítulo 20 do livro \textit{Risk Management and Financial Institutions}, de \citeonline{hull:2023}.}, consistindo em três formas:
+\begin{enumerate}[label=\roman*.]
+	\item \textit{Basic Indicator Approach (BIA)}: define o capital de risco operacional igual ao rendimento bruto médio anual da instituição nos últimos três anos, multiplicado por $0,15$;
+	\item \textit{The Standardized Approach (TSA)}: similar ao \textit{BIA}, exceto que um fator diferente é aplicado ao rendimento bruto de diferentes linhas de negócio (varejo, \textit{corporate}, cartões, etc.); 
+	\item \textit{Advanced Measurement Approach \hypertarget{definicaodeAma}{(AMA)}}: neste método os bancos utilizam seus próprios modelos matemáticos internos para o cálculo da perda de risco operacional que decorre de $99,9\%$ de certeza que não será excedida em um ano. 
+\end{enumerate}
+
+As principais características dessas metodologias estão detalhadas na Tabela \ref{tab:comparativo_medicao}:
+
+\begin{table}[ht!]
+    \centering
+    \caption{Comparativo das metodologias de cálculo de capital para risco operacional}
+    \label{tab:comparativo_medicao}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{lll}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Abordagem} & \textbf{Critério de Cálculo} & \textbf{Complexidade} \\ \hline
+        \textit{BIA} & 15\% do Rendimento Bruto Médio & Baixa \\
+        \textit{TSA} & Fatores por linha de negócio & Média \\
+        \textit{AMA/SMA} & Modelos internos ou \textit{SMA} padronizada & Alta \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor, com base em \citeonline{hull:2023}.}
+\end{table}
+\FloatBarrier
+
+Entretanto, a grande crise financeira global ocorrida no período entre 2007 e 2009 fez emergir a necessidade de revisão de Basileia II, dado que a abordagem \hyperlink{definicaodeAma}{\textit{AMA}} constituía uma lacuna para que os bancos subestimassem seus próprios riscos. Com isso, o Comitê de Basileia anunciou que a partir de 2022 seria requerida a implementação de uma abordagem padronizada -- \textit{Standardised Measurement Approach (SMA)} -- para todos os cálculos de capital, incluindo o capital de risco operacional. Essa abordagem passou a ser baseada no histórico de perdas reais da instituição financeira e em seus indicadores financeiros, em substituição aos modelos internos customizados.
+
+\subsection[\textit{Frameworks} de governança e controles internos: \textit{COSO ERM} e \textit{ISO} 31000]{\textit{Frameworks} de governança e controles internos: \textit{COSO ERM} e \textit{ISO} 31000}
+
+A mitigação do risco operacional, quando operacionalizada no ambiente das instituições financeiras, tem fundamento nos Acordos de Basileia, mas requer uma infraestrutura robusta de controles internos. Nesse viés, destacam-se dois dos mais importantes \textit{frameworks} globais de governança: o \textit{COSO ERM} (\textit{Committee of Sponsoring Organizations of the Treadway Commission - Enterprise Risk Management}), com abordagem compreensiva na obra de \citeonline{moeller:2011} e no manual \textit{\citeonline{cosoesg:2018}}, e a norma \textit{NBR--ISO} 31000:2018, da \citeonline{abntnbr31000:2018}.
+
+O modelo \textit{COSO ERM}, atualizado em 2017, estabelece uma conexão direta entre o gerenciamento de riscos, a estratégia e o desempenho corporativo. O risco, antes tratado como um inventário de ameaças, passa a ser compreendido de forma dinâmica, atribuindo à governança corporativa a responsabilidade de manter um ambiente de controle robusto e aplicar respostas adequadas -- evitar, reduzir, compartilhar ou aceitar -- diante dos incidentes identificados. O \textit{COSO ERM} fornece, ainda, uma estrutura de classificação essencial para a criação de barreiras de controle (como segregação de funções, alçadas de aprovação de operações e auditorias contínuas) que atuam diretamente como variáveis de mitigação de falhas operacionais.
+
+Em complemento, a norma \textit{NBR--ISO} 31000:2018 estabelece princípios e diretrizes para a gestão de riscos, enfatizando a importância de um processo estruturado que envolve comunicação, contextualização, avaliação -- identificação, análise e ponderação -- e tratamento de riscos. A norma reforça que a gestão de riscos deve se apoiar na melhor informação disponível, o que inclui o uso de dados históricos e modelos preditivos capazes de antecipar a probabilidade e a consequência dos eventos. Essa abordagem sistemática contribui para decisões mais consistentes e alinhadas às incertezas inerentes ao ambiente organizacional.
+
+A integração desses \textit{frameworks} viabiliza a aplicação computacional de técnicas de inferência causal computacional. O mapeamento dos controles internos do \textit{COSO} como ``nós'' de intervenção em um Grafo Direcionado Acíclico (\textit{DAG}) permite mensurar, de forma matemática, se uma política de governança é efetivamente responsável pela redução de perdas, indo além do empirismo tradicional na gestão corporativa.
+
+\section[Perdas operacionais e seus impactos]{Perdas operacionais e seus impactos}
+
+A \textit{distribuição de frequência de perdas} e a \textit{distribuição de severidade de perdas} constituem dois fatores importantes para estimar a dimensão potencial das diversas categorias de risco operacional. A primeira caracteriza que as perdas acontecem aleatoriamente ao longo do tempo e, em virtude disso, em um curto período de tempo $\Delta t$ há uma probabilidade $\lambda \Delta t$ de ocorrência de uma perda. A probabilidade de $n$ perdas em $T$ anos é dada pela fórmula \begin{center}
+	\ovalbox{$\displaystyle e^{-\lambda T}\frac{(\lambda T)^n}{n!}$}
+\end{center} O parâmetro $\lambda$ é estimado como o número médio de perdas por ano e a distribuição de probabilidade natural a ser usada é uma \textit{distribuição de Poisson}, que tem a propriedade de que a frequência média das perdas seja igual à variância da frequência das perdas. No que concerne à \textit{distribuição de probabilidade de gravidade da perda}, utiliza como parâmetro a média e o desvio padrão do logaritmo da perda. 
+
+Supondo-se que as duas distribuições sejam independentes, é possível associá-las a cada categoria de tipo de risco (ou linha de negócios) para determinar a distribuição de perdas, utilizando-se para esse fim a \textit{simulação de Monte Carlo}\footnote{``Combinar a gravidade das perdas e a distribuição da frequência das perdas é um problema muito comum em seguros. Além da simulação de Monte Carlo, duas abordagens são o algoritmo de \apudonline{panjer:1981}{hull:2023} e as transformadas rápidas de Fourier.'' \cite[p. 435]{hull:2023}.}.
+
+\subsection[Aplicação da modelagem (capital econômico \textit{versus} capital regulatório)]{Aplicação da modelagem (capital econômico \textit{versus} capital regulatório)}
+
+De acordo com a obra de \citeonline{hull:2023}, os dados históricos disponíveis em um banco para estimar as distribuições de severidade e de frequência de perdas\footnote{Conhecida como \textit{Loss Distribution Approach -- LDA}.} para tipos particulares de perdas são relativamente pequenos. Atualmente tem sido adotada essa política de manutenção dos dados, mas pode ser que leve algum tempo para se obter um conjunto razoável de dados históricos disponíveis. Para os bancos, as perdas de risco de crédito sempre foram melhor documentadas que as perdas de risco operacional. 
+
+Utilizam-se, em alguns casos, dados de perdas de risco operacional de outros bancos (dados externos) envolvendo consórcio de dados -- companhias que facilitam o compartilhamento de dados entre instituições -- e fornecedores de dados -- têm a finalidade de coletar dados publicamente disponíveis em jornais e revistas especializadas, de forma sistemática. Os dados externos aumentam a quantidade de dados disponíveis para uma instituição estimar potenciais perdas e também considerar tipos de perdas nunca antes ocorridas internamente, mas incorridos em outros bancos. 
+
+O modelo de \textit{Loss Distribution Approach (LDA)} continua sendo essencial para o gerenciamento interno de risco dos bancos e para o cálculo do seu capital econômico -- o quanto a instituição estima ser necessário para sobreviver. Contudo, para fins de capital regulatório -- o quanto o Acordo de Basileia define que os bancos precisam provisionar para a cobertura de perdas --, a flexibilidade dos modelos internos anteriormente atribuídos à \textit{AMA} foi substituída pela \textit{Standardised Measurement Approach (SMA)}, padronizando os cálculos a nível global e utilizando esses indicadores financeiros do banco e seu histórico de perdas passadas.
+
+Tanto os dados históricos internos quanto externos, incluindo-se aqueles obtidos por acordos de partilha, necessitam ser ajustados pela inflação e não podem ser usados da mesma forma, posto que podem conter erros causados pelo favorecimento de alguns resultados em detrimento de outros (\textit{biases}). Utiliza-se predominantemente a análise de cenários como ferramenta para avaliação do risco operacional e um comitê de risco operacional pode ser solicitado a estimar os parâmetros de severidade e frequência de perdas para os cenários.
+
+\subsection[A natureza dos impactos (diretos \textit{versus} indiretos)]{A natureza dos impactos (diretos \textit{versus} indiretos)}
+
+Grandes perdas ocorridas no mercado financeiro a partir de meados dos anos 80, sobretudo o grande número de perdas causadas por atividades ligadas a uma única pessoa, enfatizam a importância da mitigação de falhas nos controles internos. É importante que os riscos sejam monitorados cuidadosamente, sobretudo aqueles que recaem sobre ativos utilizados para proteção contra riscos, especulação ou arbitragem, tal como ocorre com os derivativos, por exemplo. 
+
+Os impactos diretos envolvem a perda financeira primária -- penalidades severas por ultrapassar os limites de risco, tanto quando envolvem lucros quanto nos casos de prejuízos; os valores envolvidos nas fraudes; etc. -- e os impactos indiretos, com resultados mais devastadores a longo prazo, podem envolver o dano à marca, à reputação da instituição, a perda de confiança e evasão dos investidores e clientes, e a depreciação de valor de mercado.
+
+\subsection[O apoio da tecnologia para o dimensionamento das perdas operacionais]{O apoio da tecnologia para o dimensionamento das perdas operacionais}
+
+Em razão da severidade dos impactos indiretos atribuídos às instituições financeiras e às exigências da abordagem \textit{SMA} para que haja um registro histórico rigoroso de perdas, perde-se espaço para a aplicação de uma simples gestão ``reativa''. É necessário, de outra maneira, envidar esforços para entender a origem das falhas e criar mecanismos para uma correção eficiente e eficaz com vistas à preservação dos ativos e da reputação da instituição, bem como da prevenção dos problemas decorrentes do risco de falência.
+
+O armazenamento robusto de dados operacionais é de suma importância e abre caminho para a aplicação de técnicas de inteligência artificial e de Inferência Causal como aliadas nesse processo. Tais tecnologias permitem que as instituições financeiras não se atenham a um mero registro de perdas operacionais, mas apoiem as diversas áreas na identificação de causas ocultas, na prevenção de falhas de controle interno e na adoção de políticas assertivas de governança, com vistas à mitigação dos riscos antes que a severidade ocorra.
+
+\section[Ciência de Dados aplicada a risco]{Ciência de Dados aplicada a risco}
+
+O aprendizado estatístico utiliza uma série de abordagens para estimar uma função \textit{f}, geralmente desconhecida, que conecta uma variável de entrada a outra variável de saída. Conforme estabelecido pela literatura da área \cite{isl:2023}, os principais motivos que levam à necessidade de se estimar essa função dividem-se em dois grandes objetivos: a predição e a inferência.
+
+No caso da modelagem preditiva, abordagens altamente não-lineares podem prover previsões bastante precisas para o resultado de uma operação. Contudo, essa precisão geralmente é alcançada utilizando-se técnicas complexas e menos interpretáveis (as chamadas ``caixas-pretas''). Ao passo que, na modelagem inferencial, permite-se obter resultados mais simples e de fácil compreensão acerca da relação entre as variáveis, utilizando-se modelos lineares, porém frequentemente com predições não tão precisas quanto as abordagens não-lineares.
+
+No contexto de prever os riscos operacionais, o desenvolvimento inicial de algoritmos costuma ter como requisito principal a precisão dos resultados. O software aplica padrões matemáticos complexos aos conjuntos de dados de entrada passados, sendo ensinado a estimar a função \textit{f} para avaliar novas transações, chegando à seguinte observação probabilística: ``\textit{com base no histórico de perdas, há $X\%$ de chance de a referida operação resultar em falha}''. Entretanto, por tratar-se de um setor altamente regulado, a adoção de modelos focados apenas em predição e desprovidos de interpretabilidade encontra forte resistência, tornando necessária a evolução para modelos que expliquem suas decisões.
+
+Por sua vez, as variáveis são caracterizadas de acordo com os valores que assumem:
+\begin{itemize}
+	\item \textit{\textbf{variáveis quantitativas}} referem-se àquelas que têm atribuições de valores numéricos, tais como valor depositado, rendimentos e preço de uma ação;
+	\item \textit{\textbf{variáveis qualitativas}} ou \textit{categóricas} referem-se àquelas que têm a si atribuídos valores em uma dentre várias classes ou categorias diversas, tais como serviço financeiro utilizado, classe de produto adquirido, ou se um empréstimo encontra-se em atraso (sim ou não).
+\end{itemize}
+
+É com base nessas definições que os problemas de modelagem são classificados como de \textit{regressão}, quando buscam prever respostas quantitativas, ou de \textit{classificação}, quando envolvem respostas qualitativas --- ainda que essa distinção nem sempre ocorra com absoluta nitidez. De acordo com \citeonline{isl:2023}, os métodos de aprendizado estatístico são selecionados primordialmente em função do tipo de resposta que se deseja obter, sendo as características dos preditores (variáveis de entrada), em geral, menos restritivas. A aplicação desses métodos pode ser feita independentemente da natureza da variável preditora, exigindo-se apenas que os preditores qualitativos passem por uma codificação adequada antes da execução da análise.
+
+Nesse viés, torna-se altamente recomendável o uso de modelos híbridos ou combinados para a identificação, o dimensionamento e a mitigação dos riscos operacionais no ecossistema bancário. Isso se justifica pelo fato de que ambas as dimensões de variáveis estão simultaneamente presentes no problema: as qualitativas auxiliam no mapeamento e na classificação das categorias de eventos mais propensas a falhas, enquanto as quantitativas mensuram com precisão os montantes financeiros dos impactos envolvidos.
+
+\subsection[Aprendizado de máquina supervisionado e o algoritmo \textit{XGBoost}]{Aprendizado de máquina supervisionado e o algoritmo \textit{XGBoost}}
+
+Para tornar possível o atendimento da exigência de alta precisão em cenários de risco na utilização de modelagem preditiva, o aprendizado de máquina supervisionado destaca-se como principal abordagem. Nesse modelo, o algoritmo é treinado em um conjunto de dados onde a variável de saída (caracterizado pelo incidente ou perda financeira) é previamente conhecida, permitindo que sejam ajustados os parâmetros internos da máquina, a fim de minimizar a margem de erro quando alimentada por novos dados.
+
+No contexto de dados tabulares comuns em instituições financeiras -- compostos por atributos categóricos (tipos de operações, filiais, perfis dos clientes) e contínuos (volumes financeiros envolvidos, tempo de execução das operações) --, os métodos baseados em árvores de decisão apresentam desempenho superior aos modelos estatísticos lineares clássicos e às arquiteturas modernas de Redes Neurais Profundas (\textit{Deep Learning}). Diferentemente da regressão logística, que apresenta limitações na captura automática de interações não-lineares complexas, e das redes neurais, que tendem ao sobreajuste (\textit{overfitting}) em conjuntos de dados heterogêneos, os algoritmos baseados em árvores particionam o espaço de características de maneira nativa. Essa modelagem confere robustez ao ecossistema bancário, dispensando o tratamento exaustivo de escalas numéricas e lidando de maneira estável com a eventual ausência de dados operacionais.
+
+O \textit{XGBoost}, um trabalho de pesquisa apresentado por \citeonline{xgboost:2016}, consolidou-se como uma das abordagens mais avançadas para modelos de \textit{boosting} em tarefas de aprendizado supervisionado. O algoritmo constrói múltiplas árvores de decisão de forma sequencial, empregando a técnica de \textit{Gradient Boosting}, na qual cada nova árvore é especificamente otimizada para corrigir os erros residuais (gradientes) da anterior. 
+
+Além de possuir uma alta capacidade preditiva em tarefas de classificação e regressão, a robustez característica do \textit{XGBoost} está na capacidade nativa de lidar com dados ausentes (\textit{missing values}) e na eficiência computacional por meio de processamento paralelo, sendo estas virtudes fundamentais no processamento de volume massivo de transações de risco operacional. 
+
+%Nesse viés, o trabalho de pesquisa de autoria de \citeonline{xgboost:2016} conhecido pela arquitetura \textit{Extreme Gradient Boosting (XGBoost)} consolidou-se como a abordagem mais avançada e amplamente reconhecida para modelos de \textit{boosting} em tarefas de aprendizado supervisionado.
+
+%O \textit{XGBoost} trata-se de um algoritmo que constrói múltiplas árvores de decisão de maneira sequencial. Ao invés de treiná-las de forma independente, este modelo emprega a técnica de \textit{Gradient Boosting}, em que cada nova árvore é especificamente otimizada para corrigir os erros residuais (gradientes) da árvore anterior. Além de possuir uma alta capacidade preditiva em tarefas de classificação e regressão, a robustez característica do \textit{XGBoost} está na capacidade nativa de lidar com dados ausentes (\textit{missing values}) e na eficiência computacional por meio de processamento paralelo, sendo estas virtudes fundamentais no processamento de volume massivo de transações de risco operacional.
+
+\section[Inteligência Artificial Explicável (\textit{XAI})]{Inteligência Artificial Explicável (\textit{XAI})}
+
+A importância de utilizar a Inteligência Artificial Explicável (\textit{XAI})\footnote{Do inglês, \textit{Explainable Artificial Intelligence}.} -- com foco em conceitos como confiança, segurança e conformidade regulatória -- reside no fato de que tanto os reguladores quanto os departamentos de governança interna necessitam saber não apenas se um modelo funciona bem, mas também o motivo pelo qual certas decisões algorítmicas são tomadas. Para \apudonline[p. 13]{velezkim:2017}{molnar:2022}, o problema central é que uma única métrica, como a precisão da classificação, constitui uma descrição incompleta para a maioria das tarefas do mundo real.
+
+Assim, na modelagem preditiva, a formulação incompleta de problemas práticos frequentemente exige uma escolha entre focar exclusivamente no resultado (\textit{o quê} foi previsto) ou priorizar a interpretabilidade (o \textit{porquê} foi previsto), mesmo que isso implique alguma perda de desempenho no algoritmo. Conforme defende \citeonline{molnar:2022}, ter ciência dos motivos que embasam as decisões serve como uma ferramenta vital para aprender mais sobre os dados, auditar o sistema e compreender as razões pelas quais um modelo pode falhar em produção. 
+
+Os estudos de \apudonline[p. 16, 17]{velezkim:2017}{molnar:2022} levam à conclusão de que as características a seguir são verificadas e gerenciadas com maior eficiência se houver a garantia de que o modelo de aprendizado de máquina seja capaz de explicar suas decisões:
+\begin{itemize}
+	\item \textbf{imparcialidade:} garantir que as previsões sejam livres de discriminação, abstendo"-se de preterir grupos específicos com base em vieses aprendidos pelo algoritmo;
+	\item \textbf{privacidade:} proteger as informações sensíveis contidas na base de dados, em estrito respeito ao que estabelece a Lei Geral de Proteção de Dados Pessoais (LGPD)\footnote{Lei n\textsuperscript{o} 13.709/2018 \cite{lgpd:2018}.};
+	\item \textbf{confiabilidade ou robustez:} ter a garantia de que pequenas alterações nos dados de entrada não provoquem mudanças extremas ou injustificadas na previsão;
+	\item \textbf{causalidade:} verificar se o algoritmo está capturando relações puramente causais, em vez de meras correlações estatísticas;
+	\item \textbf{confiança:} garantir que o sistema não atue como uma ``caixa-preta'', de maneira que a transparência de suas decisões atraia a confiança das partes interessadas (\textit{stakeholders}).
+\end{itemize}
+
+Dentre os múltiplos critérios utilizados para a classificação da interpretabilidade em aprendizado de máquina, destacam-se as abordagens intrínseca e \textit{post hoc}. A primeira é alcançada por meio da restrição da complexidade do próprio algoritmo, aplicando-se a modelos que, por sua estrutura simples (como árvores de decisão de baixa profundidade ou modelos lineares esparsos), já nascem interpretáveis. Por outro lado, a abordagem \textit{post hoc} engloba a aplicação de métodos de explicabilidade após o treinamento do modelo principal, podendo inclusive ser estendida a algoritmos intrinsecamente interpretáveis \cite{molnar:2022}.
+
+Para viabilizar a interpretação de modelos complexos de ``caixa-preta'', uma estratégia recorrente consiste em aproximá-los, local ou globalmente, de um modelo intrinsecamente interpretável, utilizando seus parâmetros internos ou estatísticas resumidas para conduzir a análise. Por fim, a seleção do método também depende do escopo de explicabilidade desejado: define-se como \textit{local} quando o objetivo é justificar uma predição individual -- como compreender o motivo de uma operação bancária específica ter resultado em falha -- e como \textit{global} quando a necessidade reside em compreender o comportamento macro e a lógica geral de todo o modelo.
+
+\subsection[Valores \textit{SHAP} (\textit{SHapley Additive exPlanations})]{Valores \textit{SHAP} (\textit{SHapley Additive exPlanations})}
+
+Vencer o paradigma de ``caixa-preta'' característico de modelos não lineares, como o \textit{XGBoost}, requer o emprego de métodos matemáticos rigorosos de interpretabilidade \textit{post hoc}\footnote{Métodos \textit{post-hoc} referem-se a técnicas aplicadas após o treinamento de modelos de aprendizado de máquina (``caixa-preta'') para extrair interpretabilidade, permitindo compreender os critérios de decisão sem alterar a arquitetura interna do modelo original.}. Uma das abordagens mais sólidas na literatura é o uso dos valores \textit{SHAP (SHapley Additive exPlanations)} de \citeonline{shap:2017}, fundamentado na Teoria dos Jogos Cooperativos de \citeonline{sharpley:1953}.
+
+Em um modelo preditivo, cada atributo da transação (ex.: valor transferido, horário, histórico do cliente) atua como um ``jogador'' em uma coalizão, em que o objetivo é a predição gerada pelo algoritmo. A metodologia \textit{SHAP}\footnote{\citeonline{shap:2017}, disponível em \url{https://shap.readthedocs.io/en/latest/}.} calcula a contribuição marginal de cada variável, distribuindo o valor da predição final de maneira justa entre todas as características presentes na observação.
+
+Tal abordagem gera duas perspectivas essenciais de análise para a auditoria de riscos da instituição: a interpretabilidade local, que detalha exatamente o peso de cada variável para que uma transação específica tenha sido classificada como fraude ou falha; e a interpretabilidade global, que agrega os valores de todas as instâncias para criar um \textit{ranking} de quais controles internos ou características operacionais influenciam mais o comportamento do modelo como um todo. Dessa maneira, busca-se a garantia da transparência exigida por órgãos reguladores (no caso do Brasil, o Banco Central) e facilita-se a identificação de vieses estruturais.
+
+\section[Causalidade e inferência causal]{Causalidade e inferência causal}
+
+De acordo com os ensinamentos de \citeonline{pearl:2018}, sabe-se que o mundo é composto de fatos interligados em uma rede de relações de causa e efeito, e não apenas de dados brutos. As explicações causais constituem a maior parte do conhecimento humano e, por isso, devem ser a base da inteligência artificial. Ademais, dados brutos não permitem a qualquer máquina produzir explicações naturalmente, sendo necessário haver alguma intervenção. 
+
+O uso atual da inteligência artificial permite encontrar correlações estatísticas (associações) precisas, mas isso não explica as relações entre causa e efeito. A ocorrência de dois ou mais eventos distintos pode ter como causa uma variável oculta, de modo que a alteração de um deles não causará necessariamente a alteração do outro. Como exemplo atrelado ao risco operacional, tem-se que um modelo pode alertar sobre o aumento de falhas em um sistema quando determinado funcionário efetua \textit{login}, o que não significa que ele seja o responsável direto por isso.   
+
+Tarefas bem-sucedidas são resultados de processos de planejamento. Ter adquirido uma imaginação causal fez dos seres humanos criaturas capazes de executá-las de maneira eficiente, dada a capacidade de posse, consulta e manipulação de um modelo mental da realidade. Essa manipulação consiste em fazer experiências com diferentes cenários, alterando localmente o modelo e reavaliando a probabilidade de sucesso. ``A modularidade dos modelos causais constitui sua característica fundamental e os diagramas causais são o núcleo computacional do `mecanismo de inferência causal' '' \cite{pearl:2018}.
+
+Os autores categorizam a ciência de dados em uma ``Escada da Causalidade'' composta por três degraus: 
+\begin{enumerate}[label=\arabic*$^o$.]
+	\item \textbf{Associação:} encontra-se no campo da observação e da visão e tem como questionamentos típicos \textit{``E se eu vir$\ldots$?''; ``Como as variáveis estão relacionadas?''} e \textit{``Se vejo o sintoma 'X', qual a chance de ocorrer uma falha?''}. É neste ``degrau'' que são elaboradas predições com base em observações passivas, abrigando tanto a IA tradicional quanto a \textit{XAI};
+	\item \textbf{Intervenção:} tem como atividades agir e intervir; envolve não apenas observar, mas também promover mudanças na realidade sob condições cuidadosamente controladas; seus questionamentos são \textit{``E se eu fizer$\ldots$?''; ``Como?''} e \textit{``Se eu alterar a regra de segurança ou mudar a abordagem de treinamento da equipe, as perdas financeiras diminuirão?''};
+	\item \textbf{Contrafactuais:} é onde residem a imaginação, a retrospecção e o entendimento; as perguntas características são \textit{``E se eu tivesse feito diferente$\ldots$?''} e \textit{``Por quê?''}. Isso envolve a comparação entre o mundo observado e o mundo contrafactual, tal como: \textit{``Se a instituição tivesse reprovado tal transação, a fraude teria sido evitada?''}.
+\end{enumerate}
+
+Por isso, não convém que a gestão de riscos fique limitada ao primeiro degrau da Escada da Causalidade -- o nível da associação. A Figura \ref{fig:escada_causalidade} representa visualmente essa evolução de maturidade analítica, mostrando a transição necessária entre um modelo de monitoramento essencialmente passivo para uma abordagem de gestão proativa.
+
+Enquanto a gestão de riscos tradicional costuma se restringir ao degrau da \textbf{associação}, concentrando-se na observação de correlações estatísticas, o modelo integrado proposto neste trabalho busca avançar para os níveis de \textbf{intervenção} -- permitindo simular o efeito de controles internos -- e \textbf{contrafactual}, que possibilita a análise retrospectiva de cenários de estresse. Essa progressão é o que torna possível transformar dados brutos em decisões estratégicas fundamentadas em relações de causa e efeito, elevando a capacidade analítica da instituição.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Escada da Causalidade de Judea Pearl}
+    \label{fig:escada_causalidade}
+    \includegraphics[width=0.8\textwidth]{ladder_of_causation}
+    \vspace{0.3em}
+    \fonte{\cite[p. 32]{pearl:2018}, desenho de Maayan Harel.}
+\end{figure}
+
+\FloatBarrier
+
+No ambiente de negócios, a realização de experimentos físicos em ambientes controlados -- com vistas a mudar determinado fator nos processos para identificar relações de causa e efeito -- muitas vezes é financeiramente inviável ou arriscada. É exatamente neste ponto que a inferência causal se conecta aos vastos históricos de \textit{Big Data}: conforme apontam \citeonline{pearl:2018}, ``um modelo causal suficientemente forte e preciso pode nos permitir usar dados do degrau um (observacionais) para responder a questionamentos do degrau dois (intervencionais)''. Ou seja, a instituição financeira pode simular intervenções de controle interno utilizando apenas o seu banco de dados passivo, abstendo-se de investir milhões em testes ineficazes na prática. Soma-se a isso o fato de que a utilização de modelos capazes de responder a questões contrafactuais pode proporcionar recompensas inestimáveis na mitigação de falhas. Nesse sentido, a superação do nível meramente associativo é o que distingue uma gestão de riscos reativa de uma estratégia de governança resiliente e prospectiva.
+
+\section[Simulação de cenários]{Simulação de cenários}
+
+Decisões no nível estratégico de instituições financeiras, quando baseadas majoritariamente em abordagens tradicionais -- como reuniões de comitês em que se debatem experiências passadas, políticas globais e cenários macroeconômicos -- e em opiniões subjetivas de especialistas, podem introduzir vieses na análise contrafactual, expondo a organização a grandes perdas. Para mitigar essas fragilidades, as regulações introduzidas pelos Acordos de Basileia preveem a obrigatoriedade de executar testes de estresse e análises de cenários. O objetivo é garantir que as instituições tenham capital suficiente para superar graves crises, os chamados \textit{eventos de cauda longa}\footnote{Eventos estatisticamente raros e de baixa probabilidade, mas que são plausíveis e têm impacto extremo no capital, a ponto de a instituição ter que priorizar a liquidação de ativos.}. 
+
+Nesse viés, \citeonline{hull:2023} informa que os testes de estresse fazem uso de cenários extremos que não são capturados de forma adequada pelos modelos tradicionais de valor em risco\footnote{Do inglês, \textit{Value at Risk (VaR)} e \textit{Expected Shortfall (ES)}, respectivamente.\label{var:es}} ou de déficit esperado\footref{var:es}. Isso ocorre porque o \textit{VaR} e o \textit{ES} possuem caráter retrospectivo: os dados do passado servem como bons indicadores apenas para o que pode acontecer no curto prazo, e somente se o evento extremo já estiver abrangido nesse histórico. Tratando-se de perdas operacionais inéditas, esses modelos puramente observacionais falham em mensurar o impacto.
+
+Dentre as diversas abordagens elencadas por \citeonline[cap. 16]{hull:2023}, o teste de estresse reverso tornou-se uma ferramenta indispensável na gestão de riscos e de implementação fortemente recomendada por órgãos reguladores. Essa técnica inverte a lógica tradicional: ela utiliza procedimentos computacionais para encontrar e simular a combinação exata de cenários que levaria à falência da instituição financeira, exigindo para isso o envolvimento direto da alta governança corporativa. 
+
+É na execução desses testes complexos que a inferência causal se materializa em \textit{software}. Modelos de simulação avançados são hoje implementados por meio de um ecossistema de bibliotecas na linguagem \textit{Python}. Destacam-se o \textit{framework DoWhy}\footnote{\citeonline{dowhy:2020}, disponível em \url{https://www.pywhy.org/dowhy}.}, que estrutura a lógica da simulação respondendo à pergunta \textit{``What if $\ldots$?''} (E se?); o \textit{CausalML}\footnote{\citeonline{causalml:2020}, disponível em \url{https://causalml.readthedocs.io}.}, que fornece métodos de modelagem \textit{uplift} utilizando algoritmos modernos de \textit{machine learning}; e o \textit{EconML}\footnote{\citeonline{econml:2019}, disponível em \url{https://www.pywhy.org/EconML}.}, focado em prover respostas causais individualizadas a partir de dados observacionais. Juntas, essas ferramentas permitem a simulação matemática precisa do impacto que uma intervenção nos controles operacionais causaria na frequência e na severidade das perdas. O rigor científico dessa abordagem eleva a gestão bancária aos degraus de intervenção e contrafactual da Escada da Causalidade, permitindo simular preventivamente novas configurações no grafo causal sem expor o banco ao risco real.
+
+Com o propósito de apresentar de forma clara o ecossistema tecnológico que sustenta o modelo integrado desenvolvido, a Tabela \ref{tab:bibliotecas_funcoes} organiza as principais bibliotecas utilizadas na linguagem \textit{Python} e as relaciona às funções desempenhadas no contexto deste trabalho. Essa correlação permite visualizar, de maneira objetiva, como cada componente contribui para a operacionalização das etapas analíticas.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Bibliotecas computacionais utilizadas e suas funções no modelo}
+    \label{tab:bibliotecas_funcoes}
+    \begin{tabular}{ll p{0.55\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Biblioteca} & \textbf{Escopo} & \textbf{Função no Modelo Integrado} \\ \hline
+        \textit{XGBoost} & Predição & Treinamento de modelos supervisionados para classificação de incidentes e regressão de perdas financeiras \cite{xgboost:2016}. \\ \rowcolor[gray]{0.95}
+        \textit{SHAP} & Explicabilidade & Cálculo de contribuições marginais (Valores \textit{Shapley}) para prover interpretabilidade local e global ao modelo \cite{shap:2017}. \\
+        \textit{DoWhy} & Inferência Causal & Estruturação do modelo causal por meio de Grafos Direcionados Acíclicos (\textit{DAGs}) e especificação de cenários intervencionais \cite{dowhy:2020}. \\ \rowcolor[gray]{0.95}
+        \textit{CausalML} & Inferência Causal & Aplicação de algoritmos de aprendizado de máquina voltados para a modelagem \textit{uplift} e efeitos de tratamento \cite{causalml:2020}. \\
+        \textit{EconML} & Inferência Causal & Estimação de efeitos causais heterogêneos e respostas causais individualizadas a partir de dados observacionais \cite{econml:2019}. \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier

@@ -1,0 +1,241 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\setcounter{chapter}{2}
+%\chapter*[Metodologia e Desenvolvimento]{Metodologia e Desenvolvimento}
+\chapter[Metodologia e Desenvolvimento]{Metodologia e Desenvolvimento}
+\markboth{Metodologia e Desenvolvimento}{Metodologia e Desenvolvimento}
+%\addcontentsline{toc}{chapter}{Metodologia e Desenvolvimento}
+% ----------------------------------------------------------
+
+%*(capítulo que une teoria e prática — muito valorizado pela banca)*
+
+%\protect\lettrine[lines=3]{\initfamily\textcolor{darkgreen}{E}}{ste} 
+
+\hypertarget{capMetodologia}{Este capítulo} apresenta os procedimentos metodológicos e a arquitetura tecnológica utilizados na construção do modelo de avaliação de risco operacional. O detalhamento do percurso na sequência caracteriza-se por unir pesquisa científica à aplicação prática de ferramentas utilizadas na Engenharia de \textit{Software} e na Ciência de Dados.
+
+Primeiramente, define-se a natureza e a estrutura metodológica da pesquisa. A seguir, detalha-se o processo de construção de um ambiente experimental, tendo como ponto de partida o armazenamento da base de dados sintética no \comentado{ambiente}\textit{PostgreSQL}. A partir dessa infraestrutura, são descritas as três fases centrais do módulo analítico: a modelagem preditiva para estimativa de perdas; a construção do grafo de análise causal; e a dinâmica de simulação de cenários contrafactuais. Finalmente, apresenta-se a integração desses módulos em um \textit{pipeline} de dados funcional, demonstrando a viabilidade da solução proposta para uso no ambiente bancário.
+
+\section[Metodologia de desenvolvimento do ecossistema analítico]{Metodologia de desenvolvimento do ecossistema analítico}
+
+Para a condução, estruturação e implementação do ecossistema analítico e preditivo proposto nesta pesquisa, adota-se o protocolo \textit{CRISP-DM} (\textit{Cross-Industry Standard Process for Data Mining})\footnote{Protocolo criado por \citeauthoronline{crisp-dm:2000} (1996).}. Esse protocolo, cujas fases encontram-se representadas na Figura \ref{fig:fases_crisp}, estabelece um modelo cíclico e iterativo amplamente utilizado em projetos de Ciência de Dados e Aprendizado de Máquina, e é composto por seis etapas fundamentais:
+
+\begin{enumerate}
+    \item \textbf{Compreensão do Negócio (\textit{Business Understanding}):} Mapeamento das diretrizes regulatórias dos Acordos de Basileia II/III e das práticas do \textit{framework COSO ERM} direcionadas à mitigação de perdas operacionais em instituições financeiras;
+    \item \textbf{Compreensão dos Dados (\textit{Data Understanding}):} Diagnóstico estrutural e extração da massa de dados sintéticos de risco mantida no banco de dados relacional \textit{PostgreSQL};
+    \item \textbf{Preparação dos Dados (\textit{Data Preparation}):} Etapa de pré-processamento, limpeza, tratamento de variáveis nulas, codificação de atributos categóricos (\textit{encoding}) e construção da variável alvo de severidade;
+    \item \textbf{Modelagem (\textit{Modeling}):} Treinamento e ajuste dos algoritmos de aprendizado de máquina supervisionado (\textit{XGBoost}) e de inferência causal (\textit{DoWhy} e \textit{EconML});
+    \item \textbf{Avaliação (\textit{Evaluation}):} Mensuração do desempenho do sistema por meio de métricas estatísticas consolidadas (\textit{$F_1$-Score}\footnote{Obra de autoria de \citeonline{rijsbergen:1979}.}, \textit{RMSE}\footnote{Do inglês \textit{Root Mean Squared Error}, cuja base conceitual matemática encontra-se fundamentada no método dos mínimos quadrados, desenvolvido por Carl Friedrich Gauss para estimar parâmetros minimizando a soma dos quadrados dos erros.} e efeitos causais \textit{CATE}\footnote{Do inglês \textit{Conditional Average Treatment Effect}. Trata-se de um conceito central de inferência causal moderna, utilizado para estimar como o efeito de um tratamento varia entre indivíduos ou grupos com características heterogêneas, tendo como uma das principais referências o artigo de autoria de \citeonline{wager:2018}.});
+    \item \textbf{Implantação (\textit{Deployment}):} Disponibilização dos resultados obtidos com o uso da inteligência preditiva e prescritiva, através de relatórios gerenciais, por meio de \textit{dashboards} no \textit{Power BI} e no \textit{pipeline} de integração computacional.
+\end{enumerate}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Modelo de referência \textit{CRISP-DM}: tarefas genéricas (em negrito) e saídas (em itálico)}
+    \label{fig:fases_crisp}
+    \vspace{0.3em}
+    \includegraphics[width=\textwidth]{fases_crisp.pdf}
+    \fonte{\citeonline[p. 12]{crisp-dm:2000}.}
+\end{figure}
+\FloatBarrier
+
+Com essa abordagem metodológica, pretende-se garantir que o ciclo de desenvolvimento não esteja restrito à modelagem matemática isoladamente, mas visando a conexão do trabalho desempenhado pela Engenharia de Dados à tomada de decisões estratégicas no setor financeiro.
+
+Cabe ressaltar que, embora o protocolo \textit{CRISP-DM} permaneça como o \textit{framework} \comentado{metodológico }mais aceito e consolidado na literatura científica para mineração de dados e aprendizado de máquina, a indústria de tecnologia propôs evoluções voltadas ao ambiente corporativo tratando do ciclo de vida de soluções analíticas, tais como o \textit{ASUM-DM} (\textit{Analytics Solutions Unified Method})\footnote{Atribui-se à \textit{IBM} a propriedade intelectual e o desenvolvimento do \textit{ASUM-DM}.}. No escopo deste trabalho, o \textit{CRISP-DM} é adotado como pilar que contém a fase de descoberta e modelagem estatística, sendo complementado por práticas modernas de \textit{MLOps}\footnote{Do inglês \textit{Machine Learning Operations}. O guia elaborado por \citeonline{salama:2021} aborda de forma abrangente essa prática operacional.} para a integração e implantação contínua de técnicas envolvendo a inteligência preditiva e prescritiva.
+
+\section[Tipo de pesquisa]{Tipo de pesquisa}
+
+A natureza deste trabalho classifica-se como uma \textbf{pesquisa aplicada}, pois tem como objetivo a geração de conhecimentos com vistas a solução de um problema prático e específico: a mitigação de perdas operacionais no ambiente bancário. No que se refere à abordagem do problema, caracteriza-se como uma \textbf{pesquisa quantitativa}, com o emprego de recursos de modelagem matemática, métodos estatísticos e algoritmos de \textit{machine learning} para processamento de grandes volumes de dados. 
+
+Por fim, no que tange aos procedimentos técnicos, a abordagem classifica-se como \textbf{experimental} -- de simulação computacional: a pesquisa tem como objetivo criar um ambiente de laboratório controlado, em que variáveis de controle interno (causas) são \comentado{ativamente }manipuladas por meio de inferência causal para observar seus impactos nas perdas financeiras (efeitos).
+
+\section[Construção da base de dados sintética]{Construção da base de dados sintética}
+
+O tratamento e o uso de informações na Ciência de Dados, sobretudo no setor financeiro, exigem a estrita observância de normas e parâmetros éticos e regulatórios. A elaboração de um processo de pesquisa baseado em registros reais de fraudes, falhas de sistema ou dados de clientes de um banco comercial \comentado{esbarra em}tem como dificultador as barreiras legais, \comentado{intransponíveis,}notadamente a Lei Geral de Proteção de Dados Pessoais (LGPD) e a Lei do Sigilo Bancário\footnote{Lei Complementar Federal n\textsuperscript{o} 105, de 10 de janeiro de 2001 \cite{sigilobancario:2001}.}. Tais normativos exigem o tratamento e a anonimização dos dados sensíveis e transacionais reais de mercado antes da divulgação dos resultados.
+
+Para contornar essa restrição e viabilizar a aplicação prática das tecnologias propostas, optou-se pela construção de uma \textbf{base de dados sintética}. No contexto da modelagem de inferência causal, o uso de dados sintéticos não configura tão somente um recurso paliativo legal, mas também um instrumento metodológico de validação científica: o \textit{ground truth}. 
+
+Segundo a definição técnica de \citeonline{ibm:groundtruth}, o \textit{ground truth} refere-se ao conjunto de dados verificados e comparados com aqueles baseados em observações do mundo real, que servem como o gabarito para treinamento, validação e teste de modelos de inteligência artificial. 
+
+Desse modo, os dados são gerados de forma programática, as regras matemáticas de causa e efeito são pré-estabelecidas e constituem a ``verdade fundamental'' conhecida pelo pesquisador. Isso permite validar com exatidão se o algoritmo causal será capaz de descobrir e mapear de forma autônoma essas relações ocultas.
+
+\subsection[Geração e armazenamento dos dados]{Geração e armazenamento dos dados}
+
+A modelagem da base de dados foi concebida para reproduzir as \hyperlink{setecategorias}{sete categorias de risco operacional} delineadas pelo Acordo de Basileia. A geração dos dados sintéticos será realizada no ambiente de desenvolvimento em linguagem \textit{Python}. Para a criação dos atributos categóricos (como nomes fictícios de clientes, filiais e tipos de serviço), será empregada a biblioteca \textit{Faker}. Para a simulação financeira (frequência e severidade das perdas) serão utilizadas as bibliotecas \textit{NumPy} e \textit{SciPy}, garantindo que a geração dos valores respeite distribuições estatísticas probabilísticas, tais como a distribuição de \textit{Poisson} para a frequência de eventos.
+
+Após a geração paramétrica, o conjunto de dados sintéticos será armazenado de forma persistente em um banco de dados relacional \textit{PostgreSQL}, que atuará como a fonte oficial (o ambiente experimental) para o trabalho com os algoritmos de inteligência artificial nas etapas subsequentes da pesquisa.
+
+\section[Abordagem analítica descritiva e diagnóstica]{Abordagem analítica descritiva e diagnóstica}
+
+Antes de submeter os dados a algoritmos complexos de projeção futura, o protocolo metodológico estabelece que haja uma fase de compreensão do comportamento das variáveis envolvidas. Nesse sentido, esta etapa divide-se em duas abordagens complementares: a descritiva e a diagnóstica.
+
+A \textbf{análise descritiva} tem o propósito de mapear a distribuição estatística das perdas financeiras e a volumetria de incidentes catalogados nas categorias de Basileia. Por meio do uso das bibliotecas \textit{Pandas}, \textit{Matplotlib} e \textit{Seaborn}, pretende-se elaborar um sumário quantitativo, fundamental para identificar falhas e pontos fora da curva de normalidade (\textit{outliers}), tais como cenários de fraudes de severidade alta.
+
+Por sua vez, a \textbf{análise diagnóstica} tem como objetivo responder à causalidade aparente dos incidentes: \textit{quais os principais motivos que impulsionam o risco identificado?} Para lidar com a opacidade dos modelos de aprendizado de máquina supervisionado (\textit{caixa-preta}), adota-se a metodologia \textit{SHAP}\footnote{A metodologia \textit{SHAP} evoluiu para uma versão otimizada para modelos com base em árvores -- tais como \textit{XGBoost, LightGBM} e \textit{Random Forest} --, chamada \textit{TreeSHAP}, de autoria de \citeonline{treeshap:2020}.} (\textit{SHapley Additive exPlanations}), de \citeonline{shap:2017}. Baseada na Teoria dos Jogos Cooperativos, de \citeonline{sharpley:1953}, essa ferramenta permite calcular a contribuição marginal de cada atributo -- como a ausência do \textit{framework COSO} -- na severidade da predição, garantindo a auditabilidade e a explicabilidade característicos do ambiente regulatório do mercado financeiro.
+
+\section[Modelagem preditiva]{Modelagem preditiva}
+
+A etapa de modelagem preditiva constitui o núcleo de análise preliminar do sistema. Tem como objetivo a extração de padrões históricos do banco de dados \textit{PostgreSQL} e a utilização do aprendizado de máquina supervisionado para antecipar eventos adversos. Para essa tarefa, o ecossistema foi desenvolvido em \textit{Python}, utilizando a biblioteca \textit{scikit-learn} para o processamento dos dados e para a separação dos conjuntos de treino e teste, e o algoritmo \textit{XGBoost (Extreme Gradient Boosting)} como módulo preditivo principal. 
+
+A escolha do \textit{XGBoost} justifica-se pela eficiência na modelagem de dados tabulares, conforme demonstrado no estudo de referência de \citeonline{xgboost:2016}, característica essencial em ambientes bancários. Além do alto desempenho preditivo, o algoritmo é capaz de lidar nativamente com valores ausentes e dados desbalanceados -- características inerentes aos eventos de risco operacional de cauda longa. Para abranger tanto a natureza quanto o impacto financeiro das perdas, a modelagem foi desenvolvida em dois modelos distintos.
+
+Para evidenciar a lógica operacional da arquitetura analítica adotada, a Figura \ref{fig:fluxo_preditivo} apresenta o fluxo sequencial da modelagem preditiva estruturada em duas etapas. Como mostrado no esquema, o sistema processa os dados inicialmente por meio de um módulo de classificação responsável pela triagem de incidentes e, quando há indicação de ocorrência, aciona o modelo de regressão para o dimensionamento financeiro do impacto.
+
+\begin{figure}[ht!]
+    \centering
+    \caption{Fluxograma esquemático da modelagem preditiva em duas etapas (Modelos A e B)}
+    \label{fig:fluxo_preditivo}
+    \includegraphics[width=0.55\textwidth]{fluxo_preditivo.pdf}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+\subsection[Modelo A -- predição de incidentes]{Modelo A -- predição de incidentes}
+
+O \textbf{Modelo A} foi estruturado para responder à questão probabilística da ocorrência de uma falha. Trata-se de um problema clássico de classificação, no qual a variável alvo (\textit{target}) é categórica. O \textit{XGBoost Classifier} é treinado para mapear as variáveis de entrada (como tipo de serviço, filial e volume de transações) e classificar a operação nos diferentes tipos de risco estabelecidos pelo Acordo de Basileia, ou determinar se a operação ocorrerá sem incidentes.
+
+\subsection[Modelo B -- estimativa de perdas]{Modelo B -- estimativa de perdas}
+
+Uma vez que o Modelo A sinaliza o potencial de ocorrência de um evento de risco, o \textbf{Modelo B} é acionado para dimensionar a gravidade da situação. Trata-se de um problema de regressão, cujo objetivo é prever uma resposta quantitativa contínua. Utilizando o \textit{XGBoost Regressor}, o algoritmo projeta o impacto financeiro (a severidade da perda em Reais) caso a falha operacional venha a se concretizar. Essa abordagem em duas etapas evita que transações normais e sem risco interfiram no cálculo da média das perdas financeiras durante o treinamento do algoritmo.
+
+\subsection[Métricas de avaliação]{Métricas de avaliação}
+
+Para atestar o rigor e a confiabilidade do sistema, o desempenho dos modelos é validado por meio de métricas estatísticas consolidadas.
+
+Para o Modelo A (Classificação), a simples acurácia não se mostra suficiente, visto que fraudes e falhas graves são eventos \comentado{raros}menos recorrentes (dados desbalanceados). Portanto, priorizou-se o uso do \textit{$F_1$-Score}, que estabelece uma média harmônica entre \textit{Precision} (capacidade de não gerar falsos positivos) e \textit{Recall} (capacidade de encontrar todas as fraudes reais). 
+
+Para o Modelo B (Regressão), a métrica de avaliação escolhida foi a Raiz do Erro Quadrático Médio (\textit{Root Mean Squared Error -- RMSE}). O \textit{RMSE} penaliza desvios maiores, sendo a métrica ideal para garantir que o algoritmo não subestime catástrofes financeiras severas nas previsões do ambiente experimental.
+
+Para sintetizar as diferenças estruturais e analíticas entre as duas etapas da modelagem, a Tabela \ref{tab:comparativo_modelos} apresenta um comparativo detalhado. Ela evidencia como o sistema transita de uma análise probabilística de classificação para uma projeção quantitativa de perdas, especificando os algoritmos e as métricas de avaliação adotadas em cada cenário.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Comparativo das abordagens preditivas: Modelos A e B}
+    \label{tab:comparativo_modelos}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.12\textwidth} p{0.26\textwidth} p{0.22\textwidth} p{0.15\textwidth} p{0.15\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Modelo} & \textbf{Objetivo Analítico} & \textbf{Algoritmo Base} & \textbf{Tipo de Resposta} & \textbf{Métrica de Avaliação} \\ \hline
+        Modelo A & Predição de Incidentes & \textit{XGBoost Classifier} & Qualitativa (Categórica) & \textit{$F_1$-Score} \\
+        Modelo B & Estimativa de Perdas & \textit{XGBoost Regressor} & Quantitativa (Contínua) & \textit{RMSE} \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Esta etapa atende aos \hyperlink{objet_espec}{objetivos específicos} 2 e 3, relacionados à estimativa de probabilidade de incidentes e ao cálculo da severidade das perdas.
+
+\section[Análise causal]{Análise causal}
+
+A etapa de análise causal representa o diferencial estratégico deste modelo de gerenciamento de risco, atuando como uma ferramenta rigorosa de apoio à tomada de decisão de nível executivo. Enquanto o aprendizado de máquina supervisionado tradicional limita-se a prever cenários com base em associações passivas, o módulo causal é estruturado de forma a tornar o sistema capaz de compreender e manipular as dinâmicas de causa e efeito. Essa abordagem operacionaliza-se por meio de um processo sequencial dividido em quatro etapas principais, implementadas por meio de um ecossistema de inferência causal na linguagem \textit{Python}.
+
+\subsection[Construção do \textit{DAG}]{Construção do \textit{DAG}}
+
+A primeira etapa consiste na modelagem e construção do Grafo Direcionado Acíclico (\textit{DAG})\footnote{Do inglês, \textit{Directed Acyclic Graph}.}, responsável por estabelecer a arquitetura estrutural do problema. O \textit{DAG} representa a estrutura causal das variáveis relevantes ao ambiente operacional da instituição financeira, onde os nós representam as variáveis de controle (controles internos baseados no \textit{framework COSO}, características das transações e tipologias de risco de Basileia) e as setas direcionais indicam a causalidade presumida. O objetivo central deste grafo é permitir o mapeamento explícito e o tratamento de variáveis confundidoras (\textit{confounders}) -- fatores ocultos que geram falsas correlações estatísticas --, impedindo que os algoritmos cometam erros absurdos de interpretação ao analisar a base de dados histórica.
+
+Para apresentar de forma clara as hipóteses que orientam o módulo de inferência causal, a Figura \ref{fig:dag_causal} mostra a arquitetura do Grafo Direcionado Acíclico (\textit{DAG}) implementado. O diagrama organiza as relações entre os controles internos corporativos, as variáveis contextuais das transações e o desfecho financeiro, destacando o papel das variáveis confundidoras no processo analítico.
+
+\begin{figure}[ht!]
+    \centering
+    \caption{Representação esquemática do grafo direcionado acíclico (\textit{DAG}) para análise causal}
+    \label{fig:dag_causal}
+    \includegraphics[width=.85\textwidth]{dag_causal.pdf}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+\subsection[Identificação de efeitos causais]{Identificação de efeitos causais}
+
+A seguir, é executado o processo de identificação do efeito causal utilizando o \textit{framework DoWhy}\footnote{Algoritmo desenvolvido por \citeonline{dowhy:2020}.}. Nesta fase, o algoritmo aplica teoremas matemáticos rigorosos sobre o \textit{DAG} construído (como o critério do canalizador ou \textit{backdoor criterion}\footnote{Assunto abordado em literaturas que tratam de inferência causal, dentre elas o livro ``\textit{The Book of Why}'', de \citeonline[cap. 7]{pearl:2018}.}) para determinar se o impacto de uma intervenção específica pode ser isolado e calculado a partir dos dados observacionais disponíveis. A biblioteca \textit{DoWhy} atua isolando os ruídos e vieses estatísticos, separando de forma precisa o que representa a eficácia real de uma boa prática de controle interno daquilo que constitui mera coincidência, casualidade ou sazonalidade de mercado.
+
+A avaliação da robustez estatística das estimativas causais foi conduzida por meio de testes de refutação via tratamento placebo. Conforme sintetizado na Tabela~\ref{tab:refutacao_placebo}, a amostragem estocástica sem fixação de semente apresenta pequenas variações residuais flutuando em torno de zero, o que é teoricamente esperado pela natureza das permutações aleatórias do algoritmo. 
+
+No entanto, para fins de reprodutibilidade científica e alinhamento às diretrizes de auditabilidade de modelos, adotou-se a fixação do parâmetro \texttt{random\_state=42}. Essa abordagem assegura que o efeito estimado do placebo permaneça fixo e estatisticamente nulo, ratificando que a atenuação de perdas operacionais ($ATE$) decorre estritamente da intervenção dos controles do \textit{COSO}, e não de artefatos amostrais.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Comparativo de comportamento do teste de refutação por placebo}
+    \label{tab:refutacao_placebo}
+    \begin{tabular}{p{0.20\textwidth} p{0.23\textwidth} p{0.23\textwidth} p{0.24\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Dimensão Analítica} & \textbf{Execução Estocástica (Sem Semente)} & \textbf{Execução Determinística (\texttt{random\_state=42})} & \textbf{Impacto no Diagnóstico do \textit{COSO}} \\ \hline
+        Flutuação do Efeito & Oscila pontualmente a cada execução (ex.: $-\text{R}\$ 0{,}86$ a $+\text{R}\$ 3{,}10$). & Congela em um valor estático e reprodutível próximo de zero. & Prova que o efeito do placebo é ruído estatístico. \\ \rowcolor[gray]{0.95}
+        Comportamento Médio & Flutua estocasticamente ao redor de $\text{R}\$ 0{,}00$. & Fixo em valor residual irrisório frente ao $ATE$. & Confirma a inexistência de viés de amostragem. \\
+        Reprodutibilidade & Baixa (exige múltiplas simulações para provar estabilidade). & Alta (permite que qualquer auditor obtenha o mesmo resultado). & Garante o rigor metodológico e a auditabilidade bancária. \\ \rowcolor[gray]{0.95}
+        Aplicação Recomendada & Análise exploratória e testes de Monte Carlo. & Redação final do TCC e relatórios de conformidade. & Valida estatisticamente o nexo causal do controle interno. \\ \hline
+    \end{tabular}
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+\subsection[Contrafactuais]{Contrafactuais}
+
+Validada a identificação, empregam-se técnicas contrafactuais para atingir o terceiro degrau da Escada da Causalidade. Por meio de simulações estatísticas avançadas, o sistema adquire a capacidade de formular realidades alternativas para os mesmos eventos que já ocorreram e foram consolidados no passado. Essa capacidade analítica retrospectiva permite avaliar matematicamente o histórico de perdas operacionais, por exemplo, se uma fraude volumosa teria sido mitigada ou inteiramente evitada caso uma determinada regra de barreira ou de governança estivesse ativamente implementada no momento exato da ocorrência do incidente.
+
+\subsection[Políticas ótimas]{Políticas ótimas}
+
+Por fim, o ciclo analítico encerra-se com a formulação de políticas ótimas de mitigação de risco. Por intermédio das bibliotecas especializadas \textit{EconML}\footnote{Algoritmo desenvolvido por \citeonline{econml:2019}.} e \textit{CausalML}\footnote{Algoritmo desenvolvido por \citeonline{causalml:2020}.}, o sistema consolida todo o aprendizado obtido nos passos anteriores para desenhar regras de decisão automatizadas e personalizadas. Essas ferramentas estimam o efeito causal em nível individualizado, permitindo que a governança corporativa determine com máxima eficiência financeira qual controle interno deve ser acionado para cada perfil transacional, maximizando a proteção dos ativos e evitando o desperdício de recursos em mitigações ineficazes.
+
+Esta etapa está alinhada ao \hyperlink{objet_espec}{objetivo específico} 5, que trata da identificação de relações causais entre as variáveis operacionais.
+
+\section[Simulação de cenários]{Simulação de cenários}
+
+Essa etapa tem por objetivo a simulação de crises graves em testes de estresse, atendendo à exigência do Acordo de Basileia, que possivelmente eram realizados de forma manual e subjetiva e ganham um contexto automatizado através do uso da biblioteca \textit{DoWhy}, do \textit{Python}. Se antes eram utilizadas ferramentas de diagnóstico, propõe-se uma mudança do modelo para que passe a funcionar como simulador tático para o Conselho de Administração da instituição.  
+
+\subsection[Cenários ``e se\ldots'']{Cenários ``e se\ldots''}
+
+O método consiste na criação e na configuração de cenários de estresse operacional com simulação computacional da modificação de políticas de controle interno -- cenários ``\textit{e se\ldots}'' --, alterando-se o valor de uma variável de intervenção no grafo causal (\textit{DAG}) e verificando como se comporta o modelo sem que, para isso, seja necessário aplicar tais políticas no ambiente de produção.
+
+\subsection[Impacto financeiro esperado]{Impacto financeiro esperado}
+
+Dado que a simulação consiste na alteração da variável em determinado cenário, há a necessidade de recálculo do resultado final. É esse processamento por Inteligência Causal o responsável pelo cálculo do impacto financeiro real provocado por tal mudança. Utilizam-se as bibliotecas \textit{EconML} e \textit{CausalML} para efetuarem o cálculo do efeito quantitativo, chamado de \textit{Conditional Average Treatment Effect -- CATE}\footnote{O \textit{CATE} tem abordagem no artigo elaborado por \citeonline{cate:2021}}. Esse algoritmo recalcula a distribuição de frequência e severidade das perdas sob o novo cenário. Espera-se, com isso, a redução do prejuízo em termos monetários.
+
+\subsection[Comparação de intervenções]{Comparação de intervenções}
+
+No nível estratégico de uma instituição financeira, a alocação de recursos para a mitigação de riscos muitas vezes submete-se a restrições orçamentárias. Por conseguinte, a última fase da simulação consiste em processar múltiplos cenários contrafactuais simultaneamente, com o intuito de comparar a eficácia de diferentes políticas de controle interno em relação ao limite de capital disponível da organização.
+
+Enquanto a etapa anterior dimensiona o impacto financeiro isolado de uma única medida, esta fase consolida os resultados em uma matriz comparativa. O algoritmo cruza o custo de implementação de cada intervenção -- como a aquisição de um novo \textit{software} antifraude ou o aprimoramento de uma equipe, sobretudo dos setores de governança e de auditoria interna -- com a métrica de redução esperada na severidade das perdas operacionais calculada pelo modelo causal.
+
+Dessa forma, o simulador vai além da análise preditiva e atua como uma ferramenta de otimização de portfólio de mitigação. Ele provê os embasamentos matemáticos necessários para priorizar investimentos, ao comitê de diretoria, atestando quantitativamente qual intervenção trará a maior eficiência protetiva e o melhor retorno sobre o capital investido na segurança do banco.
+
+A simulação de cenários atende ao \hyperlink{objet_espec}{objetivo específico} 6, permitindo avaliar o impacto de intervenções no risco operacional.
+
+%\ornamento
+
+\section[Integração dos modelos]{Integração dos modelos}
+
+Os algoritmos discutidos nas seções anteriores representam ferramentas robustas de análise de dados, mas não operam como \textit{scripts} isolados ou execuções sequenciais estanques. Pelo contrário, eles integram um ecossistema computacional unificado focado em prover uma solução tecnológica consolidada. Essa arquitetura funciona de forma integrada, com componentes que se conectam para formar um fluxo contínuo de processamento, em que cada um deles apoia o funcionamento do próximo. O objetivo dessa integração é viabilizar simulações em cenários operacionais complexos, fornecendo predições e análises causais que mitiguem a incerteza e confiram maior segurança à tomada de decisões estratégicas de governança.
+
+\subsection[\textit{Pipeline} completo]{\textit{Pipeline} completo}
+
+O fluxo de processamento do \textit{pipeline} analítico inicia-se com a triagem dos dados históricos e daqueles gerados continuamente pelas atividades transacionais da instituição. Esse volume de dados é submetido a um processo de \textit{ELT}\footnote{Do inglês \textit{Extract, Load, Transform} (Extração, Carga e Transformação), metodologia abordada no artigo de \citeonline{10046997}.}. Após a extração e a carga inicial no banco de dados relacional \textit{PostgreSQL}, as informações são devidamente catalogadas estruturalmente de acordo com as sete categorias de risco operacional estabelecidas pelo Comitê de Basileia. Com a base estruturada, o modelo preditivo \textit{XGBoost} é acionado como a primeira etapa preditiva do sistema, operando na identificação automatizada de potenciais incidentes e na estimativa preliminar do impacto financeiro envolvido.
+
+Sequencialmente, as transações categorizadas como suspeitas ou de alto impacto pelo filtro preditivo são direcionadas ao motor de inferência causal, desenvolvido com as bibliotecas \textit{DoWhy} e \textit{EconML}. Esse componente é responsável por isolar os fatores de confusão e simular os cenários contrafactuais, determinando quais controles internos específicos devem ser ativados para mitigar o risco identificado. Por fim, o fluxo se encerra com a geração de uma recomendação de ação clara e prescritiva, permitindo uma resposta operacional tempestiva por parte da alta gerência da instituição financeira.
+
+\subsection[Fluxo de integração entre camadas]{Fluxo de integração entre camadas}
+
+A materialização do ecossistema analítico proposto depende diretamente de um fluxo de dados estruturado em três camadas distintas e interdependentes: persistência, processamento analítico e apresentação gráfica.\comentado{Esse arranjo arquitetural} Essa arquitetura garante a separação de responsabilidades, assegurando que a complexidade computacional e algorítmica seja isolada da interface de usuário, ao mesmo tempo em que preserva a integridade e a rastreabilidade das informações desde a origem das transações até a entrega do diagnóstico gerencial definitivo.
+
+O sistema elaborado para fins de execução deste laboratório prático tem como base estrutural a camada de persistência, operacionalizada pelo sistema gerenciador de banco de dados relacional \textit{PostgreSQL}, hospedado na plataforma em nuvem \textit{Supabase}. Este repositório atua como a fonte única da verdade institucional, armazenando de forma segura e padronizada os históricos de eventos e perdas operacionais catalogados sob as diretrizes de Basileia. O fluxo se inicia quando o módulo analítico em \textit{Python} -- orquestrado a partir do ambiente central de computação interativa \textit{Google Colab} -- realiza consultas estruturadas para extrair esses registros brutos da base de dados. Uma vez carregados na memória do \textit{backend}, as informações servem como insumo para o processamento matemático exaustivo, sendo submetidas primeiramente à filtragem preditiva do \textit{XGBoost} e, na sequência, ao isolamento de vieses e simulações contrafactuais promovidos pelos frameworks \textit{DoWhy} e \textit{EconML}.
+
+Por fim, a camada de apresentação intercepta os \textit{outputs} numéricos, distribuições estatísticas e matrizes geradas pelo processamento em \textit{Python} e os traduz em elementos visuais interativos dentro de um \textit{dashboard} desenvolvido no \textit{software Microsoft Power BI}. Considerando que o comitê de riscos e a alta gerência demandam subsídios céleres e inteligíveis para decisões de alta relevância, a interface gráfica abstrai as milhares de linhas de código e os formalismos algébricos dos modelos causais. Os resultados são exibidos por meio de painéis de controle intuitivos, gráficos de dispersão de perdas e alertas de criticidade, consolidando um fluxo contínuo que transforma dados brutos em capacidade prescritiva direcionada à governança corporativa.
+
+Para ilustrar visualmente a arquitetura desse ecossistema analítico e a comunicação estabelecida entre os seus componentes, a Figura \ref{fig:diagrama_arquitetura} apresenta o diagrama do fluxo de integração. Observa-se a transição sequencial e automatizada dos dados desde a sua origem no repositório de persistência, passando pelas etapas de filtragem preditiva e inferência causal, até a consolidação dos alertas no painel de decisão gerencial.
+
+	\begin{figure}[htb!]
+    \centering
+    \caption{Diagrama arquitetural do fluxo de integração entre as camadas do sistema}
+    \label{fig:diagrama_arquitetura}
+    \includegraphics[width=\textwidth]{diagrama_camadas.pdf} 
+    \vspace{0.3em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A integração das etapas metodológicas consolida o atendimento ao \hyperlink{objet_geral}{objetivo geral} do trabalho, que consiste na construção de um modelo analítico completo para risco operacional.

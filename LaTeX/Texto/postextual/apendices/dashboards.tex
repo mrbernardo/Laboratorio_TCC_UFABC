@@ -1,0 +1,34 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[\textit{Dashboards} Complementares]{\textit{Dashboards} Complementares}
+\markboth{\textit{Dashboards} Complementares}{\textit{Dashboards} Complementares}
+% ----------------------------------------------------------
+
+% Força a numeração da tabela a incluir o prefixo do capítulo (Apêndice D -> D.1)
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{table}{0} % Zera o contador de tabelas para começar do 1 neste apêndice
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{figure}{0}
+
+Além dos \textit{dashboards} apresentados no \Cref{cap:resultados}, foram desenvolvidos painéis adicionais destinados à auditoria operacional, rastreabilidade das inferências realizadas e monitoramento dos serviços disponibilizados pela \textit{API}.
+
+Esses painéis permitiram o acompanhamento de aspectos relacionados ao comportamento operacional da plataforma, incluindo volume de chamadas, utilização dos diferentes \textit{endpoints}, histórico das inferências realizadas e monitoramento dos resultados persistidos no banco de dados.
+
+A captura de tela a seguir representa um exemplo dos \textit{dashboards} complementares produzidos durante o desenvolvimento da pesquisa.
+
+\begin{landscape}
+    \begin{figure}[!htb]
+        \centering
+        \caption{\textit{Dashboard} de governança da \textit{API}}
+        \label{fig:d_painel_governanca}
+        \includegraphics[width=1.59\textheight]{d1_governanca_api.pdf}
+        \textit{Dashboard} destinado ao monitoramento operacional, auditoria e governança dos serviços disponibilizados pela \textit{API}.
+        \vspace{0.5em}
+        \fonte{Elaborado pelo autor (2026).}
+    \end{figure}
+\end{landscape}
+\FloatBarrier

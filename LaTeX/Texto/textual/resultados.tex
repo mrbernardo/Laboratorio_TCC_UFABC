@@ -1,0 +1,1157 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Resultados]{Resultados}
+%\setcounter{chapter}{3}
+\chapter[Implementação e Resultados]{Implementação e Resultados}
+\markboth{Implementação e Resultados}{Implementação e Resultados}
+\label{cap:resultados}
+%\addcontentsline{toc}{chapter}{Resultados}
+% ----------------------------------------------------------
+
+O presente capítulo é destinado à apresentação da plataforma analítica integrada para fornecer apoio à gestão de risco operacional em instituições financeiras, bem como os resultados obtidos a partir da aplicação de técnicas de inteligência artificial, modelos de explicabilidade, inferência causal e simulação de cenários. A solução foi concebida com o objetivo de transformar dados operacionais em informações úteis para dar suporte à tomada de decisão, reunindo mecanismos de predição, interpretação, análise causal e monitoramento em um ambiente computacional unificado.
+
+Primeiramente é apresentada a arquitetura geral da plataforma, formada pelas camadas de persistência, processamento analítico, exposição de serviços e visualização de resultados. São descritos os componentes responsáveis pelo armazenamento dos dados em banco de dados relacional \textit{PostgreSQL} hospedado no \textit{Supabase}, pelo treinamento e execução dos modelos preditivos, pela disponibilização das inferências causais por meio de uma \textit{API REST} implementada em \textit{FastAPI} e pelos mecanismos de monitoramento modelados na plataforma \textit{Microsoft Power BI}.
+
+Sequencialmente, são apresentados os resultados produzidos pelos modelos de aprendizado de máquina desenvolvidos no decorrer da pesquisa. O Modelo A é responsável pela classificação de incidentes de risco, \comentado{operacional,} enquanto o Modelo B realiza a estimativa dos impactos financeiros associados aos eventos identificados. Analisam-se os resultados obtidos à luz das métricas de desempenho descritas na \hyperlink{capMetodologia}{metodologia}, permitindo a avaliação da capacidade preditiva da solução proposta.
+
+Posteriormente são discutidos os resultados relativos à interpretabilidade e à análise causal. Nesse viés, são empregados os valores \textit{SHAP} com vistas à identificação dos fatores com maior influência nas previsões realizadas pelos modelos, assim como os \textit{frameworks DoWhy} e \textit{EconML} para a estimativa de efeitos causais e simulação de intervenções. Em complemento, são apresentadas as recomendações contrafactuais geradas pela biblioteca \textit{DiCE}, tornando mais ampla a capacidade prescritiva da plataforma por intermédio da proposição de alterações capazes de reduzir a probabilidade de ocorrência de eventos adversos.
+
+Por fim, são demonstradas as funcionalidades associadas à persistência, à auditoria e à governança das inferências realizadas. Cada simulação da \textit{API} é registrada automaticamente em banco de dados, tornando possível a rastreabilidade das operações. Posteriormente consolidam-se esses registros em painéis analíticos modelados em  \textit{Power BI} para acompanhamento de indicadores operacionais, financeiros e de governança corporativa. Dessa maneira, o capítulo mostra a integração entre armazenamento de dados, aprendizado de máquina, explicabilidade, inferência causal e monitoramento operacional, consolidando o sistema proposto como uma ferramenta de apoio à gestão de riscos baseada em dados.
+
+\section[Arquitetura geral da plataforma analítica integrada]{Arquitetura geral da plataforma analítica integrada}
+
+A arquitetura desenvolvida para este trabalho tem o objetivo de integrar as atividades de armazenamento de dados, modelagem preditiva, interpretação de resultados, inferência causal, geração de recomendações contrafactuais e monitoramento gerencial. Diferentemente de abordagens baseadas exclusivamente em modelos estatísticos isolados ou em experimentos conduzidos em ambiente acadêmico sem continuidade, \comentado{operacional,} a solução proposta busca aproximação com um cenário corporativo real, no qual diferentes componentes tecnológicos interagem continuamente para transformar dados operacionais em conhecimento aplicável à gestão de riscos.
+
+A implementação da plataforma foi motivada pela necessidade de consolidar, em uma única estrutura, os requisitos regulatórios associados à gestão de exposição ao risco, os mecanismos de governança baseados em \textit{frameworks} reconhecidos mundialmente e as capacidades analíticas proporcionadas pelas técnicas modernas de inteligência artificial. Como consequência, o laboratório deixou de representar apenas um conjunto de algoritmos executados isoladamente e passou a constituir um ecossistema analítico integrado, capaz de transformar dados operacionais em informações úteis para suporte à tomada de decisão.
+
+A Figura \ref{fig:arquitetura_geral} apresenta a arquitetura geral do laboratório desenvolvido neste trabalho, evidenciando as camadas de persistência, processamento analítico, serviços e monitoramento que compõem a solução proposta. Essa separação permite reduzir o acoplamento entre os componentes do sistema, aumentar a manutenibilidade da solução e favorecer futuras evoluções tecnológicas sem a necessidade de alterar significativamente a lógica de negócio.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Arquitetura geral do ambiente analítico integrado proposto}
+    \label{fig:arquitetura_geral}
+    \includegraphics[width=.35\textwidth]{arquitetura__geral.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+Com o objetivo de sintetizar os principais componentes da arquitetura apresentada na Figura \ref{fig:arquitetura_geral}, a Tabela \ref{tab:arquitetura_geral} relaciona as camadas da plataforma, os módulos implementados e suas respectivas finalidades. Essa visão complementar permite identificar de forma consolidada o papel desempenhado por cada componente no fluxo de processamento dos dados, desde o armazenamento das informações operacionais até a disponibilização dos resultados para consumo por usuários e sistemas externos.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Componentes do sistema integrado}
+    \label{tab:arquitetura_geral}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.20\textwidth} p{0.26\textwidth} p{0.44\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Camada} & \textbf{Componente} & \textbf{Finalidade} \\ \hline
+        Persistência & \textit{Supabase / PostgreSQL} & Armazenamento dos dados operacionais e das inferências realizadas \\
+        Analítica & Modelo A & Predição de incidentes de risco operacional \\
+        Analítica & Modelo B & Estimativa de perdas financeiras \\
+        Explicabilidade & \textit{SHAP} & Interpretação das previsões dos modelos \\
+        Inferência Causal & \textit{DoWhy} & Estimativa de efeitos causais \\
+        Inferência Causal & \textit{EconML} & Estimativa de efeitos heterogêneos \\
+        Prescrição & \textit{DiCE} & Geração de recomendações contrafactuais \\
+        Serviços & \textit{FastAPI} & Exposição dos modelos por meio de \textit{API REST} \\
+        Monitoramento & \textit{Power BI} & Visualização dos resultados, auditoria e governança \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+A camada de persistência constitui a base estrutural da plataforma. Inicialmente, os dados sintéticos foram gerados em ambiente \textit{Python} e armazenados em arquivos estruturados para validação dos algoritmos. Com a evolução do projeto, houve a migração do armazenamento para uma infraestrutura de banco de dados \textit{PostgreSQL} hospedada na plataforma \textit{Supabase}. Essa mudança permitiu transformar a base de dados em uma fonte centralizada de informações, utilizada tanto pelos modelos analíticos quanto pelos \textit{dashboards} gerenciais. Dessa forma, todos os componentes passaram a consumir os mesmos registros, garantindo consistência de informações em todo o ecossistema.
+
+No contexto da arquitetura implementada, o banco de dados atua como fonte oficial de dados do laboratório, armazenando tanto os registros de treinamento quanto os resultados produzidos pela \textit{API}. Essa persistência dupla garante a rastreabilidade e a auditoria exigidas na gestão de riscos corporativos.
+
+Sobre a camada de persistência encontra-se a camada de processamento analítico, responsável por executar os processamentos matemáticos de inteligência artificial e inferência causal. O fluxo inicia-se pela aplicação do Modelo A, implementado por meio do algoritmo \textit{XGBoost Classifier}, que estima a probabilidade de surgimento de incidentes operacionais. Os registros classificados como potenciais eventos de risco são submetidos ao processamento do Modelo B, baseado no algoritmo \textit{XGBoost Regressor}, responsável por estimar a severidade financeira associada ao evento identificado. 
+
+Para assegurar a interpretabilidade e mitigar o efeito ``caixa-preta'', frequentemente associado a modelos de aprendizado de máquina de alta complexidade, os resultados produzidos pelos Modelos A e B são encaminhados aos módulos de interpretabilidade e causalidade. A interpretabilidade é atribuída à biblioteca \textit{SHAP}, permitindo identificar e quantificar a contribuição das variáveis explicativas para as previsões realizadas pelos modelos. Em complemento à explicabilidade, os resultados são submetidos aos mecanismos de inferência causal, empregando-se para esse fim os \textit{frameworks DoWhy} e \textit{EconML}, que possibilitam a identificação de relações de causa e efeito entre os controles internos e os impactos financeiros observados. Tal abordagem permite que a análise vá além das correlações estatísticas tradicionais, respondendo questões relacionadas à eficácia dos controles adotados pela instituição.
+
+O suporte analítico prescritivo à tomada de decisões da plataforma incorpora a geração de recomendações contrafactuais por meio da biblioteca \textit{DiCE}, representando uma evolução natural das análises preditivas e causais, possibilitando responder não apenas o que pode acontecer ou por que determinado evento ocorreu, mas também quais ações podem ser adotadas para reduzir a probabilidade de ocorrência de eventos adversos.
+
+A terceira camada da arquitetura abriga os serviços de aplicação, onde uma \textit{API REST} foi implementada utilizando-se o \textit{framework FastAPI} com o fim de\comentado{operacionalizar} viabilizar os modelos desenvolvidos. Essa camada é responsável por disponibilizar os modelos treinados para consumo externo, permitindo que novos registros sejam submetidos à análise sem que haja a necessidade de acesso direto ao ambiente de desenvolvimento. 
+
+A \textit{API} age como intermediária entre os consumidores de serviço e a camada analítica, recebendo os dados de entrada, executando as inferências necessárias e apresentando os resultados em formato estruturado. Além disso, desempenha um papel importante na governança da solução, processando cada solicitação e gerando um registro persistente na base de dados que contém informações referentes à execução realizada e aos resultados produzidos. Esse mecanismo amplia a rastreabilidade do sistema e possibilita a construção de métricas de utilização, desempenho e auditoria.
+
+Por fim, há uma camada de monitoramento \comentado{operacional}produtivo implementada por meio do \textit{Microsoft Power BI}. Os \textit{dashboards} consolidam os resultados produzidos pelos modelos, permitindo a visualização de indicadores operacionais, financeiros e de governança. Os resultados matemáticos são traduzidos em informações gerenciais acessíveis a especialistas de negócio, gestores de risco e tomadores de decisão.
+
+Fazem parte das perspectivas analíticas do processo:
+
+\begin{itemize}
+	\item \textit{Dashboards} executivos: apresentam indicadores consolidados de exposição ao risco, perdas financeiras e distribuição de eventos;
+	\item \textit{Dashboards} analíticos: detalham o comportamento dos modelos preditivos e dos métodos de inferência causal;
+	\item \textit{Dashboard} de governança da \textit{API}: monitora a utilização dos serviços, registrando as inferências realizadas e os resultados armazenados em banco de dados.
+\end{itemize}
+
+Dessa maneira, o laboratório prático representa uma plataforma analítica completa com a integração das referidas camadas. O fluxo de dados é contínuo, iniciando-se pelo armazenamento das informações operacionais, passando pelos processamentos preditivo e causal, seguindo para a geração de recomendações contrafactuais e culminando com a disponibilização das informações por meio de serviços \textit{REST} e \textit{dashboards} gerenciais. Essa integração representa uma das principais contribuições práticas do trabalho, com a demonstração de ser viável a combinação de banco de dados, inteligência artificial, inferência causal, prescrição contrafactual e monitoramento \comentado{operacional}executivo em uma única arquitetura orientada a gestão de risco operacional.
+
+\section[Construção e persistência da base de dados]{Construção e persistência da base de dados}
+
+A construção da base de dados representa uma etapa fundamental para o desenvolvimento da solução proposta, uma vez que os modelos de aprendizado de máquina, os mecanismos de explicabilidade, os algoritmos de inferência causal e os módulos de prescrição contrafactual dependem diretamente da qualidade, da consistência e da representatividade dos dados utilizados. Em aplicações relacionadas à gestão de incidentes operacionais, o acesso a bases históricas completas e detalhadas é limitado por fatores regulatórios, restrições de confidencialidade e exigências relacionadas à proteção de informações corporativas sensíveis.
+
+No âmbito do sistema financeiro não foram identificadas bases públicas disponibilizadas por instituições financeiras contendo registros completos de perdas operacionais, fraudes, falhas de controles internos e eventos de risco operacional. Além das restrições impostas por normas de governança corporativa e sigilo bancário, a divulgação de tais informações pode representar riscos à reputação, financeiros e regulatórios. Como consequência, pesquisadores e profissionais enfrentam dificuldades para obter conjunto de dados adequados para treinamento e validação de modelos analíticos voltados à gestão de risco.\comentado{operacional}
+
+Diante desse cenário, optou-se pela construção de um ambiente experimental capaz de reproduzir características observadas em ambientes corporativos reais, ao mesmo tempo em que se mantém o controle sobre a geração dos registros e sobre os mecanismos responsáveis pela ocorrência dos eventos de risco. Com base nessa estratégia foi criado um ambiente experimental consistente, no qual as relações entre variáveis, controles internos, probabilidades de ocorrência e impactos financeiros pudessem ser observadas e analisadas de forma controlada.
+
+Além de possibilitar o treinamento dos modelos preditivos, a construção do ambiente experimental desempenhou papel relevante na avaliação dos métodos de explicabilidade e inferência causal empregados ao longo da pesquisa. Como as regras de geração dos dados são conhecidas, foi possível comparar os resultados produzidos pelos algoritmos com os mecanismos utilizados, de fato, na construção da base, propiciando o aumento da robustez das análises realizadas.
+
+A evolução da estratégia de armazenamento adotada ao longo do desenvolvimento do laboratório prático encontra-se representada na Figura \ref{fig:persistencia_dados}. No início utilizava-se \textit{script Python} para a geração de dados que eram persistidos em arquivo \textit{CSV}, sendo este utilizado para validação dos algoritmos. Com o amadurecimento da solução, os registros passaram a ser armazenados em banco de dados \textit{PostgreSQL} e, posteriormente, migrados para o repositório de dados gerenciado em nuvem do \textit{Supabase}. Essa medida permitiu a centralização de informações em um repositório único, compartilhado pelos modelos analíticos, pela \textit{API REST} e pelos \textit{dashboards} desenvolvidos para monitoramento e governança.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Processo de construção e persistência dos dados do ambiente analítico}
+    \label{fig:persistencia_dados}
+    \includegraphics[width=.5\textwidth]{persistencia_dados.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+Conforme ilustrado, o \textit{Supabase} atua como núcleo de persistência da plataforma, armazenando tanto os registros operacionais utilizados pelos modelos quanto os resultados produzidos pelas inferências realizadas pela \textit{API}. Assim, a camada de dados deixa de desempenhar apenas funções de armazenamento e passa a integrar a própria arquitetura do laboratório desenvolvido.
+
+\subsection[Construção da base sintética]{Construção da base sintética}
+
+O objetivo do desenvolvimento da estrutura de dados foi reproduzir cenários típicos de riscos operacionais observados em instituições financeiras, preservando características comumente encontradas em processos de negócios, mecanismos de controle e eventos de perdas. A fim de garantir consistência conceitual ao modelo estudado, a construção dos registros foi fundamentada em referências amplamente utilizadas na gestão de riscos, incluindo as categorias de eventos previstas pelo Acordo de Basileia e os princípios de governança corporativa e controles internos estabelecidos pelo \textit{framework COSO}.
+
+A base foi concebida com vistas à representação de operações sujeitas a diferentes níveis de exposição ao risco, possibilitando a ocorrência de eventos adversos em função da combinação de variáveis relacionadas a processos, frequência de transações, falhas de controle e contexto operacional. Cada registro gerado corresponde a uma observação independente, contendo atributos que representam características do ambiente\comentado{operacional} produtivo e indicadores utilizados pelos modelos de aprendizado de máquina.
+
+As informações são compostas por atributos relacionados à linha de negócio, à categoria de exposição ao risco, à existência de controles internos, à materialização de falhas de controle, à frequência operacional e aos valores financeiros associados às transações analisadas. A partir da combinação de tais elementos foram geradas tanto as variáveis explicativas quanto os resultados observados, permitindo a construção de um conjunto de dados adequado para classificação de incidentes e estimativa de perdas financeiras.
+
+Algumas das vantagens observadas na utilização de dados sintéticos no desenvolvimento do laboratório são a eliminação de restrições associadas ao acesso a informações reais de instituições financeiras e a possibilidade de definição explícita dos mecanismos responsáveis pela geração dos eventos de risco. Consequentemente, viabilizou-se a criação de um ambiente controlado para avaliação dos modelos preditivos e para validação das técnicas de explicabilidade, inferência causal e prescrição contrafactual aplicadas durante a pesquisa.
+
+A estrutura geral dos atributos utilizados na composição da base sintética é apresentada na Tabela \ref{tab:estrutura_dados}, enquanto as categorias de eventos e os elementos de governança empregados durante a geração dos registros são detalhados nas subseções seguintes.
+
+\begin{comment}
+\begin{table}[htb!]
+    \centering
+    \caption{Estrutura da Base Sintética Utilizada no Laboratório.}
+    \label{tab:estrutura_dados}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.26\textwidth} p{0.12\textwidth} p{0.27\textwidth} p{0.25\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Atributo} & \textbf{Tipo} & \textbf{Descrição} & \textbf{Utilização} \\ \hline
+        id\_transacao & Inteiro & Identificador único do registro & Controle e rastreabilidade \\
+        data\_evento & Data/Hora & Data de ocorrência do evento operacional & Análise temporal \\
+        linha\_negocio & Categórico & Linha de negócio associada ao registro & Segmentação operacional \\
+        categoria\_basileia & Categórico & Categoria de evento de risco operacional baseada no Acordo de Basileia & Classificação regulatória \\
+        valor\_transacao & Numérico & Valor financeiro associado à operação & Variável explicativa \\
+        alta\_frequencia\_tempo & Booleano & Indica ocorrência de operações em alta frequência temporal & Variável explicativa \\
+        controle\_coso & Booleano & Indica presença de mecanismo de controle baseado no \textit{framework COSO} & Variável explicativa \\
+        falha\_controle\_interno & Booleano & Indica ocorrência de falha nos controles internos & Variável explicativa \\
+        peso\_categoria & Numérico & Fator de severidade associado à categoria de risco & Variável explicativa \\
+        score\_risco & Numérico & Indicador sintético de exposição ao risco operacional & Variável derivada \\
+        probabilidade\_incidente & Numérico & Probabilidade estimada de ocorrência de incidente & Variável derivada \\
+        incidente\_risco & Booleano & Indica ocorrência de incidente operacional & Variável-alvo do Modelo A \\
+        prejuizo\_final & Numérico & Valor financeiro da perda operacional observada & Variável-alvo do Modelo B \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+\end{comment}
+
+% A cor alternada das linhas deve ser declarada antes de abrir o longtable
+\rowcolors{2}{gray!15}{white}
+
+% Define a largura da legenda do longtable para a largura total do texto
+\setlength{\LTcapwidth}{\textwidth}
+
+\begin{longtable}{p{0.26\textwidth} p{0.12\textwidth} p{0.27\textwidth} p{0.25\textwidth}}
+    
+    % 1. CABEÇALHO DA PRIMEIRA PÁGINA
+    \caption{Estrutura da base de dados utilizada no laboratório}
+    \label{tab:estrutura_dados} \\
+    \hline
+    \rowcolor{gray!30}
+    \textbf{Atributo} & \textbf{Tipo} & \textbf{Descrição} & \textbf{Utilização} \\ \hline
+    \endfirsthead
+
+    % 2. CABEÇALHO DAS PÁGINAS SEGUINTES
+    \multicolumn{4}{c}{{\tablename\ \thetable{} -- Continuação}} \\
+    \hline
+    \rowcolor{gray!30}
+    \textbf{Atributo} & \textbf{Tipo} & \textbf{Descrição} & \textbf{Utilização} \\ \hline
+    \endhead
+
+    % 3. RODAPÉ DAS PÁGINAS INTERMEDIÁRIAS (quando a tabela quebra)
+    \hline
+    \endfoot
+
+    % 4. RODAPÉ FINAL (última página da tabela)
+    \hline
+    \multicolumn{4}{c}{\footnotesize Fonte: Elaborado pelo autor (2026).} \\
+    \endlastfoot
+
+    % 5. DADOS DA TABELA
+    id\_transacao & UUID & Identificador único do registro & Controle e rastreabilidade \\
+    data\_evento & \textit{Timestamp} & Data de ocorrência do evento\comentado{operacional} praticado & Análise temporal \\
+    linha\_negocio & Categórico & Linha de negócio associada ao registro & Segmentação da operação \\
+    categoria\_basileia & Categórico & Categoria de evento de risco baseada no Acordo de Basileia & Classificação regulatória \\
+    valor\_transacao & Numérico & Valor financeiro associado à operação & Variável explicativa \\
+    alta\_frequencia\_tempo & Booleano & Indica registro de operações em alta frequência temporal & Variável explicativa \\
+    controle\_coso & Booleano & Indica presença de mecanismo de controle baseado no \textit{framework COSO} & Variável explicativa \\
+    falha\_controle\_interno & Booleano & Indica manifestação de falha nos controles internos & Variável explicativa \\
+    peso\_categoria & Numérico & Fator de severidade associado à categoria de risco & Variável explicativa \\
+    score\_risco & Numérico & Indicador sintético de exposição ao risco\comentado{operacional} & Variável derivada \\
+    probabilidade\_incidente & Numérico & Probabilidade estimada de materialização de incidente & Variável derivada \\
+    incidente\_risco & Booleano & Indica registro de incidente operacional & Variável-alvo do Modelo A \\
+    prejuizo\_final & Numérico & Valor financeiro da perda operacional observada & Variável-alvo do Modelo B \\ 
+\end{longtable}
+\FloatBarrier
+
+Conforme apresentado na Tabela \ref{tab:estrutura_dados}, a base sintética foi estruturada de modo a abranger variáveis relacionadas ao ambiente\comentado{operacional} produtivo, aos mecanismos de controle interno e aos impactos financeiros decorrentes dos eventos de risco. Essa composição proporcionou a elaboração de um conjunto de dados adequado para o treinamento dos modelos preditivos e para a aplicação dos métodos de explicabilidade, inferência causal e prescrição contrafactual.
+
+\subsection[Categorias de Basileia]{Categorias de Basileia}
+
+A classificação dos eventos de risco utilizada na elaboração da base de dados sintética foi fundamentada nas categorias adotadas pelo Comitê de Basileia. O uso dessa estrutura teve como propósito aproximar o ambiente experimental desenvolvido neste trabalho das práticas observadas em instituições financeiras e organizações submetidas a mecanismos formais de gestão de riscos.
+
+As categorias de Basileia foram incorporadas ao processo de geração dos dados por meio da variável \texttt{categoria\_basileia}, utilizada para representar diferentes naturezas de eventos operacionais capazes de produzir impactos financeiros, operacionais e reputacionais. Como consequência dessa classificação, a base de dados passou a representar diferentes padrões de risco e severidade, permitindo a exposição dos modelos a cenários operacionais distintos.
+
+Foram consideradas as seguintes categorias de eventos:
+
+\begin{itemize}
+	\item Fraude Interna;
+	\item Fraude Externa;
+	\item Práticas Trabalhistas e Segurança no Ambiente de Trabalho;
+	\item Clientes, Produtos e Práticas de Negócio;
+	\item Danos a Ativos Físicos;
+	\item Interrupções de Negócios e Falhas em Sistemas; e
+	\item Execução, Entrega e Gestão de Processos.
+\end{itemize}
+
+A adoção dessas categorias propiciou a representação de eventos frequentemente observados no contexto da gestão de risco operacional, abrangendo desde falhas processuais e deficiências de controle até ocorrências relacionadas a tecnologia, conduta e eventos externos.
+
+Cada categoria de risco recebeu um fator de severidade específico, representado pela variável \texttt{peso\_categoria}, com o objetivo de facilitar a interpretação dos resultados produzidos pelos modelos preditivos e pelas análises causais. Esse mecanismo contribuiu para a geração das variáveis associadas ao nível de risco e à estimativa das perdas financeiras, permitindo reproduzir diferentes níveis de criticidade entre os eventos simulados.
+
+Os pesos atribuídos não têm pretensão de reproduzir métricas regulatórias oficiais, sendo utilizados exclusivamente para introduzir diferentes níveis de criticidade no ambiente sintético desenvolvido.
+
+A Tabela \ref{tab:categorias_basileia} representa as categorias de Basileia consideradas na pesquisa e suas finalidades no contexto da geração do conjunto de dados sintético.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Categorias de eventos de risco operacional utilizadas na base sintética}
+    \label{tab:categorias_basileia}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.25\textwidth} p{0.60\textwidth} c}%p{0.05\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Categoria} & \textbf{Descrição} & \textbf{Peso} \\ \hline
+        Fraude Interna & Atos praticados por colaboradores ou terceiros internos visando ganho indevido & $2,0$ \\
+        Fraude Externa & Ações conduzidas por agentes externos à organização & $2,2$ \\
+        Práticas Trabalhistas & Eventos relacionados a relações de trabalho e ambiente ocupacional & $0,8$ \\
+        Clientes e Produtos & Problemas associados à oferta de produtos e serviços & $1,2$\\
+        Danos a Ativos Físicos & Eventos que resultam em perdas ou danos patrimoniais & $1,0$ \\
+        Falhas em Sistemas & Interrupções tecnológicas e indisponibilidade operacional & $1,8$ \\
+        Execução e Processos & Falhas operacionais associadas à execução de atividades e processos & $1,4$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+As categorias apresentadas constituem um dos elementos fundamentais no mecanismo de geração dos registros sintéticos, influenciando diretamente os níveis de risco atribuídos aos eventos e aos impactos financeiros observados. A maneira como esses elementos foram incorporados ao processo de geração dos dados é apresentada na subseção seguinte.
+
+\subsection[\textit{ground truth} do laboratório]{\textit{ground truth} do laboratório}
+
+Uma das principais características da estrutura de dados desenvolvida para esta pesquisa consiste na definição explícita dos mecanismos responsáveis pela geração dos dados. Ao contrário de bases históricas reais, nas quais as relações entre variáveis operacionais, controles internos, eventos de risco e perdas financeiras nem sempre podem ser observadas ou validadas de forma objetiva, o ambiente experimental elaborado neste trabalho foi construído a partir de regras previamente estabelecidas, permitindo conhecer integralmente os valores que originam os resultados observados. 
+
+Essa estrutura de geração controlada, denominada \textit{ground truth}, define as relações causais e operacionais utilizadas para reproduzir os registros que compõem a base de dados sintética. Tal abordagem permite não apenas o treinamento de modelos preditivos, mas também verificar se os mecanismos de explicabilidade, inferência causal e prescrição analíticas são capazes de recuperar e interpretar corretamente os padrões originalmente incorporados à base.
+
+Nesse contexto, o \textit{ground truth} foi estruturado de forma a representar uma cadeia causal simplificada, porém condizente com a realidade observada em ambientes corporativos sujeitos à gestão de riscos operacionais. A lógica principal do modelo parte da premissa de que a presença de controles internos baseados no \textit{framework COSO} contribui para a redução da probabilidade de surgimento de falhas de controle. Essas falhas, por sua vez, influenciam diretamente o nível de exposição ao risco e afetam a probabilidade de ocorrência de incidentes operacionais.
+
+Outros elementos participam da composição do risco, além dos mecanismos de controle, dentre eles destacando-se o valor financeiro das transações processadas, a frequência das atividades executadas e a categoria de risco associada ao evento analisado. A combinação de tais atributos contribui para a formação do \textit{score} de risco, variável utilizada como base para o cálculo da probabilidade de materialização de incidentes operacionais. 
+
+A partir do \textit{score} calculado, cada observação recebe uma probabilidade associada ao registro de incidente. A variável de incidente operacional é então gerada probabilisticamente, permitindo a simulação de diferentes cenários de exposição ao risco. Em seguida, os eventos classificados como incidentes passam a influenciar a geração das perdas financeiras observadas na base, estabelecendo uma relação explícita entre controles internos, falhas operacionais, eventos adversos e impactos financeiros.
+
+A Figura \ref{fig:logica_ground_truth} sintetiza a cadeia causal utilizada na construção do \textit{ground truth} do laboratório, mostrando as relações entre controles internos, exposição ao risco, ocorrência de incidentes e perdas financeiras.
+\begin{figure}[!htb]
+    \centering
+    \caption{Estrutura conceitual do ground truth do laboratório}
+    \label{fig:logica_ground_truth}
+    \includegraphics[width=.3\textwidth]{estrutura_conceitual.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[htb!]
+    \centering
+    \caption{Relações causais utilizadas na geração do conjunto sintético de dados}
+    \label{quadro:relacoes_causais}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.65\textwidth} p{0.25\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Relação} & \textbf{Efeito esperado} \\ \hline
+        Controles Internos (\textit{COSO}) $\rightarrow$ Falha de Controle Interno & Redução \\
+        Falha de Controle Interno $\rightarrow$ \textit{Score} de Risco & Aumento \\
+        Valor da Transação $\rightarrow$ \textit{Score} de Risco & Aumento \\
+        Categoria Basileia $\rightarrow$ \textit{Score} de Risco & Aumento \\
+        \textit{Score} de Risco $\rightarrow$ Probabilidade de Incidente & Aumento \\
+        Incidente Operacional $\rightarrow$ Perda Financeira & Aumento \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+
+Conforme ilustrado na Figura \ref{fig:logica_ground_truth}, os controles internos não afetam diretamente as perdas financeiras. Sua atuação ocorre de forma indireta, por meio da redução das falhas de controle interno, afetando o \textit{score} de risco, a probabilidade de ocorrência de eventos adversos e, consequentemente, os prejuízos observados. A existência dessa cadeia causal explícita foi fundamental para o desenvolvimento das análises realizadas posteriormente por meio dos \textit{frameworks SHAP, DoWhy, EconML} e \textit{DiCE}.
+
+A adoção de um \textit{ground truth} controlado caracteriza uma importante vantagem metodológica do laboratório, pois permite comparar as relações implementadas durante a geração dos dados com aquelas identificadas pelos modelos preditivos e causais. Dessa maneira, os resultados obtidos no decorrer da pesquisa podem ser avaliados não apenas sob a perspectiva do desempenho dos algoritmos, mas também quanto à sua capacidade de recuperar e interpretar corretamente os mecanismos responsáveis pela ocorrência dos eventos simulados.
+
+\section[Modelo A: predição de incidentes de risco operacional]{Modelo A: predição de incidentes de risco operacional}
+
+Uma vez definida a arquitetura da plataforma analítica, construída a base sintética e estabelecido o conjunto de relações causais utilizado para gerar os registros, foi implementado o algoritmo preditivo responsável por estimar eventos associados ao risco operacional. O primeiro componente desenvolvido foi o Modelo A, com o objetivo de identificar a probabilidade de ocorrência de incidentes operacionais a partir das características observadas em cada registro da base de dados.
+
+Uma das principais aplicações da inteligência artificial no contexto da governança corporativa e da gestão de riscos consiste na antecipação de eventos dessa natureza. A capacidade de identificar potenciais incidentes antes da efetivação das perdas torna possível a adoção de medidas preventivas, o fortalecimento de mecanismos de controle interno e o direcionamento dos esforços de monitoramento para os processos mais suscetíveis às falhas operacionais. Em ambientes financeiros, essa abordagem contribui tanto para a mitigação de prejuízos diretos quanto para o fortalecimento da conformidade regulatória e da resiliência organizacional.
+
+O classificador foi estruturado como uma tarefa de classificação supervisionada, com a finalidade de determinar se um dado registro estaria associado ou não à ocorrência de um incidente. As subseções a seguir apresentam a formulação do problema, os resultados obtidos durante o treinamento e a avaliação do algoritmo, assim como a análise de sua capacidade de classificação dos eventos de risco simulados no laboratório.
+
+\subsection[Formulação do problema]{Formulação do problema}
+
+O problema de predição de incidentes operacionais foi modelado como uma tarefa de classificação binária, na qual a variável-alvo corresponde ao atributo \texttt{incidente\_risco}, assumindo os valores ``$0$'' para ausência de incidente e ``$1$'' para ocorrência de incidente.
+
+Os atributos representativos dos fatores operacionais, financeiros e de governança presentes no ambiente simulado foram utilizados como variáveis explicativas. Dentre eles destacam-se a existência de controles internos baseados no \textit{framework COSO}, as ocorrências de falhas de controles internos, os valores financeiros das transações, as frequências das atividades executadas e os fatores de severidade associados às categorias de risco definidas pelo Comitê de Basileia.
+
+Empregou-se o algoritmo \textit{XGBoost Classifier} para o treinamento, o qual foi selecionado em função de sua elevada capacidade de modelar relações não lineares e capturar interações complexas entre variáveis, características frequentemente observadas em eventos relacionados ao risco operacional. A base de dados foi dividida em conjuntos independentes de treinamento e teste, permitindo a avaliação do desempenho do modelo sobre registros não utilizados durante a etapa de aprendizado e reduzindo o risco de \textit{overfitting}.
+
+\subsection[Avaliação do desempenho do modelo]{Avaliação do desempenho do modelo}
+
+O desempenho do Modelo A foi avaliado por meio de métricas amplamente utilizadas em problemas de classificação supervisionada. Foram consideradas a acurácia, precisão, revocação (\textit{recall}), medida \textit{F1} (\textit{$F_1$-Score}), área sob a curva \textit{ROC} (\textit{ROC AUC}) e perda logarítmica (\textit{Log Loss}), possibilitando uma avaliação abrangente da capacidade preditiva do algoritmo.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Métricas de desempenho do classificador (\textit{XGBoost})}
+    \label{tab:metricas_modelo_a}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.15\textwidth} c}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Métrica} & \textbf{Resultado} \\ \hline
+        Acurácia & $0,77$ \\
+        Precisão & $0,48$ \\
+        Revocação & $0,63$ \\
+        \textit{$F_1$-Score} & $0,55$ \\
+        \textit{ROC AUC} & $0,7861$ \\
+        \textit{Log Loss} & $0,5154$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os resultados apresentados na Tabela \ref{tab:metricas_modelo_a} demonstram desempenho satisfatório para os objetivos do laboratório. A acurácia de $77\%$ indica que o algoritmo classificou corretamente a maior parte dos registros analisados, enquanto o valor de \textit{ROC AUC} igual a $0,7861$ evidencia a capacidade consistente de distinção entre observações associadas e não associadas a incidentes operacionais.
+
+Observa-se, ainda, que o algoritmo apresentou \textit{recall} de $63\%$ para a classe positiva, indicando capacidade razoável de identificação dos eventos de incidentes operacionais existentes, de fato, na base de teste. Embora a precisão da classe positiva tenha sido inferior ao desempenho observado para a classe negativa, esse comportamento é esperado em cenários em que a ocorrência de incidentes representa apenas uma parcela do conjunto de observações.
+
+De modo geral, os resultados sugerem que o Modelo A possui potencial para atuar como mecanismo de apoio à identificação preventiva de eventos de risco, funcionando como primeira camada analítica da plataforma integrada proposta neste trabalho.
+
+\subsection[Análise da matriz de confusão]{Análise da matriz de confusão}
+
+Com o objetivo de refinar a compreensão dos resultados obtidos, foi realizada a análise da matriz de confusão produzida pelo algoritmo durante a etapa de teste.
+\begin{figure}[!htb]
+    \centering
+    \caption{Matriz de confusão do Modelo A \textit{(XGBoost)}}
+    \label{fig:matriz_confusao_xgboost}
+    \includegraphics[width=.9\textwidth]{01_matriz_confusao_xgboost.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A matriz de confusão mostra a distribuição dos acertos e erros de classificação produzidos pelo classificador. Foram identificados $940$ verdadeiros negativos, correspondentes aos registros corretamente classificados como situações sem incidente operacional. Ademais, o algoritmo identificou corretamente $210$ ocorrências de incidentes, representando os verdadeiros positivos da classificação.
+
+Por outro lado, foram observados $229$ falsos positivos, casos em que o modelo indicou a existência de incidente sem que este efetivamente estivesse presente no conjunto de teste, além de $121$ falsos negativos, correspondentes às ocorrências classificadas incorretamente como situações sem risco.
+
+Sob a perspectiva da gestão de riscos, os falsos negativos representam a categoria mais sensível de erro, uma vez que representam situações potencialmente críticas que deixariam de ser sinalizadas para monitoramento preventivo. Ainda assim, a quantidade observada foi relativamente reduzida quando comparada ao volume total de registros analisados, demonstrando capacidade consistente do algoritmo em identificar padrões associados à ocorrência de incidentes operacionais.
+
+A análise da matriz de confusão complementa as métricas apresentadas anteriormente e reforça a adequação do Modelo A como mecanismo de suporte à identificação precoce de riscos. Os resultados obtidos demonstram que a combinação entre dados operacionais, atributos de governança e variáveis financeiras permitiu construir um classificador capaz de capturar relações relevantes para a previsão dos eventos simulados no laboratório.
+
+Em suma, os resultados tornam evidentes que o Modelo A apresentou desempenho satisfatório na tarefa de predição de incidentes de risco operacional, alcançando níveis coerentes de acerto e capacidade razoável de identificação de eventos críticos. A utilização do algoritmo \textit{XGBoost} mostrou-se adequada para o contexto analisado, permitindo a construção de um elemento preditivo robusto e compatível com os objetivos da plataforma analítica proposta.
+
+Contudo, a simples obtenção de previsões não é suficiente para embasar decisões no ambiente de governança corporativa e gestão de riscos. Faz-se necessário compreender quais fatores influenciaram as classificações realizadas pelo algoritmo. Nesse contexto, a seção seguinte apresenta a análise de explicabilidade do algoritmo por meio da técnica \textit{SHAP}, tornando possível a identificação da contribuição individual das variáveis para a geração das previsões, assim como a ampliação da transparência do processo automatizado de decisão.
+
+\section[Modelo B: estimativa de perdas financeiras]{Modelo B: estimativa de perdas financeiras}
+
+Após identificada a probabilidade de ocorrência de incidentes por meio do Modelo A, a etapa seguinte do laboratório consistiu em estimar os impactos financeiros associados aos eventos de risco. Com esse propósito foi desenvolvido o Modelo B, responsável por prever o valor monetário das perdas decorrentes dos incidentes simulados na base de dados.
+
+A estimativa de perdas financeiras representa uma atividade relevante no contexto da gestão de riscos, pois possibilita avaliar a probabilidade de ocorrência de eventos adversos e suas potenciais consequências econômicas. Em instituições financeiras, essa capacidade pode contribuir para a definição de prioridades de tratamento, alocação de recursos para mitigação e fortalecimento dos mecanismos de controles internos.
+
+Enquanto o Modelo A atua na identificação da ocorrência de incidentes, o Modelo B estima a magnitude dos prejuízos associados aos eventos observados. As subseções seguintes apresentam a formulação do problema, os resultados obtidos durante a avaliação da solução proposta e a análise do comportamento das previsões produzidas pelo algoritmo.
+
+\subsection[Formulação do problema]{Formulação do problema}
+
+O problema foi modelado como uma tarefa supervisionada de regressão, atuando como variável-alvo o atributo \texttt{prejuizo\_final}, que corresponde ao valor financeiro associado aos eventos operacionais simulados no laboratório.
+
+As informações relacionadas ao ambiente executivo, aos mecanismos de controle interno e às características dos registros analisados foram utilizadas como variáveis explicativas. Dentre os principais atributos empregados, destacam-se a ocorrência de incidentes operacionais, os valores financeiros das transações processadas, a presença de controles internos fundamentados no \textit{framework COSO}, a ocorrência de falhas de controle e as categorias de eventos adversos adotadas conforme o Acordo de Basileia.
+
+Para o treinamento do modelo foi utilizado o algoritmo \textit{XGBoost Regressor}, selecionado em função de sua capacidade de representar relações não lineares e de lidar adequadamente com conjuntos de dados que contêm diferentes níveis de variabilidade. Da mesma maneira como ocorreu no Modelo A, a base de dados foi dividida em conjuntos independentes de treinamento e teste, permitindo a avaliação da capacidade de generalização do algoritmo sobre observações não utilizadas durante o aprendizado.
+
+\subsection[Avaliação do desempenho do modelo]{Avaliação do desempenho do modelo}
+
+O desempenho do Modelo B foi avaliado por meio de métricas empregadas tradicionalmente em problemas de regressão. Foram considerados o erro absoluto médio (\textit{mean absolute error -- MAE}), a raiz do erro quadrático médio (\textit{root mean squared error -- RMSE}) e o coeficiente de determinação ($R^2$), possibilitando a avaliação simultânea da precisão das estimativas e a capacidade explicativa do algoritmo.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Métricas de desempenho do Modelo B (\textit{XGBoost Regressor})}
+    \label{tab:metricas_modelo_b}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.15\textwidth} r}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Métrica} & \textbf{Resultado} \\ \hline
+        \textit{MAE} & $427,66$ \\
+        \textit{RMSE} & $1.656,12$ \\
+        $R^2$ & $0,6871$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os resultados apresentados na Tabela \ref{tab:metricas_modelo_b} indicam desempenho compatível com os objetivos definidos para o laboratório. O valor de \textit{MAE} igual a R\$ $427,66$ demonstra que, em média, as previsões produzidas pelo algoritmo apresentaram desvio relativamente reduzido em relação aos valores efetivamente observados. O \textit{RMSE} de R\$ $1.656,12$ aponta a existência de alguns erros mais elevados em registros específicos, comportamento esperado em cenários contendo perdas financeiras de diferentes grandezas.
+
+O coeficiente de determinação ($R^2$) indica que aproximadamente $68,7\%$ da variabilidade observada nos prejuízos financeiros foi explicada pelo Modelo B. Considerando a natureza complexa dos fenômenos associados ao risco operacional e a elevada dispersão usualmente encontrada em eventos financeiros, esse resultado pode ser considerado satisfatório para os propósitos da pesquisa.
+
+De modo geral, os indicadores demonstram que o algoritmo foi capaz de capturar relações relevantes entre os fatores executivos, os mecanismos de controle e os impactos financeiros observados na base de dados, fornecendo estimativas consistentes para apoiar o processo de análise de risco.
+
+\subsection[Análise das previsões e dos resíduos]{Análise das previsões e dos resíduos}
+
+A análise gráfica das previsões produzidas pelo algoritmo e da distribuição dos erros observados foi feita em complemento à avaliação quantitativa dos relatórios.
+\begin{figure}[!htb]
+    \centering
+    \caption{Comparação entre valores reais e valores previstos pelo Modelo B}
+    \label{fig:modelo_b_real_vs_previsto}
+    \includegraphics[width=.75\textwidth]{09_modelo_b_real_vs_previsto.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:modelo_b_real_vs_previsto} apresenta a relação entre os valores reais observados na base de testes e as estimativas geradas pelo algoritmo. A linha diagonal representa a situação ideal, na qual os valores previstos coincidem exatamente com os prejuízos observados.
+
+Observa-se uma concentração significativa dos pontos em torno da reta de referência, indicando aderência satisfatória entre previsões e valores reais para grande parte dos registros analisados. Verifica-se, também, aumento da dispersão à medida que os valores envolvidos tornam-se mais elevados, comportamento frequentemente observado em problemas de regressão envolvendo eventos financeiros de alta severidade.
+
+Apesar dessas variações, a distribuição dos pontos sugere que o modelo conseguiu reproduzir adequadamente os padrões predominantemente presentes na base de dados, apresentando desempenho consistente na estimativa das perdas financeiras.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Importância das variáveis utilizadas pelo Modelo B}
+    \label{fig:modelo_b_importancia}
+    \includegraphics[width=\textwidth]{10_modelo_b_importancia.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:modelo_b_importancia} apresenta o grau de relevância das variáveis explicativas utilizadas pelo Modelo B durante a estimativa de perdas financeiras. Verifica-se que a variável \texttt{valor de transação} exerceu a maior influência sobre as previsões realizadas, seguida pelas variáveis associadas ao \texttt{controle \textit{COSO}} à linha de negócio \texttt{comercial} e à categoria \texttt{execução de processos}. Esse comportamento evidencia que aspectos financeiros, operacionais e de governança contribuíram em conjunto para determinar os prejuízos estimados pelo algoritmo.
+
+Esse resultado apresenta alinhamento com a lógica de geração dos dados sintéticos estabelecida no \textit{ground truth} do laboratório. O destaque atribuído ao valor das transações indica que o volume financeiro das operações tende a exercer influência mais significativa sobre os prejuízos previstos pelo modelo. \comentado{constitui um dos principais fatores associados à estimativa de perdas, comportamento esperado em cenários de risco nos quais transações de maior valor tendem a potencializar os impactos econômicos decorrentes da materialização de eventos adversos.} 
+
+Em complemento, a relevância observada para a variável associada aos controles fundamentados no \textit{framework COSO} reforça a influência dos mecanismos de governança e controle interno sobre os resultados produzidos pelo algoritmo. Também se destaca a contribuição de características relacionadas às linhas de negócio e às categorias de risco operacional, evidenciando que o contexto organizacional no qual os eventos ocorrem exerce papel importante na determinação da severidade financeira estimada. Ademais, esses resultados demonstram coerência entre os padrões identificados pelo modelo e a estrutura conceitual utilizada na construção da base sintética. 
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Distribuição dos resíduos do Modelo B}
+    \label{fig:modelo_b_residuos}
+    \includegraphics[width=\textwidth]{11_modelo_b_residuos.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:modelo_b_residuos} apresenta a distribuição dos resíduos produzidos pelo modelo, correspondentes à diferença entre os valores observados e os previstos.
+
+Observa-se concentração significativa dos resíduos em torno da linha de referência situada em $0$, indicando ausência de tendência sistemática de superestimação ou subestimação das perdas. Também é possível identificar alguns pontos mais distantes da região central, associados aos eventos de maior severidade financeira presentes na base de dados.
+
+Esse comportamento é compatível com o padrão observado na Figura \ref{fig:modelo_b_real_vs_previsto} e contribui para explicar a diferença existente entre os valores de \textit{MAE} e \textit{RMSE}. Embora alguns registros representem erros mais elevados, a maior parte das observações concentra-se em uma faixa reduzida de desvio, evidenciando estabilidade geral das previsões produzidas pelo algoritmo.
+
+Os resultados apresentados demonstram que o Modelo B foi capaz de estimar os prejuízos financeiros associados aos eventos de risco operacional simulados no laboratório de maneira satisfatória. As métricas de desempenho, a aderência observada entre valores reais e previstos e o comportamento dos resíduos indicam que o algoritmo conseguiu capturar padrões relevantes presentes na base de dados sintética, produzindo estimativas compatíveis com os objetivos da plataforma proposta.
+
+Entretanto, assim como ocorre nos problemas de classificação, a obtenção de previsões precisas não é suficiente para garantir transparência e confiança na utilização dos modelos. Faz-se necessário compreender quais fatores contribuíram para as decisões produzidas pelos algoritmos. Nesse contexto, a próxima seção aborda a análise de explicabilidade baseada na técnica \textit{SHAP}, permitindo identificar a influência individual das variáveis nas previsões realizadas pelos Modelos A e B, bem como ampliar a interpretabilidade da solução analítica desenvolvida.
+
+\section[Explicabilidade dos modelos com \textit{SHAP}]{Explicabilidade dos modelos com \textit{SHAP}}
+
+Ainda que os resultados obtidos pelos Modelos A e B tenham demonstrado capacidade satisfatória para classificação de incidentes e estimativa de perdas financeiras, o uso de algoritmos de aprendizado de máquina em processos decisórios exige mecanismos adicionais de transparência e interpretabilidade. Em cenários associados à governança corporativa e à gestão de riscos, não basta apenas produzir previsões precisas; é necessário compreender quais fatores contribuíram para que fossem gerados.
+
+Nesse viés, foi empregada a técnica \textit{SHAP (SHapley Additive exPlanations)}, permitindo identificar a contribuição individual das variáveis explicativas para os resultados produzidos pelos algoritmos. Essa abordagem possibilita a interpretação do processo decisório do algoritmo, reduzindo o efeito ``caixa-preta'' frequentemente associado aos métodos de aprendizado de máquina de elevada complexidade.
+
+As análises realizadas tiveram o objetivo de verificar se os fatores identificados como mais relevantes pelo modelo eram compatíveis com os mecanismos estabelecidos durante a construção do \textit{ground truth} do laboratório experimental.
+
+\subsection[\textit{Ranking} das variáveis mais influentes]{\textit{Ranking} das variáveis mais influentes}
+
+A etapa inicial de análise de explicabilidade consistiu na elaboração de um \textit{ranking} consolidado das variáveis com maior influência sobre as previsões produzidas pelo Modelo A.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Variáveis mais influentes segundo a análise \textit{SHAP}}
+    \label{tab:variaveis_analise_shap}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.25\textwidth} r}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Variável} & \textbf{Importância (\%)} \\ \hline
+        Falha de Controle & $31,57$ \\
+        Valor da Transação & $18,30$ \\
+        Peso da Categoria & $16,56$ \\
+        Alta Frequência & $14,53$ \\
+        Controle \textit{COSO} & $8,45$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os resultados apresentados na Tabela \ref{tab:variaveis_analise_shap} demonstram que a variável \texttt{falha de controle interno} exerceu a maior influência sobre as previsões geradas pelo modelo, representando aproximadamente $31,57\%$ da importância total observada. Em seguida, destacam-se o valor financeiro das transações, o fator de severidade associado à categoria de risco e a frequência das atividades processadas.
+
+Esse resultado mostra alinhamento com a lógica adotada durante a construção do ambiente experimental. Conforme definido no \textit{ground truth}, as falhas de controle interno constituem um dos principais elementos responsáveis pelo aumento da exposição ao risco, influenciando diretamente a probabilidade de ocorrência de incidentes operacionais.
+
+Além disso, as variáveis relacionadas ao contexto financeiro e operacional também apresentaram influência significativa sobre as previsões. Tal comportamento sugere que o algoritmo foi capaz de capturar adequadamente os mecanismos empregados na geração dos dados sintéticos, produzindo resultados coerentes com a estrutura conceitual estabelecida durante o desenvolvimento da pesquisa.
+
+\subsection[Análise global dos impactos das variáveis]{Análise global dos impactos das variáveis}
+
+Com o objetivo de aprofundar a interpretação dos resultados, foi analisada a distribuição dos valores \textit{SHAP} para cada variável explicativa.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{\textit{SHAP Summary Plot} do Modelo A}
+    \label{fig:shap_summary}
+    \includegraphics[width=\textwidth]{02_shap_summary.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:shap_summary} apresenta a distribuição dos impactos produzidos por cada variável nas previsões realizadas pelo Modelo A. Quanto mais distante encontra-se um ponto, maior tende a ser sua contribuição positiva ou negativa para a classificação do registro analisado.
+
+No gráfico é possível observar que a variável associada às falhas de controle interno apresenta os maiores níveis de influência, reforçando os resultados observados anteriormente na Tabela \ref{tab:variaveis_analise_shap}. Pode-se verificar, também, que valores elevados de transação e maiores fatores de severidade associados às categorias de risco tendem a aumentar a probabilidade de ocorrência de incidentes operacionais.
+
+Por outro lado, a presença de controles internos fundamentados no \textit{framework COSO} contribui predominantemente para a redução do risco previsto pelo algoritmo. Esse resultado é consistente com a lógica causal adotada na construção do laboratório e sugere que o modelo foi capaz de identificar adequadamente os efeitos protetivos atribuídos aos mecanismos de controle.
+
+\subsection[Importância relativa das variáveis]{Importância relativa das variáveis}
+
+Complementando a análise feita anteriormente, foi elaborado um gráfico consolidado de importância média absoluta das variáveis explicativas.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Importância média das variáveis segundo \textit{SHAP}}
+    \label{fig:shap_bar}
+    \includegraphics[width=\textwidth]{03_shap_bar.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:shap_bar} apresenta a relevância média das variáveis consideradas pelo algoritmo durante o processo de classificação. Os resultados confirmam a proeminência das falhas de controle interno, seguidas pelo valor das transações, pelo peso atribuído às categorias de risco e pela frequência operacional das atividades.
+
+O comportamento observado ratifica a consistência entre os resultados produzidos pela técnica \textit{SHAP} e os mecanismos estabelecidos originalmente no ambiente experimental. De modo geral, as variáveis classificadas como mais relevantes correspondem exatamente aos elementos utilizados para compor os indicadores de risco empregados na geração dos dados sintéticos.
+
+Sob a perspectiva da gestão de riscos, esse resultado possui relevância adicional, pois demonstra que as previsões não foram influenciadas por fatores aleatórios ou por relações espúrias encontradas nos dados. Pelo contrário, os elementos destacados pelo \textit{SHAP} apresentam ligação direta com os mecanismos de controle, exposição ao risco e materialização de eventos adversos modelados na pesquisa.
+
+As análises conduzidas por meio da técnica \textit{SHAP} proporcionaram a ampliação da transparência dos Modelos A e B, possibilitando a identificação dos fatores que mais influenciaram as previsões realizadas. Os resultados demonstraram forte alinhamento entre as variáveis apontadas como relevantes pelo algoritmo e os mecanismos estabelecidos durante a construção do \textit{ground truth} do laboratório experimental.
+
+Os destaques foram atribuídos às variáveis de falhas de controle interno, de valores financeiros das transações, de fatores de severidade associados às categorias de risco e de presença de controle fundamentados no \textit{framework COSO}. A convergência entre a lógica de geração dos dados e os fatores identificados pelo modelo aumenta a confiança nos resultados preditivos obtidos e reforça a consistência metodológica da solução proposta.
+
+Entretanto, a identificação dos fatores mais relevantes não permite concluir, por si só, que exista uma relação de causa e efeito entre as variáveis analisadas. Nesse contexto, a seção seguinte avança da explicabilidade para a inferência causal, utilizando o \textit{framework DoWhy} para investigar o impacto dos controles internos sobre as perdas financeiras observadas no experimento.
+
+\section[Inferência causal com \textit{DoWhy}]{Inferência causal com \textit{DoWhy}}
+
+Ainda que os modelos preditivos desenvolvidos nas etapas anteriores tenham demonstrado capacidade satisfatória para classificação de incidentes e estimativa de perdas financeiras, os resultados obtidos por técnicas de aprendizado de máquina não permitem concluir a existência de relações causais entre as variáveis analisadas. Em outras palavras, a identificação de associações estatísticas relevantes não implica necessariamente a existência de uma relação de causa e efeito entre os fenômenos observados.
+
+No contexto da gestão de riscos, essa distinção é particularmente importante. A constatação de que instituições financeiras que dispõem de controles internos mais robustos tendem a apresentar menores perdas financeiras não permite afirmar, isoladamente, que tais controles sejam os responsáveis diretos pela redução dos prejuízos observados. Faz-se necessário empregar métodos específicos de inferência causal capazes de isolar o efeito do tratamento estudado e reduzir a influência de fatores de confusão.
+
+Com vistas a atingir esse propósito foi utilizado o \textit{framework DoWhy} para estimar o impacto causal associado à presença de controles internos baseados no \textit{framework COSO} sobre os prejuízos financeiros produzidos no ambiente experimental. A análise teve como referência a estrutura causal previamente definida no \textit{ground truth}, possibilitando a comparação dos efeitos identificados pelo algoritmo com os mecanismos utilizados na geração da base de dados sintética.
+
+\subsection[Definição da hipótese causal]{Definição da hipótese causal}
+
+O processo de investigação causal foi estruturado a partir da hipótese de que mecanismos de controle interno fundamentados no \textit{COSO} exercem influência sobre a redução das perdas financeiras associadas aos eventos de risco operacional.
+
+Nesse sentido, a variável \texttt{controle\_coso} foi definida como sendo de tratamento (\textit{treatment}), enquanto o atributo \texttt{prejuizo\_final} foi utilizado como sendo de resultado (\textit{outcome}). Ademais, foram considerados fatores relacionados às categorias de risco operacional e às linhas de negócio da organização, que poderiam influenciar tanto a adoção de controles internos quanto os valores financeiros observados.
+
+A formulação dessa hipótese está alinhada à estrutura de geração dos dados sintéticos desenvolvida no laboratório, na qual os controles internos atuam indiretamente sobre os prejuízos por meio da redução das falhas de controle, da diminuição da exposição ao risco e da consequente redução da probabilidade de ocorrência de incidentes operacionais.
+
+\subsection[Estrutura causal do experimento]{Estrutura causal do experimento}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{\textit{DAG} causal utilizado na análise com \textit{DoWhy}}
+    \label{fig:dag_dowhy}
+    \includegraphics[width=.8\textwidth]{04_dag_dowhy.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A modelagem causal encontra-se representada por meio de um grafo acíclico direcionado (\textit{directed acyclic graph -- DAG}), utilizado para mostrar as relações de dependência entre as variáveis consideradas na análise.
+
+A Figura \ref{fig:dag_dowhy} apresenta a estrutura causal utilizada durante a estimação dos efeitos de tratamento. É possível observar que as variáveis referentes à linha de negócio e à categoria de risco operacional influenciam simultaneamente o nível de controle interno adotado pela instituição e os prejuízos financeiros observados, caracterizando potenciais fatores de confusão.
+
+Além disso, o diagrama mostra a cadeia causal estabelecida no \textit{ground truth} do laboratório, na qual os controles internos afetam a ocorrência de falhas operacionais, influenciam a materialização de incidentes e, consequentemente, impactam os prejuízos financeiros produzidos pelos eventos analisados.
+
+A definição explícita do \textit{DAG} desempenha papel relevante na estimativa causal, pois permite determinar os ajustes necessários para o controle dos fatores de confusão e fornece maior transparência ao processo de inferência.
+
+\subsection[Estimação do efeito causal]{Estimação do efeito causal}
+
+Após estabelecida a estrutura causal do problema, foi realizada a estimação do efeito médio do tratamento (\textit{average treatment effect -- ATE}), possibilitando quantificar o impacto associado à presença dos controles internos.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Resultados da análise causal com \textit{DoWhy}}
+    \label{tab:ate_dowhy}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.40\textwidth} r}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Métrica} & \textbf{Resultado} \\ \hline
+        Efeito Médio do Tratamento \textit{(ATE)} & $-\:988,32$ \\
+        Teste Placebo & $-\:8,80$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os resultados apresentados na Tabela \ref{tab:ate_dowhy} indicam que a presença de controles internos fundamentados no \textit{framework COSO} esteve associada a uma redução média de aproximadamente R\$ $988,32$ nos prejuízos financeiros observados no experimento.
+
+O sinal negativo do \textit{ATE} indica que a adoção dos controles produz efeito redutor sobre a variável de resultado analisada. Em termos práticos, os resultados sugerem que registros associados à presença de controles internos tendem a apresentar perdas financeiras inferiores às observadas em situações equivalentes sem a adoção dos mesmos mecanismos de governança.
+
+O valor estimado apresenta consistência com a lógica implementada durante a construção da base de dados sintética. De acordo com o que foi estabelecido no \textit{ground truth}, os controles internos não atuam diretamente sobre os prejuízos financeiros, mas reduzem a probabilidade de ocorrência de falhas de controle, influenciando a concretização dos incidentes operacionais e seus respectivos impactos econômicos.
+
+\subsection[Validação da robustez dos resultados]{Validação da robustez dos resultados}
+
+Além da estimação do efeito causal médio, realizou-se um teste placebo com o objetivo de avaliar a robustez da inferência produzida pelo algoritmo. 
+
+O princípio do teste consiste em substituir artificialmente o tratamento original por uma variável sem relação causal com o resultado analisado. Caso o método esteja especificado de forma adequada, é de se esperar que o efeito estimado seja próximo de zero.
+
+Conforme apresentado na Tabela \ref{tab:ate_dowhy}, o valor obtido no teste placebo foi de aproximadamente $-\:8,80$, significativamente inferior ao efeito identificado para o tratamento real. Esse resultado ratifica a consistência da análise causal e reduz a probabilidade de que o efeito observado decorra exclusivamente de associações espúrias ou de artefatos estatísticos presentes na base de dados.
+
+Embora o laboratório tenha sido desenvolvido em ambiente controlado, a aplicação de mecanismos de validação permanece importante para demonstrar a efetividade das técnicas empregadas na recuperação correta das relações previamente definidas durante a geração dos dados.
+
+Os resultados obtidos por meio do \textit{framework DoWhy} demonstraram que a presença de controles internos baseados no \textit{framework COSO} exerce efeito causal redutor sobre os prejuízos financeiros observados no ambiente experimental. A estimativa de redução média de aproximadamente R\$ $988$ por ocorrência apresentou alinhamento com a estrutura estabelecida no \textit{ground truth}, reforçando a consistência metodológica da pesquisa.
+
+A inferência causal representou um avanço na identificação de padrões estatísticos para a investigação de relações de causa e efeito, permitindo responder diretamente a questões associadas à efetividade dos mecanismos de controle interno, diferentemente das análises preditivas e de explicabilidade apresentadas nas seções anteriores.
+
+Ainda que o efeito médio causal forneça uma visão consolidada do impacto dos controles internos, ele não permite identificar se todos os segmentos da organização são beneficiados igualmente. Nesse viés, a próxima seção amplia a análise utilizando o \textit{framework EconML} para investigar os efeitos heterogêneos do tratamento, permitindo avaliar como o benefício dos controles varia entre as diversas linhas de negócio e categorias de risco operacional.
+
+\section[Efeitos heterogêneos do tratamento com \textit{EconML}]{Efeitos heterogêneos do tratamento com \textit{EconML}}
+
+A análise causal apresentada na seção anterior possibilitou a estimação do efeito médio associado à adoção de controles internos fundamentados no \textit{framework COSO}, identificando redução média aproximada de R\$ $988$ nos prejuízos financeiros observados na plataforma analítica. Contudo, o efeito médio do tratamento (\textit{ATE}) representa apenas uma visão agregada do fenômeno analisado.
+
+Em ambientes corporativos reais, diferentes linhas de negócio e categorias de risco operacional podem responder de maneiras diferentes à implementação de mecanismos de controle interno. Dessa forma, torna-se importante investigar se os benefícios observados são uniformemente distribuídos ou se determinados segmentos apresentam maior sensibilidade à adoção dos controles.
+
+Para este fim foi empregado o \textit{framework EconML}, possibilitando estimar os efeitos condicionais médios do tratamento (\textit{conditional average treatment effects -- CATE}). Tal abordagem permite identificar como o efeito causal varia em diferentes grupos de observações, ampliando o entendimento acerca da efetividade dos controles internos em cenários distintos.
+
+\subsection[Estimação dos efeitos heterogêneos]{Estimação dos efeitos heterogêneos}
+
+A análise utilizou a mesma estrutura causal empregada na etapa anterior, mantendo a variável \texttt{controle\_coso} como tratamento e a variável \texttt{prejuizo\_final} como resultado de interesse.
+
+Ao contrário do \textit{ATE}, que resume o impacto médio observado em toda a população, o \textit{CATE} procura estimar a intensidade do tratamento para grupos específicos de observações. Essa característica possibilita identificar situações nas quais os controles internos produzem benefícios mais expressivos ou menos relevantes.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Resultado consolidado da análise de efeitos heterogêneos}
+    \label{tab:cate_econml}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.18\textwidth} c}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Métrica} & \textbf{Resultado} \\ \hline
+        \textit{CATE} Médio & $-\:958,88$ \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+O resultado apresentado na Tabela \ref{tab:cate_econml} indica que o efeito heterogêneo médio estimado foi de aproximadamente R\$ $-\: 958,88$, encontrando-se próximo ao efeito médio obtido por meio do \textit{DoWhy} e sugerindo consistência entre os resultados produzidos por ambos os \textit{frameworks}.
+
+A pequena diferença observada entre o \textit{ATE} e a média dos \textit{CATE}s decorre das características dos métodos utilizados pelos \textit{frameworks} e não altera a interpretação geral dos resultados.
+
+Todavia, a principal contribuição da análise não está no valor médio obtido, mas nas diferenças observadas entre segmentos específicos da base de dados. Essa heterogeneidade torna possível a compreensão de quais contextos são mais beneficiados pela presença de controles internos estruturados.
+
+\subsection[Distribuição individual dos efeitos causais]{Distribuição individual dos efeitos causais}
+
+A distribuição individual dos efeitos estimados pelo modelo é apresentada a seguir\comentado{na Figura \ref{fig:econml_cate}}:
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Distribuição dos efeitos heterogêneos estimados pelo \textit{EconML}}
+    \label{fig:econml_cate}
+    \includegraphics[width=\textwidth]{05_econml_cate.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+O gráfico representado na Figura \ref{fig:econml_cate} ilustra a distribuição dos efeitos causais individuais estimados pelo algoritmo. Observa-se que os valores não se encontram em um único ponto, apresentando dispersão ao longo da distribuição.
+
+Esse comportamento demonstra que os controles internos não produzem efeito homogêneo em todas as observações da base de dados. Enquanto alguns registros apresentam reduções dos prejuízos financeiros mais modestas, outros demonstram benefícios significativamente superiores à média observada.
+
+A heterogeneidade identificada reforça a importância da análise segmentada dos efeitos causais, sobretudo em ambientes organizacionais caracterizados por diferentes perfis operacionais, níveis de exposição ao risco distintos e variadas estruturas de controle interno.
+
+\subsection[Análise por linha de negócio]{Análise por linha de negócio}
+
+Visando o aprofundamento da interpretação dos resultados, os efeitos estimados foram agrupados por linha de negócio.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Benefício médio dos controles \textit{COSO} por linha de negócio}
+    \label{fig:econml_linha_negocio}
+    \includegraphics[width=\textwidth]{06_econml_linha_negocio.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:econml_linha_negocio} apresenta os valores médios estimados para cada linha de negócio considerada no laboratório experimental.
+
+Todas as linhas analisadas apresentam benefícios associados à adoção dos controles internos, evidenciando efeito causal redutor dos prejuízos financeiros em todos os segmentos observados. Entretanto, a intensidade desse benefício variou de forma significativa entre os grupos.
+
+A linha de negócio \texttt{Comercial} apresentou o maior efeito estimado, com redução média aproximada de R\$ $1.071,96$ nos prejuízos financeiros observados. Em seguida destacam-se os segmentos de \texttt{Tesouraria} e \texttt{Varejo}, que também apresentaram benefícios superiores à média geral.
+
+Em contrapartida, os menores efeitos foram observados nos segmentos de \texttt{Gestão de Ativos} e \texttt{Cartões}. Ainda que o benefício permaneça positivo do ponto de vista de redução de perdas, os resultados sugerem menor sensibilidade desses últimos segmentos às intervenções associadas aos controles internos modelados no laboratório.
+
+Tais diferenças demonstram que estratégias de mitigação de riscos podem produzir retornos distintos conforme as características operacionais de cada área da organização.
+
+\subsection[Análise por categoria de risco operacional]{Análise por categoria de risco operacional}
+
+Além da segmentação por linha de negócio, os efeitos heterogêneos também foram avaliados de acordo com as categorias de risco operacional adotadas pelo Comitê de Basileia.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Benefício médio dos controles \textit{COSO} por categoria de risco operacional}
+    \label{fig:econml_categoria_basileia}
+    \includegraphics[width=\textwidth]{07_econml_categoria_basileia.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:econml_categoria_basileia} apresenta a distribuição dos benefícios estimados para cada categoria de risco operacional considerada na pesquisa.
+
+Observa-se que os maiores efeitos foram identificados na categoria \texttt{Clientes, Produtos e Práticas de Negócio}, cuja redução média estimada ultrapassou R\$ $1.080$. Também foram observados benefícios expressivos nas categorias associadas à \texttt{Fraude Externa} e \texttt{Fraude Interna}.
+
+De outra forma, categorias relacionadas a \texttt{Danos a Ativos Físicos} e \texttt{Práticas Trabalhistas} representaram efeitos relativamente menores, embora ainda positivos sob a perspectiva da mitigação de perdas.
+
+Os resultados sugerem que a efetividade dos controles internos não depende apenas da estrutura organizacional na qual são aplicados, mas também da natureza do risco que está sendo tratado. Assim, determinadas categorias de eventos operacionais podem apresentar ganhos mais expressivos decorrentes do fortalecimento dos mecanismos de controle e governança.
+
+O \textit{framework EconML} produziu resultados capazes de demonstrar que os benefícios associados à adoção de controles internos não estão distribuídos de maneira uniforme entre todos os registros analisados. Ainda que o efeito causal médio observado tenha permanecido próximo aos valores estimados anteriormente pelo \textit{framework DoWhy}, foram identificadas diferenças consideráveis entre linhas de negócio e categorias de risco operacional.
+
+Os maiores benefícios foram observados no segmento \texttt{Comercial} e na categoria \texttt{Clientes, Produtos e Práticas de Negócio}, evidenciando que determinados contextos organizacionais apresentam maior potencial de redução de perdas a partir do fortalecimento dos mecanismos de controle interno.
+
+A agregação da análise de efeitos heterogêneos amplia a capacidade analítica da plataforma proposta, possibilitando não apenas a verificação da existência de relações causais, como também a compreensão de onde os benefícios das intervenções tendem a ser mais significativos.
+
+Entretanto, mesmo conhecendo os efeitos causais e sua distribuição entre diferentes segmentos, ainda há uma questão relevante para o processo decisório: \textit{quais ações específicas poderiam ser adotadas para contribuir com a redução da probabilidade de ocorrência de eventos adversos em casos concretos}. Sob essa ótica, a seção seguinte apresenta a utilização da biblioteca \textit{DiCE} para geração de recomendações contrafactuais e análise prescritiva dos cenários de risco.
+
+\section[Recomendações contrafactuais com \textit{DiCE}]{Recomendações contrafactuais com \textit{DiCE}}
+
+As análises apresentadas nas seções anteriores permitiram identificar padrões preditivos, compreender os fatores responsáveis pelas previsões realizadas pelos algoritmos e investigar relações causais associadas aos mecanismos de controle interno. Todavia, mesmo conhecendo os fatores de risco mais relevantes e os efeitos produzidos pelos controles internos, há uma questão prática fundamental para o processo decisório: \textit{quais ações podem ser adotadas para reduzir a probabilidade de ocorrência de eventos adversos}?
+
+Com o objetivo de responder a esse questionamento, empregou-se a biblioteca \textit{Diverse Counterfactual Explanations -- DiCE}\footnote{Artigo de autoria de \citeonline{dice:2019}.}, responsável por gerar recomendações contrafactuais para registros classificados como situações de risco. Ao contrário das abordagens preditivas tradicionais, os métodos contrafactuais não buscam somente explicar por que determinada previsão foi produzida, mas identificar quais alterações mínimas poderiam modificar o resultado previsto pelo modelo.
+
+No contexto da plataforma analítica proposta, a utilização de explicações contrafactuais possibilita transformar o processo analítico em um mecanismo de apoio à decisão, fornecendo recomendações práticas com o potencial de reduzir a probabilidade de incidência de eventos operacionais adversos.
+
+\subsection[Geração de cenários contrafactuais]{Geração de cenários contrafactuais}
+
+A geração das recomendações foi realizada a partir dos registros classificados pelo Modelo A como situações associadas à ocorrência de incidentes operacionais.
+
+Para cada observação selecionada, a biblioteca \textit{DiCE} gerou configurações alternativas das variáveis explicativas, buscando identificar combinações capazes de alterar a classificação inicialmente prevista pelo algoritmo.
+
+Os cenários produzidos respeitam restrições estabelecidas durante a modelagem, garantindo que as recomendações propostas permaneçam compatíveis com o contexto representado na base de dados. Dessa maneira, o processo evita a geração de intervenções inviáveis ou incompatíveis com as características dos registros analisados.
+
+\subsection[Exemplo de recomendação contrafactual]{Exemplo de recomendação contrafactual}
+
+A fim de ilustrar a aplicação prática da abordagem adotada, foi selecionado um dos registros classificados pelo Modelo A como situação associada à ocorrência de risco operacional. O registro analisado apresentou probabilidade prevista de incidente igual a $85,91\%$, sendo classificada pelo algoritmo como pertencente à classe positiva de risco.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Exemplo de recomendação contrafactual gerada pelo \textit{DiCE}}
+    \label{tab:recomendacao_dice}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.35\textwidth} p{0.25\textwidth} p{0.30\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Variável} & \textbf{Situação Original} & \textbf{Cenário Contrafactual} \\ \hline
+        Falha de Controle Interno & Sim & Não \\
+        Probabilidade Prevista & $85,91\%$ & $48,14\%$ \\
+        Resultado Previsto & Incidente & Sem incidente \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+A Tabela \ref{tab:recomendacao_dice} apresenta um exemplo de recomendação produzida pela biblioteca \textit{DiCE}. É possível observar que a remoção da falha de controle interno representaria intervenção suficiente para alterar o resultado previsto pelo modelo. A modificação proposta reduziu a probabilidade estimada de ocorrência de incidente operacional para $48,14\%$, acarretando redução de aproximadamente $37,78$ pontos percentuais e resultando na mudança da classificação para a classe sem incidente.
+
+O resultado obtido demonstra a relevância dos mecanismos de controle interno no contexto do ambiente experimental desenvolvido. Além disso, observa-se alinhamento entre as recomendações contrafactuais produzidas pelo \textit{DiCE} e os resultados obtidos pelas análises de explicabilidade realizadas com \textit{SHAP}, nas quais a variável associada à falha de controle interno foi identificada como o principal fator de influência sobre as previsões do modelo. Tal convergência aumenta a confiança nos resultados produzidos pela plataforma e reforça a consistência metodológica das abordagens analíticas utilizadas no decorrer da pesquisa.
+
+\comentado{s mudanças propostas envolvem o fortalecimento dos mecanismos de controle interno, a eliminação de falhas de controle e a redução da condição associada à alta frequência operacional.
+
+De acordo com o modelo treinado, a adoção conjunta dessas alterações seria suficiente para modificar a classificação originalmente associada ao registro analisado, alterando o resultado previsto de ocorrência de incidente para uma situação sem materialização do evento de risco.
+
+Ainda que as recomendações apresentadas representem cenários simulados, elas fornecem subsídios relevantes para o processo de tomada de decisão, indicando quais fatores devem receber prioridade em estratégias de mitigação e de monitoramento.} 
+
+\subsection[Visualização das recomendações geradas]{Visualização das recomendações geradas}
+
+A Figura \ref{fig:dice_counterfactual} apresenta as alterações contrafactuais recomendadas para transformação do resultado inicialmente previsto pelo modelo.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Exemplo de explicação contrafactual gerada pelo \textit{DiCE}}
+    \label{fig:dice_counterfactual}
+    \includegraphics[width=\textwidth]{08_dice_explicacao_contrafactual.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A comparação entre o cenário original e o cenário alternativo mostra que a eliminação da falha de controle interno foi suficiente para mitigar significativamente a probabilidade prevista de ocorrência de incidente operacional. Embora o evento continue apresentando nível moderado de exposição ao risco, a alteração proposta permitiu cruzar o limiar de decisão do classificador, modificando a previsão original associada à ocorrência de incidente para uma situação classificada como ausência de incidente operacional.
+
+É possível observar que as modificações propostas concentram-se principalmente em fatores diretamente associados à governança corporativa e ao ambiente de controle. Esse comportamento demonstra alinhamento com os resultados obtidos anteriormente por intermédio das análises \textit{SHAP, DoWhy} e \textit{EconML}, nas quais as falhas de controle interno e a presença de mecanismos fundamentados no \textit{framework COSO} também obtiveram destaque entre os elementos mais relevantes da plataforma.
+
+Esse resultado ratifica a consistência interna da solução desenvolvida, demonstrando convergência entre as diferentes técnicas analíticas utilizadas na pesquisa.
+
+\subsection[Contribuições da análise prescritiva]{Contribuições da análise prescritiva}
+
+Uma das principais limitações das abordagens preditivas tradicionais está na dificuldade de traduzir resultados analíticos em ações concretas de negócio.
+
+Mesmo que a identificação de potenciais incidentes e a mensuração de impactos financeiros forneçam informações relevantes, os gestores necessitam de orientações frequentes e mais objetivas acerca das medidas que possam ser adotadas para a redução da exposição ao risco.
+
+Nesse viés, a utilização de recomendações contrafactuais amplia significativamente o valor analítico da plataforma desenvolvida. Em vez de apenas identificar situações críticas, o sistema passa a oferecer sugestões associadas à redução da probabilidade de ocorrência de eventos adversos.
+
+Sob a perspectiva da gestão de riscos operacionais, essa capacidade aproxima a solução proposta de uma ferramenta prescritiva de apoio à tomada de decisão, permitindo que os resultados produzidos pelos algoritmos sejam convertidos em ações de mitigação potencialmente aplicáveis ao ambiente corporativo.
+
+Os resultados obtidos por meio da biblioteca \textit{DiCE} demonstram ser viável a utilização de recomendações contrafactuais como mecanismo complementar às análises preditivas e causais realizadas ao longo da pesquisa.
+
+As recomendações produzidas indicaram alterações principalmente associadas ao fortalecimento dos controles internos, à redução das falhas de governança e à mitigação de fatores operacionais relacionados ao aumento da exposição ao risco. Essas conclusões mostraram elevado alinhamento com os resultados observados nas análises de explicabilidade e inferência causal, reforçando a consistência metodológica da plataforma analítica desenvolvida.
+
+Dessa forma, a incorporação de explicações contrafactuais propiciou a ampliação do escopo da solução proposta, evoluindo de uma plataforma orientada apenas à previsão e interpretação para um sistema de informação capaz de fornecer suporte prescritivo à tomada de decisão em processos de gestão de riscos operacionais.
+
+\section[Exposição dos modelos por meio de \textit{API REST}]{Exposição dos modelos por meio de \textit{API REST}}
+
+A utilização de modelos analíticos em ambientes corporativos requer mecanismos que permitam sua integração com aplicações, sistemas de informação e processos organizacionais. Embora os resultados apresentados nas seções anteriores demonstrem a capacidade dos algoritmos desenvolvidos para realizar predições, inferências causais e recomendações prescritivas, tais funcionalidades só geram valor quando são disponibilizadas para consumo por usuários e sistemas externos.
+
+Nesse sentido, desenvolveu-se uma \textit{API REST} utilizando o \textit{framework FastAPI}, responsável por disponibilizar os modelos treinados da plataforma analítica integrada. A solução implementada permite que novas observações sejam submetidas ao processamento, sem a necessidade de acesso direto ao ambiente de desenvolvimento. A \textit{API} torna possível a utilização dos recursos analíticos em cenários próximos aos observados em ambientes empresariais.
+
+Além de executar as inferências, os resultados produzidos são registrados em banco de dados, contribuindo para a rastreabilidade, auditoria e monitoramento das operações realizadas. 
+
+\subsection[Arquitetura de serviços da \textit{API}]{Arquitetura de serviços da \textit{API}}
+
+A \textit{API} desenvolvida atua como elemento intermediário entre os consumidores de serviços e os componentes analíticos da plataforma, recebendo as informações de entrada, acionando os modelos treinados e retornando os resultados em formato estruturado.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Fluxo operacional da \textit{API REST} integrada à plataforma analítica}
+    \label{fig:api_fluxo}
+    \includegraphics[width=.27\textwidth]{09_api_fluxo.pdf}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:api_fluxo} apresenta o fluxo operacional implementado na plataforma. O processo se inicia com o envio dos dados de entrada por intermédio de uma requisição \textit{HTTP}. Em seguida, a \textit{API} realiza a validação dos parâmetros recebidos e aciona os modelos analíticos responsáveis pela geração dos resultados.
+
+Dependendo do \textit{endpoint} utilizado, podem ser executadas rotinas relacionadas à predição de incidentes operacionais, estimativa de perdas financeiras ou à avaliação integrada de risco, combinando os resultados produzidos pelos modelos analíticos da plataforma. Após o processamento, os resultados são retornados ao solicitante e registrados simultaneamente em banco de dados para fins de auditoria e governança.
+
+Essa arquitetura permite o desacoplamento dos modelos analíticos dos sistemas consumidores, favorecendo sua reutilização e simplificando futuras expansões da solução.
+
+\subsection[\textit{Endpoints} disponibilizados]{\textit{Endpoints} disponibilizados}
+
+Os recursos implementados foram organizados em \textit{endpoints} especializados, permitindo o acesso individual às funcionalidades da plataforma.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Campos registrados para auditoria das inferências da \textit{API}}
+    \label{tab:api_endpoints}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.22\textwidth} p{0.15\textwidth} p{0.45\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Endpoint} & \textbf{Método} & \textbf{Finalidade} \\ \hline
+        / & GET & Verificação de disponibilidade da \textit{API} \\
+        /prever-incidente & POST & Predição de incidentes operacionais \\
+        /estimar-perda & POST & Estimativa de perdas financeiras \\
+        /avaliar-risco & POST & Avaliação integrada de risco operacional \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+De acordo com a apresentação da Tabela \ref{tab:api_endpoints}, cada recurso disponibiliza uma funcionalidade específica da plataforma analítica.
+
+Destaca-se o \textit{endpoint} de avaliação integrada de risco, responsável por consolidar os resultados produzidos pelos métodos de classificação e regressão em uma única resposta, permitindo obter simultaneamente probabilidade de ocorrência de incidentes e estimativa de perda financeira associada ao evento analisado.
+
+Os \textit{endpoints} de predição permitem acesso aos Modelos A e B, possibilitando a classificação de incidentes, a estimativa de perdas financeiras e a avaliação integrada de risco operacional. Essas funcionalidades ampliam o suporte analítico fornecido aos processos decisórios e demonstram a integração entre os componentes preditivos da plataforma.
+
+A existência de um \textit{endpoint} dedicado à verificação de disponibilidade também contribui para a gestão operacional da solução, permitindo monitorar o estado dos serviços disponibilizados.
+
+\subsection[Exemplo de utilização da \textit{API}]{Exemplo de utilização da \textit{API}}
+
+Com o objetivo de demonstrar o funcionamento da solução implementada, foram realizados dois testes utilizando o \textit{endpoint} responsável pela predição de incidentes operacional. O primeiro cenário foi configurado com características associadas a maior exposição ao risco, enquanto o segundo incorporou mecanismos de controle interno e parâmetros compatíveis com uma situação operacional mais segura.
+
+\begin{comment}
+\begin{figure}[htbp]
+    \centering
+    
+    % --- PRIMEIRA LINHA: REQUESTS ---
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Corpo da requisição - Alto Risco}
+        \includegraphics[width=\linewidth]{16a_alto_risco_request.png}
+        \label{fig:request_alto_risco}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Corpo da requisição - Baixo Risco}
+        \includegraphics[width=\linewidth]{17a_baixo_risco_request.png}
+        \label{fig:request_baixo_risco}
+    \end{minipage}
+    
+    \vspace{0.8cm} % Espaçamento vertical entre as linhas de requisição e resposta
+    
+    % --- SEGUNDA LINHA: RESPONSES ---
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Resposta do servidor - Alto Risco}
+        \includegraphics[width=\linewidth]{16b_alto_risco_response.png}
+        \label{fig:response_alto_risco}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Resposta do servidor - Baixo Risco}
+        \includegraphics[width=\linewidth]{17b_baixo_risco_response.png}
+        \label{fig:response_baixo_risco}
+    \end{minipage}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\end{comment}
+
+\begin{figure}[htbp]
+    \centering
+    
+    % --- CAPTION GERAL DA FIGURA ---
+    \caption{Exemplos de requisições e respostas da \textit{API REST}}
+    \label{fig:api_rest_exemplos} % Label geral para referenciar a Figura inteira, se precisar
+    
+    \vspace{0.5cm} % Um pequeno espaço entre o título geral e as subfiguras
+    
+    % --- PRIMEIRA LINHA: REQUESTS ---
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \caption{Corpo da requisição - Alto Risco}
+        \includegraphics[width=\linewidth]{16a_alto_risco_request.pdf}
+        \label{fig:request_alto_risco}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \caption{Corpo da requisição - Baixo Risco}
+        \includegraphics[width=\linewidth]{17a_baixo_risco_request.pdf}
+        \label{fig:request_baixo_risco}
+    \end{subfigure}
+    
+    \vspace{0.8cm} % Espaçamento vertical entre as linhas de requisição e resposta
+    
+    % --- SEGUNDA LINHA: RESPONSES ---
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \caption{Resposta do servidor - Alto Risco}
+        \includegraphics[width=\linewidth]{16b_alto_risco_response.pdf}
+        \label{fig:response_alto_risco}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \caption{Resposta do servidor - Baixo Risco}
+        \includegraphics[width=\linewidth]{17b_baixo_risco_response.pdf}
+        \label{fig:response_baixo_risco}
+    \end{subfigure}
+    
+    \vspace{0.5em} % Espaço antes da fonte
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A Figura \ref{fig:api_rest_exemplos} apresenta a interação com a \textit{API} por intermédio de uma requisição \textit{HTTP} contendo informações operacionais utilizadas pelos modelos analíticos. Após o processamento dos dados recebidos, a \textit{API} retorna uma resposta estruturada em formato \textit{JSON} contendo os resultados produzidos pelos algoritmos. 
+
+Essa abordagem favorece a integração com aplicações \textit{web}, sistemas corporativos e ferramentas de monitoramento, permitindo que os resultados sejam apresentados de forma padronizada. A utilização do formato \textit{JSON} também contribui para a interoperabilidade da solução, reduzindo dependências tecnológicas e simplificando o intercâmbio de informações entre diferentes plataformas.
+
+As Figuras \ref{fig:request_alto_risco} e \ref{fig:response_alto_risco} apresentam a execução correspondente ao cenário de maior risco. É possível observar que a \textit{API} retornou probabilidade de incidente igual a $94,71\%$, classificando o registro como ocorrência potencial de incidente operacional.
+
+Em contrapartida, as Figuras \ref{fig:request_baixo_risco} e \ref{fig:response_baixo_risco} apresentam o cenário mitigado. Nesse caso, o modelo retornou probabilidade de incidente igual a $11,02\%$, classificando o registro como situação sem ocorrência de incidente.
+
+Os resultados demonstram comportamento aderente à lógica definida no \textit{ground truth} do laboratório, tornando evidente que a presença de controles internos, a redução das falhas de controle e a diminuição dos fatores de exposição ao risco contribuem para a redução da probabilidade prevista de materialização de eventos operacionais adversos.
+
+\subsection[Registro das inferências em banco de dados]{Registro das inferências em banco de dados}
+
+Além da disponibilização dos serviços analíticos, o sistema proposto incorpora mecanismos de persistência destinados ao armazenamento das inferências realizadas pela \textit{API}.
+
+Cada execução registrada contém informações relativas aos parâmetros de entrada submetidos, aos resultados produzidos pelos modelos e ao momento de realização do processamento.
+
+A partir da evolução da arquitetura da solução, foi implementado um mecanismo centralizado de auditoria responsável por registrar automaticamente todas as inferências executadas pela \textit{API}. Independentemente do \textit{endpoint} adicionado, os dados de entrada, os resultados produzidos pelos modelos e os metadados da execução são persistidos em banco de dados, ampliando a rastreabilidade operacional e a governança da plataforma.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Campos registrados para auditoria das inferências da \textit{API}}
+    \label{tab:estrutura_inferencias}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.30\textwidth} p{0.45\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Campo} & \textbf{Descrição} \\ \hline
+        \textit{endpoint} & Serviço acionado \\
+        entrada\_json & Dados enviados para inferência \\
+        probabilidade\_incidente & Probabilidade calculada pelo Modelo A \\
+        classificacao & Resultado da classificação \\
+        prejuizo\_estimado & Valor previsto pelo Modelo B \\
+        data\_execucao & Data e horário da execução \\
+        tempo\_execucao\_ms & Tempo de processamento da inferência \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+A persistência das execuções contribui para ampliar a rastreabilidade da plataforma, permitindo recuperar informações sobre inferências realizadas anteriormente.
+
+Sob a perspectiva da governança corporativa, esse mecanismo auxilia atividades relacionadas à auditoria, monitoramento das operações e conformidade regulatória, aspectos estes relevantes em ambientes associados à gestão de riscos.
+
+Além disso, os registros persistidos tornam-se fontes de dados para os \textit{dashboards} analíticos apresentados na seção seguinte.
+
+A implementação de uma \textit{API REST} baseada no \textit{framework FastAPI} tornou possível a transformação dos modelos desenvolvidos ao longo da pesquisa em serviços reutilizáveis, acessíveis por aplicações externas e integráveis a diferentes ambientes computacionais.
+
+A arquitetura implementada tornou viável a disponibilização das capacidades preditivas, causais e prescritivas da plataforma por meio de interfaces padronizadas, ao mesmo tempo em que incorporou mecanismos de persistência voltados à auditoria e à governança das inferências realizadas.
+
+Dessa maneira, a \textit{API} representa o elemento responsável pela conexão dos modelos analíticos desenvolvidos ao ambiente operacional da arquitetura desenvolvida. Consequentemente, os resultados produzidos ficam disponíveis de forma estruturada e persistente, possibilitando o consumo por ferramentas de monitoramento e apoio à decisão.
+
+Nesse contexto, a próxima seção apresenta os \textit{dashboards} desenvolvidos em \textit{Microsoft Power BI}, responsáveis pela consolidação das informações registradas pela \textit{API} e pela disponibilização de indicadores operacionais, financeiros e de governança da plataforma analítica integrada.
+
+\section[Monitoramento, auditoria e governança por meio do \textit{Power BI}]{Monitoramento, auditoria e governança por meio do \textit{Power BI}}
+
+Em ambientes corporativos, sobretudo naqueles relacionados à gestão de riscos operacionais, é importante disponibilizar mecanismos que tornem possível o acompanhamento da utilização dos serviços, o monitoramento dos resultados produzidos e a garantia da rastreabilidade das decisões automatizadas. Nesse viés, foi desenvolvida uma camada de monitoramento baseada na plataforma \textit{Microsoft Power BI}, responsável pela consolidação das informações registradas pela \textit{API} e transformá-las em indicadores gerenciais voltados ao acompanhamento operacional, financeiro e de governança.
+
+A utilização do \textit{Power BI} permitiu conectar diretamente os registros persistidos no banco de dados \textit{PostgreSQL} hospedado no \textit{Supabase}, caracterizando uma visão integrada das inferências realizadas ao longo do ciclo de vida da solução. Os painéis desenvolvidos possibilitam o acompanhamento das métricas relacionadas ao comportamento dos modelos preditivos, às perdas financeiras estimadas, ao volume de inferências executadas e à utilização dos serviços disponibilizados pela \textit{API}.
+
+Além de fornecer suporte à análise gerencial, os \textit{dashboards} desempenham papel relevante na governança corporativa da plataforma. A persistência das inferências realizadas e sua posterior consolidação em relatórios analíticos possibilitam a identificação de padrões operacionais, a verificação da consistência dos resultados produzidos pelos modelos e a disponibilização de mecanismos adicionais de auditoria para fins de conformidade e rastreabilidade.
+
+\subsection[\textit{Dashboard} executivo de risco operacional]{\textit{Dashboard} executivo de risco operacional}
+
+O primeiro conjunto de visualizações teve como objetivo sintetizar os principais indicadores associados à exposição ao risco operacional. Para evitar inconsistências decorrentes da utilização isolada de serviços específicos da \textit{API}, o \textit{dashboard} executivo foi construído utilizando exclusivamente os resultados produzidos pelo \textit{endpoint} de avaliação integrada de risco, responsável pela consolidação simultânea das saídas dos Modelos A e B.
+
+\begin{landscape}
+	\begin{figure}[!htb]
+    	\centering
+    	\caption{\textit{Dashboard} executivo de monitoramento do risco operacional}
+    	\label{fig:painel_executivo}
+    	\includegraphics[width=1.59\textheight]{12_painel_executivo.pdf}
+    	\textit{Dashboard} executivo para monitoramento da exposição ao risco operacional e dos impactos financeiros estimados pela plataforma analítica.
+    	%\vspace{0.1em}
+    	\fonte{Elaborado pelo autor (2026).}
+	\end{figure}
+\end{landscape}
+\FloatBarrier
+
+\begin{comment}
+\begin{sidewaysfigure}[!htb]
+    \centering
+    \caption{\textit{Dashboard} executivo de monitoramento do risco operacional}
+    %\caption{\textit{Dashboard} executivo para monitoramento da exposição ao risco operacional e dos impactos financeiros estimados pela plataforma analítica.}
+    \label{fig:painel_executivo}
+    \vspace{1em} % Espaçamento opcional entre a legenda e a imagem
+    \includegraphics[width=\textheight]{12_painel_executivo.pdf}
+    \textit{Dashboard} executivo para monitoramento da exposição ao risco operacional e dos impactos financeiros estimados pela plataforma analítica.
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{sidewaysfigure}
+\FloatBarrier
+\end{comment}
+
+O \textit{dashboard} executivo possibilita o acompanhamento, em uma única interface, dos principais indicadores produzidos pela solução analítica. As métricas consolidadas oferecem uma visão abrangente do comportamento dos modelos preditivos, permitindo o monitoramento simultâneo da frequência dos eventos classificados como incidentes, da evolução das perdas estimadas e da distribuição dos resultados ao longo do tempo.
+
+Sob a perspectiva da gestão de riscos, essa abordagem facilita a identificação de padrões emergentes e possibilita o acompanhamento contínuo das inferências produzidas pelo sistema. A consolidação das informações em formato visual reduz a complexidade associada à interpretação dos resultados analíticos e favorece a utilização dos modelos por especialistas de negócio e gestores de risco na prática.
+
+\subsection[\textit{Dashboard} de governança da \textit{API}]{\textit{Dashboard} de governança da \textit{API}}
+
+Em complemento ao painel executivo, foi desenvolvido um \textit{dashboard} especializado na governança operacional da \textit{API}. Diferentemente daquele, que utiliza apenas avaliações integradas de risco, esta visualização contempla todas as chamadas registradas pela plataforma.
+
+\begin{landscape}
+	\begin{figure}[!htb]
+    	\centering
+    	\caption{\textit{Dashboard} de governança e auditoria da \textit{API}}
+    	\label{fig:painel_governanca}
+    	\includegraphics[width=1.59\textheight]{13_painel_governanca.pdf}
+    	\textit{Dashboard} destinado ao monitoramento operacional, auditoria e governança dos serviços disponibilizados pela \textit{API}.
+    	%\vspace{0.1em}
+    	\fonte{Elaborado pelo autor (2026).}
+	\end{figure}
+\end{landscape}
+\FloatBarrier
+
+\begin{comment}
+\begin{sidewaysfigure}[!htb]
+    \centering
+    \caption{\textit{Dashboard} de governança e auditoria da \textit{API}}
+    \label{fig:painel_governanca}
+    \vspace{1em} % Espaçamento opcional entre a legenda e a imagem
+    \includegraphics[width=\textheight]{13_painel_governanca.pdf}
+    \textit{Dashboard} destinado ao monitoramento operacional, auditoria e governança dos serviços disponibilizados pela \textit{API}.
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{sidewaysfigure}
+\FloatBarrier
+\end{comment}
+
+A visualização apresentada na Figura \ref{fig:painel_governanca} tem como finalidade fornecer mecanismos adicionais de auditoria e rastreabilidade. Cada inferência realizada pela \textit{API} é registrada juntamente com informações relativas ao serviço acionado, aos resultados produzidos e aos metadados da execução. Dessa forma, é possível reconstruir o histórico completo das operações realizadas pelo sistema.
+
+Essa estratégia contribui para o fortalecimento dos mecanismos de governança da solução, uma vez que possibilita verificar quais serviços foram utilizados, quando foram executados e quais resultados foram produzidos em cada processamento. Em cenários corporativos, essa capacidade torna-se relevante para atividades relacionadas à conformidade, auditoria interna e validação de modelos analíticos.
+
+\subsection[Contribuições da camada de monitoramento]{Contribuições da camada de monitoramento}
+
+A adição de uma camada dedicada ao monitoramento e à governança representa um dos diferenciais práticos da plataforma desenvolvida. Enquanto grande parte dos trabalhos acadêmicos se concentra exclusivamente na etapa de construção dos modelos, a solução proposta amplia o escopo da análise ao oferecer mecanismos de persistência, auditoria, exposição de serviços e capacidade de observação operacional.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Benefícios da camada de monitoramento implementada}
+    \label{tab:beneficios_monitoramento}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.20\textwidth} p{0.65\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Benefício} & \textbf{Contribuição} \\ \hline
+        Rastreabilidade & Registro persistente das inferências realizadas \\
+        Transparência & Visualização dos resultados produzidos pelos modelos \\
+        Governança & Monitoramento da utilização dos serviços analíticos \\
+        Auditoria & Recuperação do histórico operacional \\
+        Apoio à decisão & Consolidação de indicadores executivos \\
+        Modularidade & Separação entre modelos, \textit{API} e camada de visualização \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os benefícios descritos na Tabela \ref{tab:beneficios_monitoramento} demonstram que a camada de monitoramento vai além da função tradicional de visualização de dados. Além de permitir o acompanhamento dos resultados produzidos pelos modelos, ela cria mecanismos que favorecem a transparência, a governança e a rastreabilidade das decisões automatizadas.
+
+Essa característica faz com que a solução proposta seja mais aderente às necessidades observadas em ambientes corporativos submetidos a requisitos de conformidade e gestão de riscos. A combinação entre banco de dados, inteligência artificial, inferência causal, serviços \textit{REST} e monitoramento operacional possibilitou a construção de um ambiente analítico integrado capaz de transformar dados em informações úteis para o apoio à tomada de decisão.
+
+\subsection[Síntese dos resultados obtidos]{Síntese dos resultados obtidos}
+
+Os resultados apresentados ao longo deste capítulo demonstram a viabilidade da integração de diferentes técnicas analíticas em uma única plataforma orientada à gestão de risco operacional. Foram desenvolvidos modelos preditivos para classificação de incidentes e estimativa de perdas financeiras, mecanismos de explicabilidade baseados em \textit{SHAP}, análises de inferência causal utilizando \textit{DoWhy} e \textit{EconML}, recomendações contrafactuais por meio do \textit{DiCE} e uma arquitetura de serviços apoiada em \textit{API REST} e monitoramento executivo.
+
+A convergência que se observa entre os resultados produzidos pelas diferentes abordagens fortaleceu a consistência metodológica da pesquisa. Os fatores identificados pelas análises de explicabilidade mostraram alinhamento com os mecanismos empregados na construção do \textit{ground truth}, enquanto os resultados causais e contrafactuais ratificaram  a importância dos controles internos para a mitigação dos riscos e das perdas financeiras.
+
+Por fim, a integração entre persistência de dados, aprendizado de máquina, inferência causal, análise contrafactual, disponibilização de serviços e monitoramento por \textit{dashboards} permitiu construir um laboratório analítico completo, demonstrando a aplicabilidade prática das técnicas estudadas no contexto da gestão de riscos operacionais.
+
+%\subsection[]{}
+
+\begin{comment}
+*
+\end{comment}
+
+\comentado{*}

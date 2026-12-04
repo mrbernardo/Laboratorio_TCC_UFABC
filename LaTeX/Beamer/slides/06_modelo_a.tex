@@ -1,0 +1,26 @@
+\section{Modelos Analíticos}
+%\section{Modelo A -- Classificação de Incidentes}
+
+\begin{frame}{Modelo A -- Classificação de Incidentes}
+	\transglitter
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        % Reduzido para 0.70 para liberar espaço vertical seguro
+        \includegraphics[height=0.75\textheight,keepaspectratio]{01_matriz_confusao_xgboost.pdf}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \small
+        \textbf{Objetivo:} \par
+        Identificar incidentes operacionais;
+        
+        \vspace{0.5em}
+        \textbf{Algoritmo:} \par
+        XGBoost Classifier
+        
+        \vspace{0.5em}
+        \textbf{Resultado:} \par
+        ROC AUC $= 0,786$  
+    \end{minipage}
+\end{frame}

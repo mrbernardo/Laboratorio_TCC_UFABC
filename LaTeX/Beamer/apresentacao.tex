@@ -1,0 +1,58 @@
+\documentclass{beamer}
+
+% Opções disponíveis no tema: minimal, compress, nonav, numbers, mylogo, nologo, blue, sand
+\usetheme[minimal,numbers]{ufabc}
+
+% Se desejar exibir notas de apresentação, descomente a linha abaixo:
+% \setbeameroption{show notes}
+
+% Aplica o efeito de dissolução em todos os slides da apresentação automaticamente
+\setbeamertemplate{background}[transdissolve]
+
+\usepackage{fontawesome5}
+\usepackage[table]{xcolor}
+\usepackage{comment}
+
+\title[Plataforma Analítica Integrada para Gestão de Risco Operacional]{Plataforma Analítica Integrada para Gestão de Risco Operacional com Aplicação de Técnicas de Inteligência Artificial, Inferência Causal e Simulação de Cenários Utilizando Banco de Dados}
+%\subtitle{Trabalho de Conclusão de Curso}
+\author[Marcelo Regis Bernardo]{Marcelo Regis Bernardo}
+\institute[UFABC]{
+	Universidade Federal do ABC \\
+	\vspace{0.4em}
+  	Pós-Graduação Lato Sensu em Tecnologias e Sistemas de Informação \\
+  	\vspace{0.3em}
+  	\small\textbf{Orientador:} Prof. Dr. Alexandre Acácio de Andrade
+}
+\date{5 de dezembro de 2026}
+%\date{\today}
+
+\begin{document}
+
+% Slide de Capa
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide de Sumário
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% Carregamento modular dos slides a partir da pasta slides/
+\input{slides/01_contexto}
+\input{slides/02_objetivo}
+\input{slides/03_arquitetura}
+\input{slides/04_metodologia}
+\input{slides/05_base_de_dados}
+\input{slides/06_modelo_a}
+\input{slides/07_modelo_b}
+\input{slides/08_explicabilidade}
+\input{slides/09_inferencia}
+\input{slides/10_heterogeneidade}
+\input{slides/11_recomendacoes}
+\input{slides/12_restapi_governanca}
+\input{slides/13_dashboard}
+\input{slides/14_conclusoes}
+\input{slides/15_appendix}
+
+\end{document}

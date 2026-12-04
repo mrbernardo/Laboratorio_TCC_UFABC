@@ -1,0 +1,112 @@
+\ProvidesPackage{beamerthemeufabc}[2026/10/15 Tema Beamer UFABC Modernizado]
+
+% Codificação UTF-8 e suporte ao Português do Brasil
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[brazil]{babel}
+\RequirePackage{lmodern}
+
+% Pacotes matemáticos e gráficos modernos
+\RequirePackage{mathtools}
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
+\RequirePackage{booktabs}
+\RequirePackage{translator}
+
+% Diretório padrão de imagens (procura em figures/ e na raiz)
+\graphicspath{{figures/}{./}}
+
+% Try to open in fullscreen
+\hypersetup{
+  pdfpagemode=FullScreen
+}
+
+\mode<presentation>
+
+\newif\ifbeamer@minimal
+\newif\ifbeamer@nonav
+\newif\ifbeamer@blue
+\newif\ifbeamer@sand
+\newif\ifbeamer@numbers
+\newif\ifbeamer@mylogo
+\newif\ifbeamer@nologo
+
+\beamer@minimalfalse
+\beamer@nonavfalse
+\beamer@bluefalse
+\beamer@sandfalse
+\beamer@numbersfalse
+\beamer@mylogofalse
+\beamer@nologotrue
+
+\DeclareOptionBeamer{compress}{\beamer@compresstrue}
+\DeclareOptionBeamer{minimal}{\beamer@minimaltrue}
+\DeclareOptionBeamer{nonav}{\beamer@nonavtrue}
+\DeclareOptionBeamer{nav}{\beamer@nonavfalse}
+\DeclareOptionBeamer{blue}{\beamer@bluetrue}
+\DeclareOptionBeamer{sand}{\beamer@sandtrue}
+\DeclareOptionBeamer{numbers}{\beamer@numberstrue}
+\DeclareOptionBeamer{mylogo}{\beamer@mylogotrue}
+\DeclareOptionBeamer{nologo}{\beamer@nologofalse}
+\ProcessOptionsBeamer
+
+\useinnertheme[shadow=true]{rounded}
+\useoutertheme{ufabc}
+\usecolortheme{ufabc}
+
+\ifbeamer@nonav
+  \setbeamertemplate{navigation symbols}{}
+\fi
+
+\setbeamerfont{block title}{size={}}
+
+% Traduções de blocos e ambientes para Português (UTF-8 direto)
+\newtheorem{proposition}[theorem]{Proposição}
+\newtranslation[to=brazil]{Example}{Exemplo}
+\newtranslation[to=brazil]{Definition}{Definição}
+\newtranslation[to=brazil]{Theorem}{Teorema}
+\newtranslation[to=brazil]{Proposition}{Proposição}
+\newtranslation[to=brazil]{Corollary}{Corolário}
+
+% Ambientes de listas passo a passo
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize}}
+\newenvironment{stepenumeratewithalert}{\begin{enumerate}[<+-| alert@+>]}{\end{enumerate}}
+\newenvironment{stepitemizewithalert}{\begin{itemize}[<+-| alert@+>]}{\end{itemize}}
+
+% Restaura o formato original arredondado e com sombra (fancy/rounded)
+\useinnertheme[shadow=true]{rounded}
+
+% Ajusta o tamanho da fonte do título para acomodar textos longos dentro da caixa arredondada
+\setbeamerfont{title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{subtitle}{size=\small}
+
+% Restaura o formato original arredondado, com sombra e centralizado corretamente
+\setbeamertemplate{title page}{
+  \vbox{}
+  \vfill
+  \begin{centering}
+    \begin{beamercolorbox}[wd=\textwidth,sep=10pt,center,rounded=true,shadow=true]{titlelike}
+      \usebeamerfont{title}\inserttitle\par%
+      \ifx\insertsubtitle\@empty%
+      \else%
+        \vskip0.25em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+      \fi%     
+    \end{beamercolorbox}%
+    \vskip1em\par
+    \begin{beamercolorbox}[sep=4pt,center]{author}
+      \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[sep=2pt,center]{institute}
+      \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[sep=2pt,center]{date}
+      \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}\vskip0.5em
+    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+  \end{centering}
+  \vfill
+}
+
+\mode<all>

@@ -1,0 +1,174 @@
+\ProvidesPackage{beamerouterthemeufabc}[2026/10/15]
+
+\mode<presentation>
+
+% Comandos para controle fácil do tamanho dos logotipos:
+% 1. Altura dos logotipos da capa (antes era 8em; reduzido para 4.2em)
+\newcommand{\ufabctitlelogoheight}{3.2em}
+% 2. Largura do logotipo no topo direito dos slides (antes era 3ex/4ex; ampliado para 6.5ex)
+\newcommand{\ufabcframetopwidth}{6.5ex}
+
+% Aplicação conjunta do logotipo principal da UFABC + Selo de 20 Anos na capa
+\ifbeamer@nologo
+  \titlegraphic{%
+    \raisebox{-0.5\height}{\includegraphics[height=\ufabctitlelogoheight]{logo-ufabc}}%
+    \hspace{2em}%
+    \raisebox{-0.5\height}{\includegraphics[height=\ufabctitlelogoheight]{selo20anosUFABC}}%
+  }
+\fi
+
+\setbeamercolor{section in head/foot}{parent=palette primary}
+\setbeamercolor{subsection in head/foot}{parent=palette secondary}
+\setbeamercolor{author in head/foot}{parent=section in head/foot}
+\setbeamercolor{title in head/foot}{parent=subsection in head/foot}
+\setbeamercolor{date in head/foot}{parent=palette tertiary}
+
+\usesectionheadtemplate
+  {\hfill\insertsectionhead}
+  {\hfill\color{fg!50!bg}\insertsectionhead}
+
+% Cabeçalho (Headline)
+\ifbeamer@compress
+  \defbeamertemplate*{headline}{ntnu theme}
+  {%
+    \leavevmode%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,right]{section in head/foot}%
+      \usebeamerfont{section in head/foot}\insertsectionhead\hspace*{2ex}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,left]{subsection in head/foot}%
+      \usebeamerfont{subsection in head/foot}\hspace*{2ex}\insertsubsectionhead
+    \end{beamercolorbox}%
+  }
+\else
+  \ifbeamer@minimal
+    \defbeamertemplate*{headline}{ntnu theme}{}
+  \else
+    \defbeamertemplate*{headline}{ntnu theme}
+    {%
+      \leavevmode%
+      \@tempdimb=2.4375ex%
+      \ifnum\beamer@subsectionmax<\beamer@sectionmax%
+        \multiply\@tempdimb by\beamer@sectionmax%
+      \else%
+        \multiply\@tempdimb by\beamer@subsectionmax%
+      \fi%
+      \ifdim\@tempdimb>0pt%
+        \advance\@tempdimb by 1.125ex%
+        \begin{beamercolorbox}[wd=.5\paperwidth,ht=\@tempdimb]{section in head/foot}%
+          \vbox to\@tempdimb{\vfil\insertsectionnavigation{.5\paperwidth}\vfil}%
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.5\paperwidth,ht=\@tempdimb]{subsection in head/foot}%
+          \vbox to\@tempdimb{\vfil\insertsubsectionnavigation{.5\paperwidth}\vfil}%
+        \end{beamercolorbox}%
+      \fi%
+    }
+  \fi
+\fi
+
+% Rodapé (Footline)
+\ifbeamer@numbers
+  \defbeamertemplate*{footline}{ntnu theme}
+  {%
+    \leavevmode%
+    \hbox{\begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertframenumber{}\hfill\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}}%
+    \vskip0pt%
+  }
+\else
+  \defbeamertemplate*{footline}{ntnu theme}
+  {%
+    \leavevmode%
+    \hbox{\begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm plus1fill,rightskip=.3cm]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}}%
+    \vskip0pt%
+  }
+\fi
+
+% Sombreamento e Barra de Título do Slide (Frametitle)
+\setbeamercolor{frametitle}{parent=subsection in head/foot}
+\setbeamercolor{frametitle right}{parent=section in head/foot}
+
+\pgfdeclarehorizontalshading[frametitle.bg,frametitle right.bg]{beamer@frametitleshade}{\paperheight}{%
+  color(0pt)=(frametitle.bg);
+  color(\paperwidth)=(frametitle right.bg)}
+
+\AtBeginDocument{
+  \pgfdeclareverticalshading{beamer@topshade}{\paperwidth}{%
+    color(0pt)=(bg);
+    color(4pt)=(black!50!bg)}
+}
+
+\addtobeamertemplate{headline}
+{}
+{%
+  \vskip-0.2pt
+  \pgfuseshading{beamer@topshade}
+  \vskip-2pt
+}
+
+\defbeamertemplate*{frametitle}{ntnu theme}
+{%
+  \nointerlineskip%
+  \vskip-2pt%
+  \hbox{\leavevmode
+    \advance\beamer@leftmargin by -12bp%
+    \advance\beamer@rightmargin by -12bp%
+    \beamer@tempdim=\textwidth%
+    \advance\beamer@tempdim by \beamer@leftmargin%
+    \advance\beamer@tempdim by \beamer@rightmargin%
+    \hskip-\Gm@lmargin\hbox{%
+      \setbox\beamer@tempbox=\hbox{\begin{minipage}[b]{\paperwidth}%
+          \vbox{}\vskip.6ex%
+          \hspace*{0.3cm}%
+          \begin{minipage}[c]{0.78\paperwidth}%
+            \raggedright%
+            \insertframetitle\par%
+            \ifx\insertframesubtitle\@empty%
+            \else%
+              {\usebeamerfont*{framesubtitle}{\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}\par}%
+            \fi%
+          \end{minipage}%
+          \hfill%
+          \ifbeamer@nologo%
+            \begin{minipage}[c]{0.15\paperwidth}%
+              \raggedleft%
+              \ifbeamer@mylogo%
+                \includegraphics[width=\ufabcframetopwidth]{logotipo-ufabc-lateral}%
+              \else%
+                \includegraphics[width=\ufabcframetopwidth]{logotipo-ufabc-lateral}%
+              \fi%
+            \end{minipage}%
+          \fi%
+          \hspace*{0.3cm}%
+          \vskip.6ex%
+          \nointerlineskip%
+          \vbox{}%
+          \end{minipage}}%
+      \beamer@tempdim=\ht\beamer@tempbox%
+      \advance\beamer@tempdim by 2pt%
+      \begin{pgfpicture}{0pt}{0pt}{\paperwidth}{\beamer@tempdim}
+        \usebeamercolor{frametitle right}
+        \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{\paperwidth}{\beamer@tempdim}}
+        \pgfusepath{clip}
+        \pgftext[left,base]{\pgfuseshading{beamer@frametitleshade}}
+      \end{pgfpicture}
+      \hskip-\paperwidth%
+      \box\beamer@tempbox%
+    }%
+    \hskip-\Gm@rmargin%
+  }%
+  \nointerlineskip
+  \vskip-0.2pt
+  \hbox to\textwidth{\hskip-\Gm@lmargin\pgfuseshading{beamer@topshade}\hskip-\Gm@rmargin}
+  \vskip-2pt
+}
+
+\mode<all>

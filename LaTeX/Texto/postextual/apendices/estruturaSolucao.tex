@@ -1,0 +1,67 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[Estrutura da Solução Computacional]{Estrutura da Solução Computacional}
+\markboth{Estrutura da Solução Computacional}{Estrutura da Solução Computacional}
+% ----------------------------------------------------------
+% Força a numeração da tabela a incluir o prefixo do capítulo (Apêndice A -> A.1)
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{table}{0} % Zera o contador de tabelas para começar do 1 neste apêndice
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{figure}{0} % Zera o contador de figuras para começar da 1 neste apêndice
+
+O presente apêndice apresenta a organização lógica dos componentes computacionais desenvolvidos durante a pesquisa, permitindo visualizar a estrutura modular da plataforma analítica implementada.
+
+A solução foi elaborada com a utilização de arquitetura baseada em camadas, organizando separadamente os componentes responsáveis pela persistência dos dados, processamento analítico, disponibilização dos serviços e monitoramento operacional.
+
+A estrutura geral do projeto encontra-se representada a seguir:
+
+\begin{comment}
+\dirtree{
+	.1 laboratorio\_risco\_operacional.
+	.2 api/.
+	.2 dashboard/.
+	.2 database/.
+	.2 models/.
+	.2 pipeline/.
+	.2 repositories/.
+	.2 services/.
+	.2 tests/.
+	.2 relatorios/.
+	.2 figuras/.
+}
+\end{comment}
+
+\begin{forest}
+	for tree={
+		font=\ttfamily,
+    	grow'=0,
+    	folder,
+    	fit=band,
+    	inner sep=4pt,
+    	rounded corners=3pt,
+    	draw=folderborder,
+    	fill=folderbg,
+  	}
+  	[laboratorio\_risco\_operacional/
+    	[api/]
+    	[dashboard/]
+    	[database/]
+    	[figuras/]
+    	[models/]
+    	[pipeline/]
+    	[relatorios/]
+    	[repositories/]
+    	[services/]
+    	[tests/]
+  	]
+\end{forest}
+
+O diretório \texttt{database} contém os artefatos responsáveis pela definição e persistência das estruturas de dados utilizadas na pesquisa. O diretório \texttt{pipeline} reúne os processos de geração da base sintética, preparação dos dados e treinamento dos modelos analíticos. Os modelos treinados são armazenados no diretório \texttt{models}, enquanto os componentes responsáveis pela disponibilização dos serviços \textit{REST} encontram-se agrupados na camada \texttt{api}.
+
+Os diretórios \texttt{repositories} e \texttt{services} implementam a lógica de acesso aos dados e às funcionalidades de negócio, favorecendo a modularidade da solução. Por fim, os diretórios \texttt{dashboard, relatorios} e \texttt{figuras} concentram os componentes destinados à análise visual e à documentação dos resultados obtidos.
+
+Essa organização permitiu a separação de responsabilidades, o favorecimento da manutenção do sistema e a ampliação da rastreabilidade das atividades executadas ao longo do desenvolvimento da pesquisa.

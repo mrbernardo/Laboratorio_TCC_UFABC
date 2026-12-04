@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Ambiente
+.env
+
+# Logs
+*.log
+
+# Cache
+.pytest_cache/
+
+# Artefatos temporários
+tmp/
+temp/
+
+*.joblib
+*.pkl

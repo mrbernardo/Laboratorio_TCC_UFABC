@@ -1,0 +1,45 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[Dicionário de Dados]{Dicionário de Dados}
+\markboth{Dicionário de Dados}{Dicionário de Dados}
+% ----------------------------------------------------------
+
+% Força a numeração da tabela a incluir o prefixo do capítulo (Apêndice B -> B.1)
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{table}{0} % Zera o contador de tabelas para começar do 1 neste apêndice
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{figure}{0}
+
+Este apêndice apresenta descrição resumida dos principais atributos utilizados na construção da base sintética que fundamentou o treinamento e a avaliação dos modelos analíticos desenvolvidos.
+
+\begin{table}[htb!]
+    \centering
+    \caption{Principais atributos da base sintética}
+    \label{tab:atributos_base}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.30\textwidth} p{0.15\textwidth} p{0.45\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{Campo} & \textbf{Tipo} & \textbf{Descrição} \\ \hline
+        id\_transacao & Inteiro & Identificador único do registro \\
+        data\_evento & Data & Data do evento operacional \\
+        linha\_negocio & Texto & Segmento de negócio da organização \\
+        categoria\_basileia & Texto & Categoria de risco operacional \\
+        valor\_transacao & Numérico & Valor financeiro associado à operação \\
+        controle\_coso & Booleano & Indicador de adoção de controles \textit{COSO} \\
+        falha\_controle\_interno & Booleano & Indicador de falha de controle \\
+        alta\_frequencia\_tempo & Booleano & Indicador de alta frequência operacional \\
+        peso\_categoria & Numérico & Fator de severidade da categoria \\
+        incidente\_risco & Booleano & Variável-alvo de classificação \\
+        prejuizo\_final & Numérico & Variável-alvo de regressão \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+A seleção dessas variáveis teve como objetivo representar fatores normalmente associados à exposição ao risco operacional, preservando aderência conceitual aos \textit{frameworks} e modelos de referência utilizados ao longo da pesquisa.

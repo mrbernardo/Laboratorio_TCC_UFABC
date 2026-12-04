@@ -1,0 +1,20 @@
+MODELO B - ESTIMATIVA DE PERDAS
+
+MAE  : 1653.93
+RMSE : 3532.10
+R²   : 0.4872
+
+
+TOP 10 VARIÁVEIS
+
+          variavel  importancia
+   Valor Transação     0.312462
+     Controle COSO     0.135358
+         Comercial     0.098240
+Execução Processos     0.096249
+     Gestão Ativos     0.063609
+    Peso Categoria     0.050957
+            Varejo     0.049159
+   Falhas Sistemas     0.047515
+        Tesouraria     0.041846
+         Corporate     0.028870

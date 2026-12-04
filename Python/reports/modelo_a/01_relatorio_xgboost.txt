@@ -1,0 +1,16 @@
+============================================================
+RELATÓRIO DE DESEMPENHO DO XGBOOST
+============================================================
+
+              precision    recall  f1-score   support
+
+       False       0.89      0.80      0.84      1169
+        True       0.48      0.63      0.55       331
+
+    accuracy                           0.77      1500
+   macro avg       0.68      0.72      0.69      1500
+weighted avg       0.80      0.77      0.78      1500
+
+
+ROC AUC: 0.7861
+Log Loss: 0.5154

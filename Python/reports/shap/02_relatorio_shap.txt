@@ -1,0 +1,19 @@
+RANKING DE IMPORTÂNCIA SHAP
+
+             variavel  importancia percentual
+       Falha Controle     0.800131     31.57%
+      Valor Transação     0.463952     18.30%
+       Peso Categoria     0.419823     16.56%
+      Alta Frequência     0.368220     14.53%
+        Controle COSO     0.214238      8.45%
+        Gestão Ativos     0.056302      2.22%
+               Varejo     0.044966      1.77%
+            Comercial     0.036534      1.44%
+           Tesouraria     0.032354      1.28%
+            Corporate     0.029128      1.15%
+        Danos Físicos     0.019706      0.78%
+       Fraude Interna     0.019490      0.77%
+   Execução Processos     0.016869      0.67%
+       Falhas Sistema     0.012947      0.51%
+       Fraude Externa     0.000000      0.00%
+Práticas Trabalhistas     0.000000      0.00%

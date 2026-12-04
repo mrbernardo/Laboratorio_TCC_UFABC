@@ -1,0 +1,96 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Discussão]{Discussão}
+\chapter[Discussão]{Discussão}
+%\addcontentsline{toc}{chapter}{Discussão}
+% ----------------------------------------------------------
+
+\section[Interpretação dos resultados]{Interpretação dos resultados}
+
+A integração entre o algoritmo XGBoost e a estrutura do framework DoWhy permitiu superar uma limitação clássica do aprendizado de máquina convencional aplicado a instituições financeiras. Enquanto o modelo preditivo atua na identificação da severidade do evento com base em padrões associativos, a abordagem causal isola os fatores de confusão por meio do critério \textit{backdoor} no Grafo Acíclico Direcionado (DAG). 
+
+Como demonstrado na Tabela~\ref{tab:ml_vs_causal}, essa complementaridade eleva a análise do nível puramente preditivo para o nível prescritivo, fornecendo a quantificação financeira direta necessária para a tomada de decisão estratégica em governança corporativa.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Matriz comparativa entre aprendizado de máquina preditivo e modelagem causal prescritiva.}
+    \label{tab:ml_vs_causal}
+    \begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.36\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Critério de Comparação} & \textbf{Machine Learning Preditivo (XGBoost)} & \textbf{Modelagem Causal Prescritiva (DoWhy)} \\ \hline
+        Pergunta Central & ``Qual é a probabilidade deste evento ser de Alto Risco?'' & ``Qual é o impacto financeiro exato em Reais ao ativar o controle COSO?'' \\ \rowcolor[gray]{0.95}
+        Degrau Causal (Pearl) & \textbf{Associação} ($P(Y \mid X)$) --- Mapeamento de padrões e correlações. & \textbf{Intervenção} ($P(Y \mid \text{do}(T))$) --- Avaliação do efeito de ações direcionadas. \\
+        Tratamento de Confundidores & Não isola relações de causa e efeito; vulnerável a \textit{Data Leakage}. & Utiliza Grafos Acíclicos Direcionados (DAG) e o critério \textit{Backdoor}. \\ \rowcolor[gray]{0.95}
+        Métrica de Sucesso & $F_1$-Score, Precision, Recall e Curva ROC-AUC. & Efeito Causal Médio ($ATE$) e $p$-valor dos testes de refutação. \\
+        Papel na Governança & Alerta preventivo sobre incidentes operacionais críticos. & Quantificação financeira para tomada de decisão e cálculo de ROI. \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+\section[Implicações práticas para a instituição financeira]{Implicações práticas para a instituição financeira}
+
+Do ponto de vista metodológico e de engenharia de software, ressalta-se que as premissas estabelecidas para este trabalho acadêmico guardam equivalência direta com os requisitos de governança de MLOps no setor bancário. 
+
+A Tabela~\ref{tab:alinhamento_mlops} sintetiza esse alinhamento, evidenciando que as práticas de fixação de sementes aleatórias, explicabilidade via DAG e modularização da esteira em \textit{pipeline} respondem rigorosamente tanto às exigências de reprodutibilidade da banca examinadora quanto às diretrizes regulatórias de auditabilidade impostas pelos órgãos fiscalizadores do sistema financeiro.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Alinhamento estratégico entre o escopo científico do TCC e o MLOps corporativo.}
+    \label{tab:alinhamento_mlops}
+    \begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.36\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Dimensão de MLOps} & \textbf{Requisito Científico (Monografia / TCC)} & \textbf{Requisito Operacional (Instituição Financeira)} \\ \hline
+        Reproducibilidade & Fixação de sementes aleatórias (\texttt{random\_state}) nos scripts. & Auditabilidade regulatória (Bacen/Compliance) e versionamento de dados. \\ \rowcolor[gray]{0.95}
+        Explicabilidade (XAI) & Demonstração do DAG e detalhamento matemático do $ATE$ e $F_1$-score. & Justificativa transparente aos comitês de risco (\textit{Explainable AI}). \\
+        Tomada de Decisão & Validação da hipótese de que o COSO reduz a perda financeira. & Análise de ROI: avaliação do custo do controle contra o prejuízo evitado ($ATE$). \\ \rowcolor[gray]{0.95}
+        Arquitetura & Pipeline modular em scripts \texttt{.py} organizados por responsabilidade. & Microsserviços em FastAPI, conteinerizados em Docker e monitorados contra \textit{Data Drift}. \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+\section[Limitações do estudo]{Limitações do estudo}
+
+Embora a metodologia proposta tenha alcançado resultados consistentes na classificação preditiva de risco e na quantificação do efeito causal da governança COSO, é fundamental contextualizar as fronteiras analíticas e premissas simplificadoras adotadas. A identificação transparente das limitações fortalece o rigor científico da pesquisa e delimita o escopo de validade dos achados.
+
+As principais limitações do estudo dividem-se nos seguintes pontos:
+
+\begin{enumerate}
+    \item \textbf{Uso de Dados Sintéticos e Restrições Regulatórias de Sigilo:} 
+    Em virtude das restrições legais impostas pela Lei Complementar n.º 105/2001 (Sigilo Bancário) e pela Lei Geral de Proteção de Dados (LGPD --- Lei n.º 13.709/2018), não foi possível utilizar uma base de dados real de perdas operacionais de uma instituição financeira. A validação foi conduzida sobre uma base sintética estruturada com regras condicionais de \textit{Ground Truth} e distribuição Log-Normal. Embora a base reproduza com fidelidade a assimetria e a cauda longa de Basileia II/III, dados reais possuem ruídos operacionais, correlações não lineares complexas e volatilidades de mercado imprevisíveis que não podem ser totalmente replicados via simulação.
+
+    \item \textbf{Escopo e Complexidade do Grafo Causal (DAG):} 
+    A construção do Grafo Acíclico Direcionado (DAG) foi fundamentada nas diretrizes formais do COSO e nas tipologias do Acordo de Basileia. No entanto, a modelagem causal exigiu a seleção de um conjunto delimitado de variáveis centrais (\textit{categoria\_basileia}, \textit{linha\_negocio}, \textit{controle\_coso} e \textit{falha\_controle\_interno}). Em um ambiente bancário real, existem dezenas de variáveis de confusão não observadas (\textit{unobserved confounders}) --- como nível de maturidade da cultura de riscos, rotatividade de pessoal e grau de obsolescência de sistemas legados --- que podem introduzir vieses adicionais não capturados pela identificação via critério \textit{backdoor}.
+
+    \item \textbf{Linearidade do Estimador na Inferência Causal:} 
+    A estimativa do Efeito Causal Médio ($ATE$) utilizou o método de regressão linear ajustada (\texttt{backdoor.linear\_regression}) para assegurar a interpretabilidade financeira direta em Reais ($\text{R}\$). Como as perdas por risco operacional em bancos seguem distribuições de cauda pesada (\textit{heavy-tail}), o uso de estimadores lineares pode suavizar a dinâmica de eventos extremos de baixíssima frequência e altíssimo impacto (eventos catastróficos), que em produções avançadas exigiriam a combinação com a Teoria dos Valores Extremos (TVE).
+
+    \item \textbf{Independência Temporal dos Incidentes Operacionais:} 
+    A modelagem tratou os incidentes de risco como observações transversais (\textit{cross-sectional}) e estatisticamente independentes. Na prática bancária, falhas em sistemas ou processos podem apresentar dependência temporal, efeito cascata ou contágio sistêmico entre linhas de negócio, aspectos não contemplados na arquitetura atual do \textit{pipeline}.
+\end{enumerate}
+
+\section[Possibilidades de trabalhos futuros]{Possibilidades de trabalhos futuros}
+
+O presente trabalho demonstrou a viabilidade metodológica e prática da integração entre o aprendizado de máquina preditivo (XGBoost) e a inferência causal prescritiva (DoWhy/COSO) na gestão do risco operacional bancário. Não obstante a robustez dos resultados obtidos, a natureza dinâmica do Sistema Financeiro Nacional (SFN) e a constante evolução das diretrizes de governança abrem espaço para a expansão desta pesquisa sob múltiplos eixos acadêmicos e tecnológicos.
+
+Como desdobramentos e sugestões para trabalhos futuros, destacam-se as seguintes frentes de aprofundamento:
+
+\begin{enumerate}
+    \item \textbf{Implementação de MLOps com Monitoramento de \textit{Data Drift} e \textit{Concept Drift}:} 
+    Evolução do pipeline atual para um ecossistema de Treinamento Contínuo (\textit{Continuous Training} --- CT), conteinerizado via \textit{Docker} e orquestrado por \textit{Kubernetes}. Em ambientes bancários operacionais, a distribuição estatística das perdas flutua em resposta a alterações regulatórias e choques econômicos. A incorporação de algoritmos de monitoramento baseados no teste de Kolmogorov-Smirnov ou na divergência de Kullback-Leibler permitirá identificar o decaimento do modelo e disparar retreinamentos automáticos antes do comprometimento do $F_1$-score.
+
+    \item \textbf{Modelagem de Heterogeneidade de Efeitos Causais (\textit{CATE} via \textit{EconML}):} 
+    Expansão da estimativa global do Efeito Causal Médio ($ATE$) para o Efeito Causal Médio Condicional (\textit{Conditional Average Treatment Effect} --- $CATE$). Através de algoritmos de \textit{Double/Debiased Machine Learning} (disponíveis na biblioteca \textit{EconML}), será possível quantificar o ROI individualizado da governança COSO para subgrupos específicos (\textit{e.g.}, comparando isoladamente a eficiência do controle interno na linha de \textit{Corporate} em relação à de \textit{Varejo}).
+
+    \item \textbf{Processamento de Linguagem Natural (NLP) em Dados Não Estruturados:} 
+    Incorporação de modelos de linguagem baseados em arquiteturas \textit{Transformers} (\textit{e.g.}, BERTimbau ou \textit{LLMs} ajustados para o domínio financeiro) para realizar o processamento das descrições textuais dos incidentes operacionais. A extração automática de entidades e causas-raiz dos relatos de sinistros permitirá alimentar o Grafo Causal (DAG) com variáveis qualitativas de alta granularidade antes da categorização manual de Basileia.
+
+    \item \textbf{Alinhamento às Atualizações Regulatórias de Basileia IV:} 
+    Adequação do modelo prescritivo às novas diretrizes do Comitê de Basileia sobre o cálculo de capital mínimo para risco operacional, que substituiu as abordagens de modelos internos avançados (AMA) pela Abordagem Padronizada Revisada (\textit{Standardised Measurement Approach} --- SMA). A integração do motor causal à nova métrica regulatória permitirá calcular a redução direta no requerimento de capital exigido pelo Banco Central do Brasil como resultado do fortalecimento da estrutura do COSO.
+\end{enumerate}
+
+\ornamento

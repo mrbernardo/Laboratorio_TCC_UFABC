@@ -1,0 +1,45 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Conclusão]{Conclusão}
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\chapter[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Conclusão}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+\setcounter{chapter}{4}
+\chapter[Conclusão]{Conclusão}
+\markboth{Conclusão}{Conclusão}
+% ----------------------------------------------------------
+
+A transformação digital pela qual têm passado as organizações e o volume crescente de transações propiciaram o aumento da disponibilidade dos dados e tornou premente a necessidade de tratamento e de aplicação de técnicas analíticas avançadas em diferentes áreas de negócio. No contexto da gestão de riscos operacionais, esse cenário cria oportunidades para o desenvolvimento de ferramentas capazes de apoiar processos de monitoramento, de prevenção de incidentes e de tomada de decisão, em complemento aos mecanismos tradicionais de controle e de governança.
+
+Partindo desse princípio, o presente trabalho teve como objetivo o desenvolvimento de uma plataforma analítica integrada para apoio à gestão do risco operacional, combinando técnicas de aprendizado de máquina, explicabilidade de modelos, inferência causal, análise contrafactual e monitoramento operacional em uma arquitetura única baseada em banco de dados relacional, serviços \textit{REST} e ferramentas de visualização gerencial.
+
+A fim de tornar viável a construção e a avaliação da solução proposta, foi desenvolvido um laboratório experimental apoiado em dados sintéticos, estruturados a partir de conceitos presentes nos \textit{frameworks COSO ERM, ISO} 31000 e nas categorias de risco operacional definidas pelo Comitê de Basileia. A utilização de uma base sintética proporcionou a reprodução de cenários compatíveis com ambientes corporativos sem expor informações sensíveis ou sujeitas a restrições regulatórias, preservando a aderência conceitual necessária para a realização das análises.
+
+Os resultados obtidos demonstraram a viabilidade da utilização conjunta de diferentes abordagens analíticas em um ambiente integrado de apoio à decisão. O Modelo A apresentou desempenho satisfatório na identificação de incidentes de risco operacional, tornando evidente a consistência na capacidade de classificação dos registros analisados. De modo complementar, o Modelo B foi capaz de estimar perdas financeiras associadas aos eventos simulados, capturando relações relevantes entre variáveis operacionais, financeiras e de governança.
+
+Por sua vez, a aplicação da técnica \textit{SHAP} permitiu ampliar a transparência dos modelos desenvolvidos, identificando os fatores que mais contribuíram para a realização das previsões. Os resultados mostraram a relevância das falhas de controle interno, dos valores das transações, da severidade das categorias de risco e dos mecanismos de controle fundamentados no \textit{COSO}, aspectos tais que são compatíveis com a estrutura utilizada na construção do ambiente experimental.
+
+Além da análise preditiva, o trabalho abordou o campo da inferência causal por intermédio dos \textit{frameworks DoWhy} e \textit{EconML}. Os resultados indicaram que a adoção de controles internos apresentou efeito causal associado à redução dos prejuízos financeiros observados no laboratório, ao mesmo tempo em que demonstraram que os benefícios desses controles não se distribuem uniformemente entre todas as linhas de negócio e categorias de risco operacionais analisadas.
+
+A possibilidade de integração da biblioteca \textit{DiCE} propiciou a ampliação do escopo da plataforma analítica, introduzindo capacidades prescritivas por meio da geração de recomendações contrafactuais. Os cenários produzidos demonstraram que intervenções relacionadas ao fortalecimento dos mecanismos de controle interno podem reduzir de maneira significativa a probabilidade prevista de ocorrência de incidentes operacionais, aproximando os resultados das análises às necessidades do processo de tomada de decisão.
+
+Adicionalmente à solução desenvolvida, houve a implementação de serviços \textit{REST} utilizando o \textit{framework FastAPI} e mecanismos de persistência conectados ao banco de dados \textit{PostgreSQL} hospedado em infraestrutura em nuvem provida pelo \href{https://supabase.com/}{\textit{Supabase}}. Essa arquitetura permitiu disponibilizar os modelos como serviços reutilizáveis e registrar as inferências realizadas, contribuindo para a rastreabilidade, auditoria e governança operacional da plataforma. Os \textit{dashboards} desenvolvidos no \textit{software Microsoft Power BI} consolidaram essas informações em indicadores visuais capazes de apoiar atividades de monitoramento e acompanhamento gerencial.
+
+Dessa forma, considera-se que o objetivo geral da pesquisa acadêmica foi alcançado, ao passo que foi possível conceber, implementar e validar uma plataforma analítica integrada abrangendo diferentes etapas do processo de gestão de risco operacional. Os resultados obtidos demonstram que a combinação entre aprendizado de máquina, inferência causal, análise contrafactual e mecanismos de governança corporativa pode contribuir significativamente para a ampliação da capacidade analítica das organizações e para o fortalecimento de processos relacionados à identificação, avaliação e mitigação de riscos.
+
+Por fim, pode-se destacar que a proposta desenvolvida não se limita à utilização isolada de algoritmos preditivos. O principal diferencial do trabalho encontra-se na integração entre diferentes técnicas analíticas e componentes tecnológicos em uma arquitetura única, capaz de transformar dados operacionais em informações interpretáveis, evidências causais e recomendações orientadas à tomada de decisão. Nesse viés, a plataforma apresenta uma contribuição prática e metodológica para estudos futuros relacionados à aplicação de inteligência artificial na gestão de riscos corporativos.
+
+\begin{comment}
+\section[Síntese dos achados]{Síntese dos achados}
+\section[Contribuições acadêmicas]{Contribuições acadêmicas}
+\section[Contribuições profissionais]{Contribuições profissionais}
+\section[Considerações finais]{Considerações finais}
+
+\subsection[Limitações do Estudo e Sugestões Para Trabalhos Futuros]{Limitações do Estudo e Sugestões Para Trabalhos Futuros}
+
+Ainda que não haja relevância em determinar a hora em que ocorreu a maioria dos eventos de risco operacional, dado que costumam ser agregados diaria ou mensalmente para possibilitar o cálculo do capital exigido por Basileia, há uma exceção, caso haja a pretensão de que o modelo de \textit{Machine Learning} identifique padrões intra-diários para a categoria ``Falhas de Sistemas e Interrupção de Negócios''. Nesses casos, ter o registro da hora exata em que ocorrereu o evento de risco é fundamental para treinar o algoritmo para, por exemplo, prever em quais horas o servidor tem mais chance de apresentar interrupções na comunicação (quedas).
+
+Uma eveolução natural do presente laboratório experimental consistiria no aprofundamento da granularidade temporal para \textit{features} intra-diárias, com foco na prevenção de ataques cibernéticos e quedas de servidores em tempo real. O impacto na tomada de decisão da modelagem do banco de dados ocorreria na alteração no papel do atributo \texttt{data_evento} \comentado{ou \lstinline{data_evento} ou o pacote ffcode com \ff{data_evento}} da tabela de risco operacional, mudando de \lstinline{DATE NOT NULL} para \lstinline{TIMESTAMPTZ NOT NULL}. Cabe ressaltar que adicionar granularidade de horas exige um tratamento de dados complexo na etapa de aprendizado de máquina\footnote{Um exemplo de tratamento consiste em transformar horas em variáveis matemáticas cíclicas usando seno e cosseno para que o algoritmo entenda que 23:59 é perto de 0:00.}.
+\end{comment}

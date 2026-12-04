@@ -1,0 +1,45 @@
+RESULTADO EconML
+
+count     5000.00
+mean      -958.88
+std       1818.22
+min     -14524.59
+25%      -1005.82
+50%       -426.34
+75%       -146.43
+max         41.59
+
+============================================================
+
+EFEITO MÉDIO POR LINHA DE NEGÓCIO
+
+linha_negocio
+Comercial          -1071.96
+Tesouraria         -1005.65
+Varejo              -970.00
+Corporate           -949.36
+Cartões             -899.96
+Gestão de Ativos    -862.92
+
+============================================================
+
+EFEITO MÉDIO POR CATEGORIA BASILEIA
+
+categoria_basileia
+Clientes, Produtos e Práticas de Negócio       -1080.56
+Fraude Externa                                 -1046.92
+Fraude Interna                                 -1038.13
+Falhas em Sistemas e Interrupção de Negócios    -972.61
+Execução, Entrega e Gestão de Processos         -966.56
+Danos a Ativos Físicos                          -817.08
+Práticas Trabalhistas e Segurança               -787.31
+
+============================================================
+
+
+CONCLUSÃO PRELIMINAR
+
+O CATE médio encontrado foi R$ -958.88. Os resultados indicam heterogeneidade dos efeitos do tratamento entre linhas de negócio e categorias de Basileia.
+
+Maior benefício observado na linha Comercial.
+Maior benefício observado na categoria Clientes, Produtos e Práticas de Negócio.

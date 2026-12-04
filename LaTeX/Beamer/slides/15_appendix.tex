@@ -1,0 +1,24 @@
+\appendix
+
+\begin{frame}{Resultados Consolidados}
+	\transglitter
+	\begin{table}%[htb!]
+    	\centering
+    	%\caption{Componentes do sistema integrado}
+    	%\label{tab:arquitetura_geral}
+    	\rowcolors{2}{gray!15}{white}
+    	\begin{tabular}{p{0.35\textwidth} p{0.30\textwidth}}
+        	\hline
+        	\rowcolor{gray!30}
+        	\textbf{Técnica} & \textbf{Resultado} \\ \hline
+        	XGBoost Classificação & ROC AUC $= 0,786$ \\
+        	SHAP & Falha Controle \\
+        	DoWhy & ATE $=$ -988,32 \\
+        	EconML & CATE $=$ -958,88 \\
+        	DiCE & $85,91\% \rightarrow 48,14\%$ \\ \hline
+    	\end{tabular}
+    	
+    	\vspace{0.5em}
+    	{\scriptsize \textit{Elaborado pelo autor (2026).}}
+	\end{table}
+\end{frame}

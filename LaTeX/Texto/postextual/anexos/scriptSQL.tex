@@ -1,0 +1,88 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[\textit{Script SQL} do Banco de Dados]{\textit{Script SQL} do Banco de Dados}
+\markboth{\textit{Script SQL} do Banco de Dados}{\textit{Script SQL} do Banco de Dados}
+\label{anexo:script_sql}
+% ----------------------------------------------------------
+
+% Força a numeração da tabela a incluir o prefixo do capítulo (Apêndice D -> D.1)
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{table}{0} % Zera o contador de tabelas para começar do 1 neste apêndice
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{figure}{0}
+
+O presente anexo apresenta o \textit{script SQL} consolidado utilizado para a criação do esquema relacional empregado no ambiente experimental da pesquisa. O código contempla as estruturas responsáveis pelo armazenamento da base sintética de eventos operacionais e pelo registro das inferências produzidas pelos serviços analíticos disponibilizados pela \textit{API REST}.
+
+\begin{lstlisting}[style=sqlstyle, caption={\textit{Script SQL} consolidado para criação do \textit{schema} e das estruturas do banco de dados}, label={lst:sql_criacao}]
+	-- 1. Criacao do Schema
+	CREATE SCHEMA IF NOT EXISTS laboratorio_tcc;
+	
+	-- 2. Tabela incidentes_operacionais
+	CREATE TABLE IF NOT EXISTS laboratorio_tcc.incidentes_operacionais (
+    	id_transacao BIGSERIAL PRIMARY KEY,
+    	data_evento DATE NOT NULL,
+    	linha_negocio VARCHAR(100) NOT NULL,
+    	categoria_basileia VARCHAR(150) NOT NULL,
+    	valor_transacao NUMERIC(18,2) NOT NULL,
+    	controle_coso BOOLEAN NOT NULL,
+    	falha_controle_interno BOOLEAN NOT NULL,
+    	alta_frequencia_tempo BOOLEAN NOT NULL,
+    	peso_categoria NUMERIC(5,2),
+    	score_risco NUMERIC(8,4),
+    	probabilidade_incidente NUMERIC(8,6),
+    	incidente_risco BOOLEAN NOT NULL,
+    	prejuizo_final NUMERIC(18,2),
+    	origem_registro VARCHAR(50) DEFAULT 'LABORATORIO',
+    	created_at TIMESTAMPTZ DEFAULT NOW(),
+    	updated_at TIMESTAMPTZ DEFAULT NOW()
+	);
+	
+	-- 3. Indices da tabela incidentes_operacionais
+	CREATE INDEX IF NOT EXISTS idx_incidentes_data_evento
+		ON laboratorio_tcc.incidentes_operacionais(data_evento);
+
+	CREATE INDEX IF NOT EXISTS idx_incidentes_linha_negocio 
+		ON laboratorio_tcc.incidentes_operacionais(linha_negocio);
+
+	CREATE INDEX IF NOT EXISTS idx_incidentes_categoria 
+		ON laboratorio_tcc.incidentes_operacionais(categoria_basileia);
+
+	CREATE INDEX IF NOT EXISTS idx_incidentes_risco 
+		ON laboratorio_tcc.incidentes_operacionais(incidente_risco);
+
+	-- 4. Tabela simulacoes_api
+	CREATE TABLE IF NOT EXISTS laboratorio_tcc.simulacoes_api (
+    	id_simulacao UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+		data_execucao TIMESTAMPTZ DEFAULT NOW(),
+    	endpoint VARCHAR(50) NOT NULL,
+    	entrada_json JSONB,
+    	probabilidade_incidente NUMERIC(8,6),
+    	classificacao BOOLEAN,
+    	prejuizo_estimado NUMERIC(18,2),
+    	tempo_execucao_ms NUMERIC(10,3)
+	);
+
+	-- 5. Indices de auditoria
+	CREATE INDEX IF NOT EXISTS idx_simulacoes_data
+		ON laboratorio_tcc.simulacoes_api(data_execucao);
+
+	CREATE INDEX IF NOT EXISTS idx_simulacoes_endpoint
+		ON laboratorio_tcc.simulacoes_api(endpoint);
+
+	CREATE INDEX IF NOT EXISTS idx_simulacoes_endpoint_data
+		ON laboratorio_tcc.simulacoes_api(
+    			endpoint,
+    			data_execucao
+    		);
+
+	-- 6. Comentarios (opcional, mas recomendado)
+	COMMENT ON TABLE laboratorio_tcc.incidentes_operacionais
+		IS 'Base sintetica utilizada para treinamento e avaliacao dos modelos analiticos.';
+
+	COMMENT ON TABLE laboratorio_tcc.simulacoes_api
+		IS 'Tabela de auditoria das inferencias realizadas pela API.';
+\end{lstlisting}

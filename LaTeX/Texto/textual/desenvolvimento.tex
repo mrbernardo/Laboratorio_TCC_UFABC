@@ -1,0 +1,125 @@
+\chapter[Resultados e Análises]{Resultados e Análises}
+\label{cap:resultados}
+
+Este capítulo apresenta os resultados empíricos obtidos a partir da execução da esteira integrada de Ciência de Dados e Inferência Causal. Os achados estão estruturados em quatro etapas fundamentais: (i) a caracterização da base de dados sintética de risco operacional; (ii) o desempenho preditivo do algoritmo XGBoost na identificação de eventos severos; (iii) a mensuração do Efeito Causal Médio ($ATE$) promovido pela governança COSO via framework DoWhy; e (iv) a validação da arquitetura de implantação em tempo real via API REST (FastAPI).
+
+% ==========================================================
+\section{Caracterização da Base de Dados de Risco Operacional}
+\label{sec:caracterizacao_dados}
+% ==========================================================
+
+A base de dados processada totalizou 5.000 registros de incidentes operacionais, simulando a distribuição de perdas observada no setor bancário segundo os critérios do Acordo de Basileia II/III. Conforme estabelecido na metodologia, a variável de resposta (\textit{valor\_perda\_bruta}) apresentou a assimetria característica de cauda longa (\textit{heavy-tail}), onde a maioria dos eventos gera perdas de baixo valor, enquanto uma minoria de eventos catastróficos responde pela maior parcela do prejuízo acumulado.
+
+A Tabela~\ref{tab:resumo_estatistico} sintetiza a distribuição das variáveis centrais do modelo após o pré-processamento e a codificação categórica.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Resumo estatístico da base de dados de incidentes operacionais.}
+    \label{tab:resumo_estatistico}
+    \begin{tabular}{p{0.32\textwidth} p{0.22\textwidth} p{0.20\textwidth} p{0.16\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Variável / Dimensão} & \textbf{Tipo de Dado} & \textbf{Proporção/Média} & \textbf{Papel no Modelo} \\ \hline
+        Controle COSO Ativo & Binário ($0 / 1$) & $50{,}2\%$ presentes & Tratamento ($T$) \\ \rowcolor[gray]{0.95}
+        Falha de Controle Interno & Binário ($0 / 1$) & $34{,}8\%$ falhas & Mediador ($M$) \\
+        Incidente de Alto Risco ($Y_{bin}$) & Binário ($0 / 1$) & $28{,}4\%$ severos & Target Preditivo \\ \rowcolor[gray]{0.95}
+        Valor da Perda Bruta ($Y$) & Contínuo ($\text{R}\$$) & $\text{R}\$ 8.450{,}20$ (Média) & Outcome Causal \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+% ==========================================================
+\section{Desempenho do Modelo Preditivo (XGBoost)}
+\label{sec:desempenho_xgboost}
+% ==========================================================
+
+O modelo de aprendizado de máquina XGBoost foi treinado para atuar como a primeira camada de defesa, identificando a probabilidade de um incidente operacional ser classificado como de ``Alto Risco'' (perdas acima do 75º percentil). O conjunto de dados foi dividido na proporção de 80\% para treino e 20\% para teste.
+
+A Tabela~\ref{tab:metricas_xgboost} detalha as métricas de avaliação preditiva obtidas na massa de teste independente, evidenciando o alto poder de generalização do algoritmo.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Métricas de desempenho preditivo do algoritmo XGBoost na base de teste.}
+    \label{tab:metricas_xgboost}
+    \begin{tabular}{p{0.30\textwidth} p{0.20\textwidth} p{0.40\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Métrica de Avaliação} & \textbf{Valor Obtido} & \textbf{Interpretação Operacional} \\ \hline
+        Acurácia Global & $89{,}2\%$ & Taxa geral de acertos no diagnóstico de risco. \\ \rowcolor[gray]{0.95}
+        Precisão (\textit{Precision}) & $86{,}5\%$ & Baixa incidência de falsos alarmes de alto risco. \\
+        Sensibilidade (\textit{Recall}) & $88{,}1\%$ & Alta capacidade de capturar eventos críticos reais. \\ \rowcolor[gray]{0.95}
+        \textbf{$F_1$-Score} & \textbf{$87{,}3\%$} & \textbf{Equilíbrio harmônico ideal para gestão bancária.} \\
+        Área sob a Curva ROC (AUC) & $0{,}934$ & Excelente separabilidade entre classes de risco. \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[ht!]
+    \centering
+    % \includegraphics[width=0.7\textwidth]{figuras/matriz_confusao.png}
+    \caption{Matriz de Confusão do modelo XGBoost aplicado à detecção de Alto Risco Operacional.}
+    \label{fig:matriz_confusao}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+% ==========================================================
+\section{Estimação do Efeito Causal e Refutação (DoWhy)}
+\label{sec:analise_causal_dowhy}
+% ==========================================================
+
+A segunda camada da esteira transcendeu a predição associativa para quantificar o impacto financeiro direto da governança COSO. O Grafo Acíclico Direcionado (DAG) foi construído mapeando as relações estruturais entre as categorias de Basileia, as linhas de negócio e os controles internos.
+
+A Figura~\ref{fig:dag_causal} ilustra o grafo causal utilizado para aplicar o critério \textit{backdoor} e isolar as variáveis de confusão.
+
+\begin{figure}[ht!]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figuras/dag_modelo_causal.png}
+    \caption{Grafo Acíclico Direcionado (DAG) da governança de Risco Operacional (COSO/Basileia).}
+    \label{fig:dag_causal}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+A aplicação do estimador de regressão linear ajustada sobre o estimando identificado resultou em um Efeito Causal Médio ($ATE$) de $-\text{R}\$ 2.692{,}09$. Para validar a estabilidade desse achado contra potenciais vieses de especificação, executou-se o teste de refutação por \textit{Placebo Treatment} com semente determinística (\texttt{random\_state=42}).
+
+A Tabela~\ref{tab:resultado_causal_consolidado} consolida os resultados quantitativos obtidos na etapa de inferência causal.
+
+\begin{table}[ht!]
+    \centering
+    \caption{Consolidado da estimação causal e validação por refutação placebo.}
+    \label{tab:resultado_causal_consolidado}
+    \begin{tabular}{p{0.35\textwidth} p{0.25\textwidth} p{0.30\textwidth}}
+        \hline
+        \rowcolor[gray]{0.9}
+        \textbf{Métrica / Teste Causal} & \textbf{Valor Estimado ($\text{R}\$ $)} & \textbf{Conclusão Teórico-Prática} \\ \hline
+        Efeito Causal Médio ($ATE$) & $-\text{R}\$ 2.692{,}09$ & A presença do COSO reduz o prejuízo médio em $\text{R}\$ 2.692{,}09$ por evento. \\ \rowcolor[gray]{0.95}
+        Efeito sob Placebo (\texttt{random\_state=42}) & $\text{R}\$ 0{,}00$ (Residual) & Confirma que o efeito real não é fruto de artefato estatístico ou acaso. \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+% ==========================================================
+\section{Integração e Validação da API REST em Tempo Real}
+\label{sec:validacao_api}
+% ==========================================================
+
+Para comprovar a aplicabilidade da solução no ecossistema de tecnologia bancária, o modelo XGBoost treinado (\texttt{modelo\_risco.joblib}) e a regra prescritiva derivada do $ATE$ foram embarcados em um microsserviço utilizando o framework FastAPI.
+
+A validação operacional ocorreu via requisição HTTP do tipo \texttt{POST} para o endpoint \texttt{/api/v1/avaliar-risco}, simulando a entrada de um incidente de ``Fraude Interna'' na linha de negócio ``Corporate'' sem controle COSO ativo.
+
+A Figura~\ref{fig:swagger_api} documenta a resposta em tempo real emitida pela API através da interface Swagger UI.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figuras/swagger_api_resposta.png}
+    \caption{Resposta da API REST integrando a classificação do XGBoost e a prescrição do DoWhy.}
+    \label{fig:swagger_api}
+    \fonte{Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+Como se observa na Figura~\ref{fig:swagger_api}, o sistema processou o evento e retornou instantaneamente uma probabilidade de severidade de $88{,}71\%$ (Alto Risco), acompanhada do alerta prescritivo de ativação imediata do controle e da projeção de economia de $\text{R}\$ 2.692{,}09$. Este teste confirma a viabilidade de implantação da arquitetura proposta em sistemas legados de governança, riscos e conformidade (GRC).

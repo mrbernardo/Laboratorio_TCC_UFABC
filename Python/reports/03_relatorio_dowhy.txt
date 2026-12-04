@@ -1,0 +1,41 @@
+RESULTADO FINAL DOWHY
+
+ATE: -988.32
+PLACEBO: -8.80
+
+ESTIMAND:
+Estimand type: EstimandType.NONPARAMETRIC_ATE
+
+### Estimand : 1
+Estimand name: backdoor
+Estimand expression:
+       d                                                            
+────────────────(E[prejuizo_final|linha_negocio,categoria_basileia])
+d[controle_coso]                                                    
+Estimand assumption 1, Unconfoundedness: If U→{controle_coso} and U→prejuizo_final then P(prejuizo_final|controle_coso,linha_negocio,categoria_basileia,U) = P(prejuizo_final|controle_coso,linha_negocio,categoria_basileia)
+
+### Estimand : 2
+Estimand name: iv
+No such variable(s) found!
+
+### Estimand : 3
+Estimand name: frontdoor
+Estimand expression:
+ ⎡                    d                                             ∂                                                   ⎤
+E⎢──────────────────────────────────────────(prejuizo_final)⋅────────────────([falha_controle_interno  incidente_risco])⎥
+ ⎣d[falha_controle_interno  incidente_risco]                 ∂[controle_coso]                                           ⎦
+Estimand assumption 1, Full-mediation: falha_controle_interno,incidente_risco intercepts (blocks) all directed paths from controle_coso to p,r,e,j,u,i,z,o,_,f,i,n,a,l.
+Estimand assumption 2, First-stage-unconfoundedness: If U→{controle_coso} and U→{falha_controle_interno,incidente_risco} then P(falha_controle_interno,incidente_risco|controle_coso,U) = P(falha_controle_interno,incidente_risco|controle_coso)
+Estimand assumption 3, Second-stage-unconfoundedness: If U→{falha_controle_interno,incidente_risco} and U→prejuizo_final then P(prejuizo_final|falha_controle_interno,incidente_risco, controle_coso, U) = P(prejuizo_final|falha_controle_interno,incidente_risco, controle_coso)
+
+### Estimand : 4
+Estimand name: general_adjustment
+Estimand expression:
+       d                                                            
+────────────────(E[prejuizo_final|linha_negocio,categoria_basileia])
+d[controle_coso]                                                    
+Estimand assumption 1, Unconfoundedness: If U→{controle_coso} and U→prejuizo_final then P(prejuizo_final|controle_coso,linha_negocio,categoria_basileia,U) = P(prejuizo_final|controle_coso,linha_negocio,categoria_basileia)
+
+
+INTERPRETACAO:
+A presença de controles COSO reduz o prejuízo esperado em aproximadamente R$ 988.32.

@@ -1,0 +1,318 @@
+\documentclass[
+	12pt,
+	openright, %openright, %openany quando for utilizado oneside, para evitar ocorrência de folhas em branco
+	twoside, %oneside ou twoside
+	a4paper,
+	english,
+	brazil
+	]{abntex2}
+
+% ---------------------
+% Pacotes OBRIGATÓRIOS E ADICIONAIS
+% ---------------------
+\usepackage{lmodern}				
+\usepackage[T1]{fontenc}			
+\usepackage[utf8]{inputenc}		
+\usepackage{lastpage}			
+\usepackage{indentfirst}			
+\usepackage{color}				
+\usepackage{graphicx}	
+\usepackage{microtype} 			
+\usepackage{lipsum}						
+\usepackage{amsmath,amssymb,mathrsfs}	
+\usepackage{setspace}  					
+\usepackage{verbatim}	
+\usepackage{booktabs}   % Linhas de tabela profissionais (\toprule, \midrule, \bottomrule)
+\usepackage{tabularx}   % Dimensionamento automático de colunas
+\usepackage{array}      % Controle avançado de alinhamento				
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage[capitalize]{cleveref}
+% Definindo os termos em português manualmente
+\crefname{chapter}{capítulo}{capítulos}
+\Crefname{chapter}{Capítulo}{Capítulos}
+
+\crefname{section}{seção}{seções}
+\Crefname{section}{Seção}{Seções}
+
+\crefname{subsection}{subseção}{subseções}
+\Crefname{subsection}{Subseção}{Subseções}
+
+\usepackage[table]{xcolor}
+\usepackage{longtable}
+\usepackage{subcaption}
+\usepackage{pdflscape}
+\usepackage{rotating}
+% Pacotes para representação de árvores de diretórios
+\usepackage{dirtree}
+
+\usepackage[edges]{forest}
+% Definição de cores modernas (estilo tema de desenvolvimento)
+\definecolor{folderbg}{RGB}{240,244,248}
+\definecolor{folderborder}{RGB}{180,195,210}
+
+	
+% ---------------------
+% Impede que figuras iniciem após outra seção,
+% usado com o comando ``\FloatBarrier'' % Prevents subsequent floats from moving above this point
+% ---------------------
+\usepackage{placeins}		
+
+% ---------------------
+% Pacotes de CITAÇÕES
+% ---------------------
+\usepackage[brazilian,hyperpageref]{backref}	
+\usepackage[alf]{abntex2cite}				
+
+% ---------------------
+% PACOTE CUSTOMIZADO (Substitui a pasta extras)
+% ---------------------
+\usepackage{meuestilo}
+
+\makeatletter
+\renewcommand{\l@lstlisting}[2]{%
+  \@dottedtocline{1}{1.5em}{5.5em}{#1}{#2}%
+}
+\makeatother
+
+% ---------------------
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---------------------
+%\titulo{Modelo integrado de risco operacional: Predição de incidentes, estimativa de perdas, análise causal e simulação de cenários utilizando banco de dados e técnicas de inteligência artificial}
+\titulo{Plataforma Analítica Integrada para Gestão de Risco Operacional com Aplicação de Técnicas de Inteligência Artificial, Inferência Causal e Simulação de Cenários Utilizando Banco de Dados}
+\autor{Marcelo Regis Bernardo}
+\autorinvertido{BERNARDO, Marcelo Regis} % <--- Variável para a Ficha Catalográfica!
+\local{Santo André -- SP}
+\data{2\textsuperscript{o} semestre de 2026}
+\orientador{Prof. Dr. Alexandre Acácio de Andrade}
+
+% DECLARAÇÃO DA BANCA (Preencha os nomes ou comente a linha para esconder a assinatura)
+%\convidadoA{Nome do Convidado A \\ Titulação / Instituição}
+%\convidadoB{Nome do Convidado B \\ Titulação / Instituição}
+%\convidadoC{Nome do Convidado C \\ Titulação / Instituição}
+
+\instituicao{%
+  Universidade Federal do ABC
+  \par
+  Pró-Reitoria de Pós-Graduação
+  \par
+  Pós-Graduação \textit{Lato Sensu} em Tecnologias e Sistemas de Informação}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\preambulo{\textbf{Trabalho de Conclusão de Curso} apresentado ao curso de Pós-Graduação \textit{Lato Sensu} em Tecnologias e Sistemas de Informação da Universidade Federal do ABC (UFABC), como parte dos requisitos necessários para a obtenção do título de Especialização.}
+
+% Espaçamentos
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+\graphicspath{{./figuras}}
+\usepackage[inkscapearea=page]{svg}
+
+% --- ÍNDICE REMISSIVO ---
+\usepackage{makeidx}
+\makeindex	
+
+\begin{document}
+\selectlanguage{brazil}
+%\frenchspacing
+
+% ---------------------------------------------------
+% INÍCIO DOS ELEMENTOS PRÉ-TEXTUAIS (Capa e afins sem numeração)
+% ---------------------------------------------------
+\pretextual
+\pagestyle{empty} 
+\aliaspagestyle{chapter}{empty} 
+
+% ---
+% Capa
+% ---
+\imprimircapa 
+
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+% ---
+\imprimirfolhaderosto*
+
+% ---
+% Inserir a ficha bibliografica
+% ---
+%\include{./pretextual/ficha}
+% Imprime a ficha baseada no modelo ABNT inserido no pacote de estilo
+\imprimirfichacatalografica
+
+% FOLHA DE APROVAÇÃO
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+%\includepdf{folhadeaprovacao_final.pdf}
+% 
+% Não se esqueça de insdeir os dados da Banca, como Nome e Instituição de Origem
+
+\imprimirfolhadeaprovacao
+
+% ---
+% Inserir a folha de errata
+% ---
+%\input{./pretextual/errata}
+
+% ---
+% Inserir a folha de agradecimentos
+% ---
+%\input{./pretextual/agradecimentos}
+
+% ---
+% Inserir a folha de resumo
+% ---
+\input{./pretextual/resumo}
+
+% ---
+% Inserir a folha de lista de ilustrações
+% ---
+\input{./pretextual/listaIlustracoes}
+
+% ---
+% Inserir a folha de  lista de quadros
+% ---
+%%\input{./pretextual/listaQuadros}
+
+% ---
+% inserir a folha de  lista de códigos
+% ---
+% --- Lista de códigos ajustada sem asterisco e clearpage duplo ---
+\input{./pretextual/listaCodigos}
+
+% ---
+% inserir a folha de  lista de tabelas
+% ---
+\input{./pretextual/listaTabelas}
+
+% ---
+% inserir a folha de  lista de abreviaturas e siglas
+% ---
+\input{./pretextual/listaAbreviaturas}
+
+% ---
+% inserir a folha de lista de símbolos
+% ---
+%\input{./pretextual/listaSimbolos}
+
+% ---
+% inserir a folha de  Sumário
+% ---
+\input{./pretextual/sumario}
+
+% Força a alteração das cores dos links internos para azul
+\makeatletter
+\hypersetup{linkcolor=blue}
+\makeatother
+% ---
+% Parte
+% ---
+%\part{Título da Parte}
+
+% ---
+% Elementos Textuais de Desenvolvimento
+% ---
+\textual % <--- COMANDO OBRIGATÓRIO QUE ESTAVA FALTANDO!
+
+% Ativa o cabeçalho customizado
+\pagestyle{meucabecalho} 
+% Garante que páginas de início de capítulo fiquem sem cabeçalho
+\aliaspagestyle{chapter}{empty} 
+
+% ---
+% Introdução
+% ---
+\input{./textual/introducao}
+
+% ---
+% Fundamentação teórica
+% ---
+\input{./textual/fundamTeorica}
+
+% --- 
+% Metodologia
+% ---
+\input{./textual/metodologia}
+
+% ---
+% Desenvolvimento
+%
+% Neste TCC, o desenvolvimento está inserido no capítulo anterior.
+% ---
+% \include{./textual/desenvolvimento}
+
+% ---
+% Resultados Obtidos
+% ---
+\input{./textual/resultados}
+
+% ---
+% Discussão
+% ---
+%\input{textual/discussao}
+
+% ---
+% Considerações Finais / Conclusão
+% ---
+\input{./textual/conclusao}
+
+% ---
+% Trabalhos Futuros
+% ---
+\input{./textual/futurosTrabalhos}
+
+% ---
+% Uso de Inteligência Artificial
+% ---
+\input{./textual/usoDeIA}
+
+% ---
+% Etapas e Cronograma
+%\include{./textual/etapas}
+
+% ---------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS (Sem Numeração)
+% ---------------------------------------------------
+\clearpage 
+\postextual
+\pagestyle{empty} 
+\aliaspagestyle{chapter}{empty} 
+
+\selectlanguage{brazil}
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+%\bibliographystyle{abnt-num}
+%\nocite{*}
+%\nocite{abnt-full-initials=yes,Sommerville:2011,iso31000:2018}
+\nocite{abnt-full-initials=yes}
+\bibliography{referencias}
+
+% ----------------------------------------------------------
+% Índice Remissivo 
+% ----------------------------------------------------------
+\printindex
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+\apendices
+\input{postextual/apendices/estruturaSolucao}
+\input{postextual/apendices/dicDados}
+\input{postextual/apendices/servicosAPI}
+\input{postextual/apendices/dashboards}
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+\anexos
+%\chapter{Título do Anexo}
+\input{postextual/anexos/scriptSQL}
+
+% Fim do documento
+
+\end{document}

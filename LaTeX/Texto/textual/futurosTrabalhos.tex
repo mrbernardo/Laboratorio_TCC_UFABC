@@ -1,0 +1,47 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\chapter[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Conclusão}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[Trabalhos Futuros]{Trabalhos Futuros}
+\markboth{Trabalhos Futuros}{Trabalhos Futuros}
+% ----------------------------------------------------------
+
+Os trabalhos de pesquisa e desenvolvimento demonstraram ser viável a utilização integrada de técnicas de aprendizado de máquina, inferência causal, análise contrafactual e monitoramento das operações para apoiar a gestão de riscos operacionais. Entretanto, como toda investigação aplicada, há limitações inerentes ao escopo adotado e às condições sob as quais o laboratório experimental foi desenvolvido. Dessa maneira, abrem-se oportunidades de evolução para exploração em trabalhos futuros, com vistas à contribuição para o aprimoramento da plataforma e para a ampliação de sua aplicabilidade em ambientes corporativos reais.
+
+Uma das principais limitações \comentado{da presente pesquisa }está associada à utilização de dados sintéticos como fonte primária para treinamento e avaliação dos modelos analíticos. Ainda que a estratégia tenha permitido reproduzir cenários compatíveis com os conceitos presentes no \textit{framework COSO ERM}, na norma \textit{ISO} 31000\footnote{Norma idêntica adotada no Brasil através da publicação da ABNT NBR \textit{ISO} 31000.} e nos Acordos de Basileia, além de garantir reprodutibilidade e conformidade com aspectos regulatórios relacionados à privacidade e ao sigilo de dados, a substituição gradual dessa abordagem por ambientes baseados em dados reais representa um importante caminho para futuras investigações.
+
+Nesse contexto, uma evolução relevante consiste na implementação de uma arquitetura de dados fundamentada nos conceitos de \textit{data lake} e \textit{ELT (extract, load and transform)}. Em contraste com a abordagem adotada neste trabalho, em que os registros são gerados artificialmente a partir de regras explícitas de negócio, uma arquitetura baseada em \textit{data lake} permitiria armazenar dados brutos provenientes de múltiplas fontes da organização, tais como sistemas transacionais, eventos operacionais, registros de auditoria, ferramentas de monitoramento, plataformas financeiras e sistemas de atendimento ao cliente.
+
+A adoção desse modelo possibilitaria o deslocamento de parte da responsabilidade atualmente atribuída ao \textit{ground truth} sintético para um ambiente fundamentado na observação direta de fenômenos operacionais. Nesse cenário, os processos de transformação seriam executados posteriormente por meio de \textit{pipelines ELT}, permitindo a construção de conjuntos analíticos especializados para treinamento, validação e monitoramento dos modelos. Essa abordagem, além de ampliar a representatividade dos dados utilizados, poderia favorecer a incorporação contínua de novas informações ao ambiente analítico.
+
+Outra possibilidade de evolução consiste na ampliação do conjunto de técnicas de aprendizado de máquina empregadas pela plataforma. Embora os resultados obtidos com os algoritmos baseados em \textit{XGBoost} tenham se mostrado satisfatórios para os objetivos da pesquisa, trabalhos futuros podem explorar métodos alternativos, tendo como proposta a evolução do modelo para uma abordagem multimodal utilizando redes neurais profundas, arquiteturas baseadas em \textit{Transformers} (como o \textit{FT-Transformer}\footnote{A arquitetura \textit{FT-Transformer} (\textit{Feature Tokenizer$+$Transformer}) foi introduzida na conferência \textit{NeurIPS $2021$} pelos pesquisadores \citeonline{gorishniy:2023}, da \textit{Yandex}.}) para dados tabulares, modelos probabilísticos e abordagens híbridas capazes de combinar regras de negócio com aprendizado estatístico.
+
+No campo da inferência causal, futuras pesquisas poderiam expandir o escopo das análises para múltiplas intervenções simultâneas, englobando diferentes categorias de controles internos e políticas organizacionais. Ademais, técnicas modernas de descoberta causal (\textit{causal discovery}\footnote{Informações, artigos científicos, tutoriais e \textit{links} para \textit{softwares} da área podem ser obtidos através do consórcio \textit{Center for Causal Discovery (CDD)}, mantido pela \textit{University of Pittsburgh, Carnegie Mellon University} e \textit{Pittsburgh Supercomputing Center}: \url{https://www.ccd.pitt.edu/}.}) poderiam ser utilizadas para identificar automaticamente estruturas causais presentes nos dados, reduzindo a dependência de grafos definidos manualmente pelos especialistas do domínio.
+
+A análise contrafactual também oferece oportunidades adicionais de investigação. Estudos futuros podem considerar restrições operacionais mais complexas, custos de implementação das recomendações sugeridas e estratégias de otimização multicritério, permitindo que as recomendações produzidas pela plataforma considerem aspectos financeiros, regulatórios e operacionais de modo simultâneo.
+
+Sob a perspectiva tecnológica, a evolução da arquitetura para um ambiente alinhado às práticas de \textit{MLOps} representa outro caminho promissor. A agregação de mecanismos automatizados de treinamento, validação, monitoramento de desempenho, detecção de \textit{data drift} e implantação contínua permitiria ampliar a escalabilidade da solução e aproximá-la ainda mais dos requisitos observados em ambientes de produção corporativos.
+
+Além disso, pode-se destacar como oportunidade futura a ampliação dos \textit{dashboards} gerenciais e dos mecanismos de governança analítica. A integração com indicadores de desempenho organizacional, métricas de conformidade regulatória e mecanismos de rastreabilidade de decisões automatizadas pode fortalecer a capacidade de monitoramento oferecida pela plataforma.
+
+Por fim, é recomendável aplicar a arquitetura proposta em contextos organizacionais reais, especialmente em instituições financeiras, seguradoras e empresas sujeitas a requisitos de controle, governança e conformidade regulatória elevados. Dessa forma, possibilita-se a validação externa dos resultados obtidos no laboratório experimental, a avaliação da capacidade de generalização dos modelos e a identificação de novas oportunidades de evolução metodológica e tecnológica.
+
+Consequentemente, os trabalhos futuros propostos não devem ser compreendidos apenas como extensões da solução desenvolvida, mas como etapas naturais de amadurecimento de uma arquitetura analítica que integra inteligência artificial, inferência causal, recomendação prescritiva e governança de dados em uma plataforma única voltada ao apoio à gestão de riscos operacionais.
+
+\begin{comment}
+	No campo da inferência causal, futuras pesquisas poderiam expandir o escopo das análises para múltiplas intervenções simultâneas, contemplando diferentes categorias de controles internos e políticas organizacionais. De forma complementar, técnicas modernas de descoberta causal (causal discovery) poderiam ser utilizadas para identificar automaticamente estruturas causais presentes nos dados, reduzindo a dependência de grafos definidos manualmente pelos especialistas do domínio.
+
+A análise contrafactual também oferece oportunidades adicionais de investigação. Estudos futuros podem considerar restrições operacionais mais complexas, custos de implementação das recomendações sugeridas e estratégias de otimização multicritério, permitindo que as recomendações produzidas pela plataforma considerem simultaneamente aspectos financeiros, regulatórios e operacionais.
+
+Sob a perspectiva tecnológica, a evolução da arquitetura para um ambiente aderente às práticas de MLOps representa outro caminho promissor. A incorporação de mecanismos automatizados de treinamento, validação, monitoramento de desempenho, detecção de data drift e implantação contínua permitiria ampliar a escalabilidade da solução e aproximá-la ainda mais dos requisitos observados em ambientes corporativos de produção.
+
+Também se destaca como oportunidade futura a ampliação dos dashboards gerenciais e dos mecanismos de governança analítica. A integração com indicadores de desempenho organizacional, métricas de conformidade regulatória e mecanismos de rastreabilidade de decisões automatizadas poderia fortalecer ainda mais a capacidade de monitoramento oferecida pela plataforma.
+
+Por fim, recomenda-se a aplicação da arquitetura proposta em contextos organizacionais reais, especialmente em instituições financeiras, seguradoras e empresas sujeitas a elevados requisitos de controle, governança e conformidade regulatória. A utilização da plataforma em ambientes reais permitiria validar externamente os resultados obtidos no laboratório experimental, avaliar a capacidade de generalização dos modelos e identificar novas oportunidades de evolução metodológica e tecnológica.
+
+Dessa forma, os trabalhos futuros aqui propostos não devem ser compreendidos apenas como extensões da solução desenvolvida, mas como etapas naturais de amadurecimento de uma arquitetura analítica que integra inteligência artificial, inferência causal, recomendação prescritiva e governança de dados em uma única plataforma voltada ao apoio à gestão de riscos operacionais.
+\end{comment}

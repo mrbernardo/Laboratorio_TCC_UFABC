@@ -1,0 +1,38 @@
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+%\chapter*[Considerações Finais]{Considerações Finais}
+%\addcontentsline{toc}{chapter}{Considerações Finais}
+%\setcounter{chapter}{4}
+\chapter[Serviços Disponibilizados Pela \textit{API}]{Serviços Disponibilizados Pela \textit{API}}
+\markboth{Serviços Disponibilizados Pela \textit{API}}{Serviços Disponibilizados Pela \textit{API}}
+% ----------------------------------------------------------
+
+% Força a numeração da tabela a incluir o prefixo do capítulo (Apêndice C -> C.1)
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{table}{0} % Zera o contador de tabelas para começar do 1 neste apêndice
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{figure}{0}
+
+Este apêndice apresenta os serviços disponibilizados pela \textit{API REST} desenvolvida para integrar os modelos analíticos com aplicações externas e ferramentas de monitoramento.
+
+\begin{table}[htb!]
+    \centering
+    \caption{\textit{Endpoints} disponibilizados}
+    \label{tab:endpoints_disponibilizados}
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{p{0.22\textwidth} p{0.13\textwidth} p{0.45\textwidth}}
+        \hline
+        \rowcolor{gray!30}
+        \textbf{\textit{Endpoint}} & \textbf{Método} & \textbf{Finalidade} \\ \hline
+        / & GET & Verificação de disponibilidade da \textit{API} \\
+        /prever-incidente & POST & Predição de incidentes operacionais \\
+        /estimar-perda & POST & Estimativa de perdas financeiras \\
+        /avaliar-risco & POST & Avaliação integrada de risco operacional \\ \hline
+    \end{tabular}
+    \vspace{0.5em}
+    \fonte{Elaborado pelo autor (2026).}
+\end{table}
+\FloatBarrier
+
+Os serviços expostos por meio da \textit{API} foram implementados utilizando o \textit{framework FastAPI} e integrados ao banco de dados \textit{PostgreSQL} hospedado em infraestrutura \textit{Supabase}.

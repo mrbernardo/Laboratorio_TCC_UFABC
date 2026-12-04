@@ -1,0 +1,31 @@
+Classe prevista: 1
+Probabilidade prevista: 85.91%
+
+EXPLICAÇÕES CONTRAFACTUAIS
+
+CASO ORIGINAL
+
+Probabilidade prevista: 0.8591
+
+   valor_transacao  alta_frequencia_tempo  controle_coso  falha_controle_interno  peso_categoria  linha_negocio_Comercial  linha_negocio_Corporate  linha_negocio_Gestão de Ativos  linha_negocio_Tesouraria  linha_negocio_Varejo  categoria_basileia_Danos a Ativos Físicos  categoria_basileia_Execução, Entrega e Gestão de Processos  categoria_basileia_Falhas em Sistemas e Interrupção de Negócios  categoria_basileia_Fraude Externa  categoria_basileia_Fraude Interna  categoria_basileia_Práticas Trabalhistas e Segurança
+2          7464.26                    0.0            0.0                     1.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0
+
+CONTRAFACTUAIS
+
+   valor_transacao  alta_frequencia_tempo  controle_coso  falha_controle_interno  peso_categoria  linha_negocio_Comercial  linha_negocio_Corporate  linha_negocio_Gestão de Ativos  linha_negocio_Tesouraria  linha_negocio_Varejo  categoria_basileia_Danos a Ativos Físicos  categoria_basileia_Execução, Entrega e Gestão de Processos  categoria_basileia_Falhas em Sistemas e Interrupção de Negócios  categoria_basileia_Fraude Externa  categoria_basileia_Fraude Interna  categoria_basileia_Práticas Trabalhistas e Segurança  incidente_risco
+0           5000.0                    0.0            0.0                     0.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0                0
+0           7249.5                    0.0            0.0                     0.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0                0
+0           7293.3                    0.0            0.0                     0.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0                0
+0           7296.0                    0.0            0.0                     0.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0                0
+0           7317.2                    0.0            0.0                     0.0             2.0                      0.0                      1.0                             0.0                       0.0                   0.0                                        0.0                                                         0.0                                                              0.0                                0.0                                1.0                                                   0.0                0
+
+A principal alteração identificada pelos contrafactuais foi a remoção da falha de controle interno, resultando na mudança da predição para a classe sem incidente.
+
+MELHOR CONTRAFACTUAL
+
+Probabilidade original: 85.91%
+Melhor probabilidade encontrada: 48.14%
+
+INTERPRETAÇÃO AUTOMÁTICA
+
+Os contrafactuais encontrados indicam que a eliminação da falha de controle interno foi suficiente para alterar a classificação do modelo para ausência de incidente.

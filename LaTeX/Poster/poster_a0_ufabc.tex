@@ -1,0 +1,191 @@
+\documentclass[25pt, a0paper, portrait]{tikzposter}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- Definição das Cores UFABC ---
+\definecolor{ufabcgreen}{RGB}{34, 105, 0}
+\definecolor{ufabcyellow}{RGB}{255, 204, 0}
+
+% --- Configuração do Plano de Fundo (Template PPT exportado) ---
+\definebackgroundstyle{TemplateBackground}{
+    \node[inner sep=0pt, anchor=south west] at (bottomleft) {\includegraphics[width=\paperwidth, height=\paperheight]{fundo_poster.pdf}};
+}
+\usebackgroundstyle{TemplateBackground}
+
+% --- Customização do Bloco de Título (Transparente para mostrar o template) ---
+\definetitlestyle{TransparentTitle}{
+    width=\paperwidth, roundedcorners=0, linewidth=0pt, innersep=0pt,
+    titletotopverticalspace=3.5cm, titletoblockverticalspace=2cm
+}{}
+\usetitlestyle{TransparentTitle}
+
+% --- Configuração de Cores dos Blocos ---
+\colorlet{blocktitlebgcolor}{ufabcgreen}
+\colorlet{blocktitlefgcolor}{white}
+\colorlet{blockbodybgcolor}{white} % Fundo branco nos blocos para garantir a leitura do texto
+\colorlet{blockbodyfgcolor}{black}
+
+% --- Dados do TCC ---
+% O título em amarelo para contrastar com a faixa verde do template.
+\title{
+    \hspace*{-2.8cm} % Ajuste horizontal para deslocar o título para a esquerda (afastando da listra direita)
+    \begin{minipage}{0.65\linewidth}
+        \centering \color{ufabcyellow} \huge \textbf{PLATAFORMA ANALÍTICA INTEGRADA PARA GESTÃO DE RISCO OPERACIONAL COM APLICAÇÃO DE INTELIGÊNCIA ARTIFICIAL, INFERÊNCIA CAUSAL E SIMULAÇÃO DE CENÁRIOS}
+    \end{minipage}
+}
+
+% Autores em preto, pois no template eles ficam na área branca abaixo do título.
+\author{
+    \vspace{4cm} % Ajuste vertical para que os nomes caiam perfeitamente na faixa branca do fundo
+    \hspace*{-3.5cm} % Ajuste horizontal para manter os autores alinhados com o título
+    \begin{minipage}{0.65\linewidth}
+        \centering
+        \textcolor{black}{\textbf{Marcelo Regis Bernardo}} \\ 
+        \Large\textcolor{black}{\textit{Orientador: Prof. Dr. Alexandre Acácio de Andrade}} \\
+        \large\textcolor{black}{UFABC -- Especialização em Tecnologias e Sistemas de Informação}
+    \end{minipage}
+}
+\institute{} % Deixado vazio pois os logos estarão no plano de fundo
+\tikzposterlatexaffectionproofoff
+
+\begin{document}
+
+\maketitle
+
+\begin{columns}
+
+    % ================= COLUNA ESQUERDA =================
+    \column{0.5}
+
+    \block{INTRODUÇÃO}{
+        Organizações produzem grande volume de dados operacionais, mas transformá-los em conhecimento útil para mitigação de riscos é um desafio. Nesse contexto, inteligência artificial, inferência causal e análise contrafactual podem atuar para ampliar a capacidade de apoio à tomada de decisão.
+        %Diante da crescente complexidade das operações financeiras, das exigências regulatórias e dos ambientes orientados a dados, o monitoramento passivo e reativo tornou-se insuficiente, urgindo a necessidade de mecanismos capazes de identificar, monitorar e mitigar riscos operacionais. 
+        %\vspace{0.5cm}
+        
+        %Ainda que técnicas tradicionais permitam mensurar perdas ocorridas, há desafios relacionados à previsão de incidentes, à identificação de relações causais e à avaliação de medidas preventivas.
+        %\vspace{0.5cm}
+        
+        %Nesse viés, técnicas modernas de inteligência artificial, inferência causal e análise contrafactual emergem como alternativas promissoras para o apio na tomada de decisão.
+        
+        %Diante da complexidade dos ambientes orientados a dados, o monitoramento passivo e reativo mostra-se insuficiente. A solução desenvolvida combina inteligência artificial (XGBoost), explicabilidade (SHAP), inferência causal (DoWhy/EconML) e análises contrafactuais (DiCE), fundamentada nas diretrizes de governança \textbf{COSO ERM}, na norma \textbf{ISO 31000} e nas sete categorias de risco do \textbf{Comitê de Basileia}.
+    }
+    
+    %\block{OBJETIVOS}{
+    %	\textbf{Objetivo geral}
+    %	\vspace{0.5cm}
+    %	
+    %	Desenvolver uma plataforma analítica integrada para apoio à gestão de riscos operacionais.
+    %	\vspace{0.5cm}
+    %	
+    %	\textbf{Objetivos específicos}
+    %	\vspace{0.5cm}
+    %	\begin{itemize}
+    %		\item Construir base sintético de risco operacional;
+    %		\item Desenvolver modelos preditivos (\textit{XGBoost});
+    %		\item Aplicar explicabilidade (\textit{SHAP});
+    %		\item Aplicar inferência causal (\textit{DoWhy / EconML});
+    %		\item Gerar cenários contrafactuais (\textit{DiCE});
+    %		\item Disponibilizar serviços por \textit{API REST};
+    %		\item Construir \textit{dashboards} gerenciais.
+    %	\end{itemize}	
+    %}
+
+    \block{METODOLOGIA}{
+    \begin{minipage}{0.45\linewidth}
+    	\begin{tikzfigure}[Estrutura conceitual do \textit{ground truth} do laboratório]
+    		\includegraphics[width=.7\linewidth]{estrutura_conceitual.pdf}
+    	\end{tikzfigure}
+    \end{minipage}
+    \begin{minipage}{0.45\linewidth}
+        Adoção do \textit{framework \textbf{CRISP-DM}}:%, organizando o ecossistema nas seguintes etapas:
+        \vspace{0.5cm}
+        
+        \begin{itemize}[label=-, itemsep=0.3cm]
+            \item  Geração de base sintética: \textit{ground truth}; % armazenada em \textit{PostgreSQL/Supabase}, parametrizada pelas classificações de Basileia.
+            \item Núcleo de inteligência artificial: \textit{XGBoost}; %\textbf{Núcleo de inteligência artificial:} 
+                %\begin{itemize}
+                %    \item \textit{Modelo A (classificação):} \textit{XGBoost} para predição da probabilidade de incidentes.
+                %    \item \textit{Modelo B (regressão):} \textit{XGBoost} para estimativa financeira das perdas (severidade).
+                %\end{itemize}
+            \item Explicabilidade: \textit{SHAP}; %\textbf{Inferência causal e simulação:} Construção de um grafo direcionado acíclico (\textit{DAG}) isolando vieses, avaliando a adoção de controles internos como intervenção (tratamento causal).
+            \item Inferência causal: \textit{DoWhy / EconML};
+            \item Recomendação contrafactual: \textit{DiCE};
+            \item Integração e governança: \textit{API REST} e \textit{Power BI}.
+        \end{itemize}    	
+    \end{minipage}
+    }
+    
+    \block{ARQUITETURA}{
+    	\begin{tikzfigure}[\textit{Pipeline} integrado de inteligência artificial e inferência causal para risco operacional]
+    		\includegraphics[width=\linewidth]{pipeline_integrado.pdf}
+    	\end{tikzfigure}
+    }
+    
+    \block{RESULTADOS: PREDIÇÃO E EXPLICABILIDADE}{
+        O classificador (Modelo A) alcançou \textbf{acurácia de 77\%} e \textbf{\textit{ROC AUC} de 0,78}, demonstrando capacidade consistente para alertar incidentes. O regressor (Modelo B) explicou cerca de \textbf{68\%} (\textbf{R\textsuperscript{2} = 0,68}) da variabilidade das perdas (\textbf{\textit{RMSE} = R\$ 1.656,12}).
+        \vspace{0.5cm}
+        
+        A avaliação da caixa-preta pela técnica \textbf{SHAP} ratificou o \textit{ground truth}:
+        \begin{itemize}[label=-]
+            \item As \textbf{Falhas de Controle Interno} (31,57\%) e o \textbf{Valor da Transação} (18,30\%) foram as variáveis de maior impacto nas previsões do sistema.
+        \end{itemize}
+    }
+
+    % ================= COLUNA DIREITA =================
+    \column{0.5}
+    
+    \block{}{%{RESULTADOS: PREDIÇÃO E EXPLICABILIDADE}{
+        %\vspace{0.5cm}
+        % --- Placeholder para a Figura 10 ou 15 do TCC ---
+        \begin{tikzfigure}[Importância das variáveis segundo valores SHAP]
+            % Substitua o comando abaixo pela sua imagem real:
+            \includegraphics[width=0.8\linewidth]{03_shap_bar.pdf}
+        \end{tikzfigure}
+    }
+
+    \block{RESULTADOS: CAUSALIDADE E CONTRAFACTUAIS}{
+        A inferência causal superou o empirismo ao mensurar matematicamente o benefício da governança:
+        \vspace{0.5cm}
+        
+        \textbf{Efeitos Causais (ATE/CATE):} A análise com \textit{DoWhy} atestou que adotar controles COSO gera um efeito redutor (\textit{average treatment effect}) de aproximadamente \textbf{R\$ 988,32} por incidente. O \textit{EconML} indicou que o maior impacto protetivo recai sobre a linha de negócio \textit{Comercial} (redução de \textbf{R\$ 1.071,96}).
+        
+        \vspace{0.5cm}
+        % --- Placeholder para a Figura 18 ou 19 do TCC ---
+        \begin{tikzfigure}[Exemplo de explicação contrafactual gerada pelo \textit{DiCE}]
+            % Substitua o comando abaixo pela sua imagem real:
+            %\includegraphics[width=0.8\linewidth]{07_econml_categoria_basileia.pdf}
+            \includegraphics[width=0.8\linewidth]{08_dice_explicacao_contrafactual.pdf}
+        \end{tikzfigure}
+        
+        \vspace{0.5cm}
+        \textbf{Ação Prescritiva (DiCE):} 
+        As simulações contrafactuais sugeriram intervenções automáticas. Exemplo prático: corrigir uma falha de controle mapeada reduziu a probabilidade de um evento catastrófico de 85,91\% para 48,14\%, invertendo a classe de risco da operação.
+    }
+
+    \block{DISCUSSÃO E CONCLUSÃO}{
+        Os resultados demonstraram a viabilidade da utilização integrada de aprendizado de máquina e inferência causal em um ambiente analítico unificado. 
+        \vspace{0.5cm}
+        
+        A plataforma não se limitou à previsão de eventos, mas agregou capacidade prescritiva para apoiar o Conselho de Administração. A integração matemática comprovou que controles robustos (COSO) mitigam ativamente a severidade das perdas operacionais, fornecendo suporte decisório auditável, alinhado aos marcos regulatórios do sistema financeiro.
+    }
+
+    \block{REFERÊNCIAS}{
+        \begin{itemize}[label=-, itemsep=0.2cm, leftmargin=*]
+            %\item ABNT. \textit{NBR ISO 31000:2018: Gestão de riscos – diretrizes}. Rio de Janeiro, 2018.
+            \item BASEL COMMITTEE ON BANKING SUPERVISION, 2004.
+            \item LUNDBERG, S. M.; LEE, S.-I., 2017.
+            \item PEARL, J.; MACKENZIE, D., 2018.
+            %\item SHARMA, A.; KICIMAN, E. DoWhy: An End-to-End Library for Causal Inference. \textit{arXiv}, 2020.
+        \end{itemize}
+    }
+
+\end{columns}
+\end{document}

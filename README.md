@@ -18,7 +18,7 @@ aplicadas ao contexto da gestão do risco operacional.
 
 ## Arquitetura
 
-![Arquitetura](figures/arquitetura/arquitetura_geral.png)
+![Arquitetura](Python/figures/arquitetura/arquitetura_geral.png)
 
 ---
 
